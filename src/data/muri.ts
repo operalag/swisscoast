@@ -98,3 +98,14 @@ export const scalingLadder: ScaleStep[] = [
     adds: "Registration agreement, investor eligibility rules, custody, regulated partners",
   },
 ];
+
+/** Real photo of Muri bei Bern (CC BY 4.0, attribution required wherever it is shown). */
+export { default as muriPhotoAsset } from "@/assets/muri-aare-riverside.jpg.asset.json";
+export const muriPhoto = {
+  alt: "The Aare river at Muri bei Bern, with the riverside bath and the hillside houses of Muri behind it",
+  width: 1920,
+  height: 1402,
+  credit: "Photo: Arkelin, “Aarebad Muri bei Bern von Westen” (2024)",
+  license: { label: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" },
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Aarebad_Muri_bei_Bern_von_Westen.jpg",
+};

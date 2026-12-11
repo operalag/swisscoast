@@ -1,10 +1,9 @@
-import caseImage from "@/assets/project-bidi.jpg";
 import Seo from "@/components/Seo";
 import ConversionPaths from "@/components/site/ConversionPaths";
 import { PageHero, Section, SectionHeading, SurfaceCard } from "@/components/site/Section";
 import SourceNote from "@/components/site/SourceNote";
 import TextLink from "@/components/site/TextLink";
-import { muri, muriKeyFacts, muriSources, scalingLadder } from "@/data/muri";
+import { muri, muriPhoto, muriPhotoAsset, muriKeyFacts, muriSources, scalingLadder } from "@/data/muri";
 
 const roles = [
   {
@@ -90,14 +89,18 @@ const CaseStudyMuri = () => {
         <figure>
           <div className="overflow-hidden rounded-lg shadow-architectural">
             <img
-              src={caseImage}
-              alt="Aerial view of a Swiss municipality on a river, surrounded by forest and meadows"
-              width={1536}
-              height={1024}
+              src={muriPhotoAsset.url}
+              alt={muriPhoto.alt}
+              width={muriPhoto.width}
+              height={muriPhoto.height}
               className="w-full aspect-[21/9] object-cover"
             />
           </div>
-          <figcaption className="mt-3 text-xs text-muted-foreground">Symbolic image</figcaption>
+          <figcaption className="mt-3 text-xs text-muted-foreground">
+            {muriPhoto.credit} ·{" "}
+            <a href={muriPhoto.license.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{muriPhoto.license.label}</a>{" "}
+            · <a href={muriPhoto.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Wikimedia Commons</a>
+          </figcaption>
         </figure>
         <dl className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {muriKeyFacts.map((fact) => (

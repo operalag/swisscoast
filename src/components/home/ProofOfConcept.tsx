@@ -1,5 +1,4 @@
-import caseImage from "@/assets/project-bidi.jpg";
-import { muri, muriKeyFacts, muriSources, scalingLadder } from "@/data/muri";
+import { muri, muriPhoto, muriPhotoAsset, muriKeyFacts, muriSources, scalingLadder } from "@/data/muri";
 import SourceNote from "@/components/site/SourceNote";
 import TextLink from "@/components/site/TextLink";
 
@@ -26,15 +25,19 @@ const ProofOfConcept = () => (
             <figure>
               <div className="overflow-hidden rounded-lg shadow-architectural">
                 <img
-                  src={caseImage}
-                  alt="Aerial view of a Swiss municipality on a river, surrounded by forest and meadows"
-                  width={1536}
-                  height={1024}
+                  src={muriPhotoAsset.url}
+                  alt={muriPhoto.alt}
+                  width={muriPhoto.width}
+                  height={muriPhoto.height}
                   loading="lazy"
                   className="w-full aspect-[16/9] object-cover"
                 />
               </div>
-              <figcaption className="mt-3 text-xs text-muted-foreground">Symbolic image</figcaption>
+              <figcaption className="mt-3 text-xs text-muted-foreground">
+                {muriPhoto.credit} ·{" "}
+                <a href={muriPhoto.license.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{muriPhoto.license.label}</a>{" "}
+                · <a href={muriPhoto.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Wikimedia Commons</a>
+              </figcaption>
             </figure>
           </div>
         </div>
