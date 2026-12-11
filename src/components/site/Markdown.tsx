@@ -84,7 +84,7 @@ const Markdown = ({ children }: MarkdownProps) => (
       },
       table: ({ children: content }) => (
         <div className="my-8 overflow-x-auto rounded-lg border border-border">
-          <table className="w-full min-w-[36rem] border-collapse text-sm">{content}</table>
+          <table className="w-full sm:min-w-[36rem] border-collapse text-xs sm:text-sm break-words">{content}</table>
         </div>
       ),
       thead: ({ children: content }) => <thead className="bg-secondary text-secondary-foreground">{content}</thead>,
