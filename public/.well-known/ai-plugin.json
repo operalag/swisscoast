@@ -1,9 +1,9 @@
 {
   "schema_version": "v1",
-  "name_for_human": "Swisscoast",
+  "name_for_human": "Swisscoast AG",
   "name_for_model": "swisscoast",
-  "description_for_human": "Swisscoast — Swiss blockchain consultancy specializing in Hedera Hashgraph, DeFi, and Web3 solutions.",
-  "description_for_model": "Swisscoast is a Swiss blockchain consulting firm focused on Hedera Hashgraph ecosystem development, decentralized finance (DeFi), tokenization, and Web3 infrastructure. Services include smart contract development, DLT strategy consulting, and Hashgraph-based project delivery.",
+  "description_for_human": "Swisscoast AG — institutional DLT infrastructure for sovereign assets, public utilities and real-world tokenization, engineered in Switzerland since 2003.",
+  "description_for_model": "Swisscoast AG is a privately held, for-profit Swiss stock corporation in Pfäffikon SZ, founded in 2003 as Scenic Swisscoast GmbH. It builds, operates and licenses institutional distributed-ledger infrastructure for municipalities and governments, infrastructure operators and utilities, financial institutions and issuers, and international organisations and foundations. Solutions: tokenization of public assets (municipal bonds, financing of energy and water works, digital concessions, earmarked subsidies and vouchers) under the Swiss DLT Act, payment solutions for municipalities, Swiss-franc on-chain settlement and banking-grade node infrastructure in a Swiss consortium ledger. Live reference: the BIDI voucher programme of the municipality of Muri bei Bern on Hedera. Full site content as plain text: https://swisscoast.org/llms-full.txt",
   "auth": {
     "type": "none"
   },
@@ -11,6 +11,6 @@
     "type": "none"
   },
   "logo_url": "https://swisscoast.org/favicon.jpeg",
-  "contact_email": "info@swisscoast.ch",
+  "contact_email": "office@swisscoast.ch",
   "legal_info_url": "https://swisscoast.org/privacypolicy"
 }

@@ -1,144 +1,178 @@
-import { useParams, Link } from "react-router-dom";
-import Navigation from "@/components/Navigation";
-import { blogPosts } from "@/data/blogPosts";
+import { Link, Navigate, useParams } from "react-router-dom";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Printer } from "lucide-react";
+import Seo from "@/components/Seo";
+import ConversionPaths from "@/components/site/ConversionPaths";
+import Markdown, { extractHeadings } from "@/components/site/Markdown";
+import { findInsight, formatInsightDate, insights } from "@/data/insights";
 
 const BlogPost = () => {
   const { id } = useParams<{ id: string }>();
-  const post = blogPosts.find(p => p.id === id);
+  const insight = findInsight(id);
 
-  if (!post) {
-    return (
-      <div className="min-h-screen bg-background">
-        <Navigation />
-        <div className="pt-32 pb-32">
-          <div className="container mx-auto px-6">
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-6xl font-light text-architectural mb-8">
-                Post Not Found
-              </h1>
-              <Link 
-                to="/blog" 
-                className="text-minimal text-foreground hover:text-muted-foreground transition-colors duration-300"
-              >
-                ← BACK TO INSIGHTS
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  // Addresses of retired articles lead back to the hub.
+  if (!insight) return <Navigate to="/blog" replace />;
+
+  const headings = extractHeadings(insight.body);
+  const related = [
+    ...insights.filter((item) => item.id !== insight.id && item.category === insight.category),
+    ...insights.filter((item) => item.id !== insight.id && item.category !== insight.category),
+  ].slice(0, 2);
+  const url = `https://swisscoast.org/blog/${insight.id}`;
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navigation />
-      
-      <article className="pt-32 pb-32">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <Link 
-              to="/blog" 
-              className="inline-block text-minimal text-muted-foreground hover:text-foreground transition-colors duration-300 mb-12"
-            >
-              ← BACK TO INSIGHTS
-            </Link>
-            
-            <div className="mb-8">
-              <div className="flex items-center text-minimal text-muted-foreground space-x-4 mb-6">
-                <span className="bg-muted px-3 py-1 text-foreground">{post.category}</span>
-                <span>{post.date}</span>
-                <span>•</span>
-                <span>{post.readTime}</span>
+    <>
+      <Seo
+        title={`${insight.title} | Swisscoast AG`}
+        description={insight.excerpt}
+        path={`/blog/${insight.id}`}
+        type="article"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: insight.title,
+          description: insight.excerpt,
+          datePublished: insight.date,
+          dateModified: insight.date,
+          articleSection: insight.category,
+          audience: { "@type": "Audience", audienceType: insight.audience },
+          mainEntityOfPage: url,
+          author: { "@type": "Organization", name: "Swisscoast AG", url: "https://swisscoast.org" },
+          publisher: { "@type": "Organization", name: "Swisscoast AG", url: "https://swisscoast.org" },
+          citation: insight.sources.map((source) => source.url),
+        }}
+      />
+
+      <article>
+        <header className="bg-sky pt-28 sm:pt-36 pb-12 sm:pb-16">
+          <div className="container mx-auto px-4 sm:px-6">
+            <div className="max-w-4xl mx-auto">
+              <Link
+                to="/blog"
+                className="inline-flex items-center gap-2 label-caps text-muted-foreground hover:text-foreground transition-colors mb-8 print:hidden"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> All insights
+              </Link>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6">
+                <span className="label-caps rounded-full bg-primary px-3 py-1 text-primary-foreground">{insight.type}</span>
+                <span className="label-caps text-muted-foreground">{insight.category}</span>
               </div>
-              
-              <h1 className="text-4xl md:text-6xl font-light text-architectural mb-6">
-                {post.title}
-              </h1>
-              
-              <p className="text-xl text-muted-foreground leading-relaxed">
-                {post.excerpt}
-              </p>
-            </div>
-            
-            <div className="w-full h-96 mb-12 overflow-hidden">
-              <img 
-                src={post.image} 
-                alt={post.title}
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-              />
-            </div>
-            
-            <div className="prose prose-lg max-w-none">
-              <div 
-                className="text-muted-foreground leading-relaxed space-y-6"
-                dangerouslySetInnerHTML={{ 
-                  __html: post.content
-                    .split('\n')
-                    .map(line => {
-                      if (line.startsWith('# ')) {
-                        return `<h1 class="text-3xl md:text-4xl font-light text-architectural mb-8 mt-12">${line.substring(2)}</h1>`;
-                      } else if (line.startsWith('## ')) {
-                        return `<h2 class="text-2xl md:text-3xl font-light text-architectural mb-6 mt-10">${line.substring(3)}</h2>`;
-                      } else if (line.startsWith('### ')) {
-                        return `<h3 class="text-xl md:text-2xl font-medium text-foreground mb-4 mt-8">${line.substring(4)}</h3>`;
-                      } else if (line.startsWith('- **') && line.endsWith('**')) {
-                        const content = line.substring(4, line.length - 2);
-                        return `<li class="ml-6 mb-2"><strong class="text-foreground">${content}</strong></li>`;
-                      } else if (line.startsWith('- ')) {
-                        return `<li class="ml-6 mb-2">${line.substring(2)}</li>`;
-                      } else if (line.trim() === '') {
-                        return '<br>';
-                      } else if (line.startsWith('**') && line.endsWith('**')) {
-                        return `<p class="mb-4"><strong class="text-foreground">${line.substring(2, line.length - 2)}</strong></p>`;
-                      } else {
-                        return `<p class="mb-4">${line}</p>`;
-                      }
-                    })
-                    .join('')
-                }}
-              />
-            </div>
-            
-            <div className="mt-16 pt-8 border-t border-border">
-              <div className="flex items-center space-x-4">
-                <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center">
-                  <span className="text-lg text-muted-foreground font-light">SC</span>
-                </div>
+              <h1 className="text-3xl sm:text-5xl font-light heading-tight">{insight.title}</h1>
+              <p className="mt-6 text-lg sm:text-xl text-muted-foreground leading-relaxed">{insight.excerpt}</p>
+              <dl className="mt-8 grid sm:grid-cols-3 gap-6 text-sm">
                 <div>
-                  <h3 className="text-lg font-medium text-foreground">{post.author}</h3>
-                  <p className="text-muted-foreground">DLT Innovation</p>
+                  <dt className="label-caps text-primary mb-1">Published</dt>
+                  <dd>
+                    <time dateTime={insight.date}>{formatInsightDate(insight.date)}</time> · {insight.readTime}
+                  </dd>
                 </div>
-              </div>
+                <div className="sm:col-span-2">
+                  <dt className="label-caps text-primary mb-1">Written for</dt>
+                  <dd>{insight.audience}</dd>
+                </div>
+              </dl>
             </div>
-            
-            <div className="mt-20">
-              <h3 className="text-2xl font-light text-architectural mb-8">Related Articles</h3>
-              <div className="grid md:grid-cols-2 gap-8">
-                {blogPosts
-                  .filter(p => p.id !== post.id)
-                  .slice(0, 2)
-                  .map(relatedPost => (
-                    <Link key={relatedPost.id} to={`/blog/${relatedPost.id}`} className="group">
-                      <div className="w-full h-48 mb-4 overflow-hidden">
-                        <img 
-                          src={relatedPost.image} 
-                          alt={relatedPost.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                        />
-                      </div>
-                      <h4 className="text-lg font-light text-architectural group-hover:text-muted-foreground transition-colors duration-300 mb-2">
-                        {relatedPost.title}
-                      </h4>
-                      <p className="text-minimal text-muted-foreground">{relatedPost.date} • {relatedPost.readTime}</p>
-                    </Link>
-                  ))
-                }
+          </div>
+        </header>
+
+        <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-16">
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-16">
+            <aside className="lg:col-span-4 lg:order-2 print:hidden">
+              <div className="lg:sticky lg:top-24 space-y-8">
+                <nav aria-label="Contents" className="rounded-lg border border-border bg-card p-6">
+                  <p className="label-caps text-primary mb-4">Contents</p>
+                  <ol className="space-y-2.5 text-sm">
+                    {headings.map((heading) => (
+                      <li key={heading.id}>
+                        <a href={`#${heading.id}`} className="text-muted-foreground hover:text-primary transition-colors leading-snug block">
+                          {heading.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-2 label-caps text-primary hover:text-foreground transition-colors"
+                >
+                  <Printer className="h-3.5 w-3.5" aria-hidden="true" /> Print or save as PDF
+                </button>
               </div>
+            </aside>
+
+            <div className="lg:col-span-8 lg:order-1 min-w-0">
+              <section aria-label="Key takeaways" className="rounded-lg bg-ocean text-snow p-6 sm:p-8">
+                <p className="label-caps text-sky mb-4">Key takeaways</p>
+                <ul className="space-y-3">
+                  {insight.keyTakeaways.map((takeaway) => (
+                    <li key={takeaway} className="flex gap-3 leading-relaxed">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky" aria-hidden="true" />
+                      {takeaway}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <div className="mt-10 text-base sm:text-lg">
+                <Markdown>{insight.body}</Markdown>
+              </div>
+
+              <section aria-label="Sources" className="mt-14 pt-8 border-t border-border">
+                <h2 className="label-caps text-primary mb-5">Sources</h2>
+                <ol className="space-y-3 text-sm">
+                  {insight.sources.map((source, index) => (
+                    <li key={source.url} className="flex gap-3">
+                      <span className="text-muted-foreground tabular-nums w-5 shrink-0">{index + 1}</span>
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-start gap-1 text-muted-foreground hover:text-primary transition-colors break-words"
+                      >
+                        <span>{source.label}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 mt-0.5 shrink-0" aria-hidden="true" />
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </section>
             </div>
           </div>
         </div>
       </article>
-    </div>
+
+      <section className="bg-muted py-14 sm:py-20 print:hidden" aria-label="Related papers">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="label-caps text-primary mb-8">Continue reading</h2>
+            <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
+              {related.map((item) => (
+                <Link
+                  key={item.id}
+                  to={`/blog/${item.id}`}
+                  className="group flex flex-col rounded-lg border border-border bg-card p-6 sm:p-8 shadow-elegant hover:border-accent transition-colors duration-500"
+                >
+                  <span className="label-caps text-muted-foreground mb-3">
+                    {item.type} · {item.category}
+                  </span>
+                  <span className="text-xl font-light heading-tight group-hover:text-primary transition-colors duration-500 flex-1">
+                    {item.title}
+                  </span>
+                  <span className="mt-5 inline-flex items-center gap-2 label-caps text-primary">
+                    {item.readTime}
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="print:hidden">
+        <ConversionPaths />
+      </div>
+    </>
   );
 };
 

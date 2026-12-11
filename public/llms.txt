@@ -1,18 +1,44 @@
 # Swisscoast AG
 
-> Swiss technology company headquartered in Pfäffikon SZ, Switzerland. Founded in 2003 as Scenic Swisscoast GmbH (UID CHE-110.173.134); converted to Swisscoast AG in 2024. Serves universities, enterprises, DLT economies and foundations worldwide with advisory, software engineering, distributed ledger technology and research.
+> Institutional DLT Infrastructure for Sovereign Assets, Public Utilities & Real-World Tokenization — Engineered in Switzerland since 2003. Swisscoast AG is a privately held, for-profit Swiss stock corporation in Pfäffikon SZ (UID CHE-110.173.134), founded in 2003 as Scenic Swisscoast GmbH. It is a technology company, not a foundation and not a supervised financial institution.
+
+## Who it serves
+- 01 Municipalities & Governments: Earmarked vouchers, subsidies and participation instruments that a council can explain, audit and budget for.
+- 02 Infrastructure & Utilities: Financing and usage rights for energy, water and network operators, issued and serviced as ledger-based instruments.
+- 03 Financial Institutions & Issuers: Issuance, compliance rules and Swiss-franc settlement for banks, issuers and arrangers bringing real-world assets on-chain.
+- 04 International Organizations & Foundations: Traceable, rule-bound disbursement for UN bodies, NGOs and foundations with strict accountability requirements.
+
+## What it runs
+- Banking-grade node infrastructure: nodes in a Swiss consortium ledger (SwissDLT), sealed in Switzerland.
+- Payment solutions for municipalities: citizen wallets, QR-code payment at local businesses, one auditable record.
+- Public asset tokenization: bonds, infrastructure financing, concessions and earmarked programmes under Swiss law.
+- Live reference: Muri bei Bern (BIDI) — In Muri bei Bern, residents who volunteer for nature conservation receive BIDI biodiversity vouchers on their phone and spend them at participating local businesses. Swisscoast AG operates the platform.
 
 ## Pages
-- [Home](https://swisscoast.org/)
-- [Expertise](https://swisscoast.org/services)
-- [About](https://swisscoast.org/about)
-- [Insights](https://swisscoast.org/blog)
-- [Academy](https://swisscoast.org/learn)
-- [Contact](https://swisscoast.org/contact)
+- [Home](https://swisscoast.org/): Positioning, the Muri bei Bern proof of concept, sectors served and solutions
+- [Solutions](https://swisscoast.org/services): Public asset tokenization, payment solutions for municipalities, node infrastructure
+- [Infrastructure & Public Asset Tokenization](https://swisscoast.org/solutions/public-asset-tokenization): Use cases, Swiss-franc settlement, Swiss DLT Act, ESG, platform and commercial model
+- [Technology & Trust](https://swisscoast.org/technology): Tokenization stack, why Hedera, node infrastructure, security and data protection
+- [Case study: Muri bei Bern (BIDI)](https://swisscoast.org/case-studies/muri-bei-bern): Municipal voucher programme on a public ledger
+- [Insights](https://swisscoast.org/blog): Whitepapers, blueprints and regulatory guides
+- [Executive Briefings](https://swisscoast.org/briefings): Executive briefing and municipal onboarding programme
+- [Investors & Strategic Partners](https://swisscoast.org/investors): Investment thesis, milestones, governance, strategic roadmap
+- [About](https://swisscoast.org/about): Company, milestones since 2003, UNICEF reference, governance
+- [Contact](https://swisscoast.org/contact): Investor requests and public-sector consultations
+- [Media kit](https://swisscoast.org/media-kit): Logo, key visual, company facts, press PDF
 
-## Ecosystem observation
-Swisscoast AG closely follows the DogeOS launch through [DogeCompass](https://dogecompass.swisscoast.net/).
+## Insights
+- [How Swiss Municipalities Can Tokenize Infrastructure Projects under the DLT Act](https://swisscoast.org/blog/blueprint-municipal-infrastructure-tokenization-dlt-act) (blueprint, 2026-12-02): A practical framework for connecting municipal borrowing authority, ledger-based securities and Swiss-franc settlement, from political mandate to redemption.
+- [Digital Local Currencies and Earmarked Vouchers in the Public Sector](https://swisscoast.org/blog/digital-local-currencies-earmarked-vouchers-public-sector) (blueprint, 2026-11-26): A municipal blueprint for purpose-bound digital vouchers: policy design, Swiss legal questions, financial controls and the BIDI example in Muri bei Bern.
+- [Ledger-Based Securities (Registerwertrechte) for Public Issuers and Infrastructure Operators](https://swisscoast.org/blog/ledger-based-securities-registerwertrechte-guide) (regulatory guide, 2026-11-12): A requirement-by-requirement guide to ledger-based securities, with practical controls for issuance, transfer, custody and investor protection.
+- [From Biodiversity Vouchers to Green Bonds: Verifiable Impact for Sustainable Public Infrastructure](https://swisscoast.org/blog/green-bonds-carbon-credits-verifiable-impact) (briefing note, 2026-11-05): How public issuers can connect sustainable expenditure, digital evidence and independent review—without confusing a ledger record with verified environmental impact.
+- [Swiss-Franc On-Chain Settlement, the Missing Layer for Tokenized Public Assets](https://swisscoast.org/blog/chf-on-chain-settlement-layer) (briefing note, 2026-10-21): A decision framework for Swiss-franc settlement: wholesale central bank money, bank-led payment instructions, private stablecoins and purpose-bound vouchers.
+- [Choosing a Ledger for Public Infrastructure: Finality, Fee Predictability and Governance](https://swisscoast.org/blog/choosing-a-ledger-for-public-infrastructure) (briefing note, 2026-10-08): A procurement framework for comparing ledger finality, fees, governance, security and portability, with a reusable weighted evaluation template.
+
+## Full text
+- [Complete site content as plain text](https://swisscoast.org/llms-full.txt)
 
 ## Contact
-- Email: office@swisscoast.ch
+- Investors & strategic partners: Request Investor Deck & RWA Thesis — office@swisscoast.ch
+- Issuers, utilities & public authorities: Schedule a Public Sector / Infrastructure Consultation — office@swisscoast.ch
 - Address: Schindellegistrasse 73, 8808 Pfäffikon SZ, Switzerland

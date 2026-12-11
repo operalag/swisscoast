@@ -1,170 +1,123 @@
-import { Link } from "react-router-dom";
-import Navigation from "@/components/Navigation";
+import { Download } from "lucide-react";
 import Seo from "@/components/Seo";
+import { PageHero, Section } from "@/components/site/Section";
+import TextLink from "@/components/site/TextLink";
+import { claim, company } from "@/data/site";
+import { boilerplate, mediaKitFacts, PRESS_PDF_PATH, usageGuidelines } from "@/data/mediaKit";
+
+const downloads = [
+  { name: "Logo", file: "/media-kit/swisscoast-logo.jpeg", alt: "Swisscoast AG logo", contain: true },
+  {
+    name: "Key visual",
+    file: "/media-kit/hero-swisscoast.jpg",
+    alt: "Snow-covered Swiss Alps reflected in a deep blue mountain lake",
+    contain: false,
+  },
+];
 
 const MediaKit = () => {
-  const projectAssets = [
-    { name: "Swisscoast key visual", file: "/media-kit/hero-swisscoast.jpg" },
-  ];
-
-  const facts = [
-    ["Legal name", "Swisscoast AG"],
-    ["Founded", "2003 (as Scenic Swisscoast GmbH)"],
-    ["Headquarters", "Schindellegistrasse 73, 8808 Pfäffikon SZ, Switzerland"],
-    ["UID", "CHE-110.173.134"],
-    ["Press contact", "office@swisscoast.ch"],
-  ];
-
   return (
-    <div className="min-h-screen bg-background">
+    <>
       <Seo
-        title="Media Kit — Logo, Project Images & Press PDF | Swisscoast AG"
-        description="Download the Swisscoast AG media kit: logo files, project imagery, company facts and a press PDF. Swiss blockchain company based in Pfäffikon SZ."
+        title="Media Kit — Logo, Key Visual, Company Facts and Press PDF | Swisscoast AG"
+        description="Media kit of Swisscoast AG: logo, key visual, company facts, boilerplate and a press PDF. Institutional DLT infrastructure, engineered in Switzerland since 2003."
         path="/media-kit"
-        keywords="Swisscoast media kit, Swisscoast logo download, press kit Swiss blockchain, Medienmappe, Swisscoast AG Pfäffikon"
+        keywords="Swisscoast media kit, Swisscoast logo, press kit, Medienmappe Swisscoast AG"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "WebPage",
           name: "Swisscoast AG Media Kit",
           url: "https://swisscoast.org/media-kit",
-          description:
-            "Logo files, project imagery and a downloadable press PDF for Swisscoast AG.",
+          description: "Logo, key visual, company facts and a press PDF for Swisscoast AG.",
         }}
       />
-      <Navigation />
+      <PageHero
+        eyebrow="PRESS & MEDIA"
+        title="Media kit"
+        lead="Logo, key visual, company facts and boilerplate for editorial use, together with a two-page press PDF."
+      >
+        <a
+          href={PRESS_PDF_PATH}
+          download
+          className="inline-flex items-center gap-3 rounded-md bg-primary px-5 py-4 text-sm font-medium tracking-wide text-primary-foreground transition-colors duration-300 hover:bg-primary/90"
+        >
+          <Download className="h-4 w-4" aria-hidden="true" /> Download the press PDF
+        </a>
+      </PageHero>
 
-      <section className="pt-24 sm:pt-32 pb-12 sm:pb-20">
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="max-w-7xl mx-auto">
-            <p className="text-minimal text-muted-foreground mb-4">PRESS &amp; MEDIA</p>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-light text-architectural mb-6 sm:mb-8">
-              Media Kit
-            </h1>
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mb-8">
-              Everything you need to write about Swisscoast AG: logo, project
-              imagery, company facts and a two-page press PDF.
+      <Section ariaLabel="Boilerplate and facts">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <div className="lg:col-span-7">
+            <h2 className="label-caps text-primary mb-4">Claim</h2>
+            <p className="text-2xl sm:text-3xl font-light heading-tight">
+              {claim.headline} — {claim.tagline}
             </p>
-            <div className="flex flex-wrap gap-6 sm:gap-8">
-              <a
-                href="/swisscoast-media-kit.pdf"
-                download
-                className="text-minimal text-foreground hover:text-muted-foreground transition-colors duration-300 relative group py-2"
-              >
-                DOWNLOAD MEDIA KIT (PDF) ↓
-                <span className="absolute bottom-0 left-0 w-full h-px bg-foreground group-hover:bg-muted-foreground transition-colors duration-300"></span>
-              </a>
-              <Link
-                to="/contact"
-                className="text-minimal text-muted-foreground hover:text-foreground transition-colors duration-300 py-2"
-              >
-                ← CONTACT
-              </Link>
-            </div>
+            <h2 className="label-caps text-primary mt-12 mb-4">Boilerplate</h2>
+            <p className="text-muted-foreground leading-relaxed text-base sm:text-lg">{boilerplate}</p>
           </div>
+          <dl className="lg:col-span-5 rounded-lg bg-card border border-border shadow-elegant divide-y divide-border self-start">
+            {mediaKitFacts.map(([label, value]) => (
+              <div key={label} className="px-6 py-4">
+                <dt className="label-caps text-primary mb-1">{label}</dt>
+                <dd className="leading-relaxed">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-      </section>
+      </Section>
 
-      <section className="pb-16 sm:pb-24">
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 sm:gap-16">
-            <div>
-              <h2 className="text-minimal text-muted-foreground mb-6">LOGO</h2>
-              <div className="bg-muted p-8 sm:p-12 flex items-center justify-center mb-6">
+      <Section tone="sky" ariaLabel="Downloads">
+        <h2 className="label-caps text-primary mb-8">Images</h2>
+        <div className="grid sm:grid-cols-2 gap-6 sm:gap-10">
+          {downloads.map((asset) => (
+            <figure key={asset.name} className="rounded-lg bg-card border border-border shadow-elegant overflow-hidden">
+              <div className="aspect-[3/2] bg-secondary flex items-center justify-center">
                 <img
-                  src="/media-kit/swisscoast-logo.jpeg"
-                  alt="Swisscoast AG logo"
-                  className="w-32 h-32 sm:w-40 sm:h-40 object-contain"
+                  src={asset.file}
+                  alt={asset.alt}
                   loading="lazy"
+                  className={asset.contain ? "h-32 w-32 sm:h-40 sm:w-40 object-contain" : "h-full w-full object-cover"}
                 />
               </div>
-              <a
-                href="/media-kit/swisscoast-logo.jpeg"
-                download
-                className="text-minimal text-foreground hover:text-muted-foreground transition-colors duration-300"
-              >
-                DOWNLOAD LOGO ↓
-              </a>
-            </div>
+              <figcaption className="flex items-center justify-between gap-4 px-6 py-4">
+                <span className="font-medium">{asset.name}</span>
+                <a
+                  href={asset.file}
+                  download
+                  className="inline-flex items-center gap-2 label-caps text-primary hover:text-foreground transition-colors"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" /> Download
+                </a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </Section>
 
-            <div>
-              <h2 className="text-minimal text-muted-foreground mb-6">COMPANY FACTS</h2>
-              <dl className="space-y-4">
-                {facts.map(([k, v]) => (
-                  <div key={k} className="border-b border-border pb-4">
-                    <dt className="text-minimal text-muted-foreground mb-1">{k.toUpperCase()}</dt>
-                    <dd className="text-base sm:text-lg">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-
-              <div className="mt-8">
-                <h3 className="text-minimal text-muted-foreground mb-3">BOILERPLATE</h3>
-                <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
-                  Swisscoast AG is a Swiss technology company headquartered in Pfäffikon SZ,
-                  founded in 2003 as Scenic Swisscoast GmbH. It serves universities, enterprises,
-                  DLT economies and foundations worldwide with advisory, software engineering,
-                  distributed ledger technology and research.
-                </p>
-              </div>
-            </div>
+      <Section ariaLabel="Usage guidelines">
+        <div className="max-w-3xl">
+          <h2 className="label-caps text-primary mb-6">Usage guidelines</h2>
+          <ul className="space-y-3 text-muted-foreground leading-relaxed">
+            {usageGuidelines.map((rule) => (
+              <li key={rule} className="flex gap-3">
+                <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                {rule}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-muted-foreground leading-relaxed">
+            For other formats or an editorial enquiry, write to{" "}
+            <a href={`mailto:${company.email}`} className="text-primary underline underline-offset-4">
+              {company.email}
+            </a>
+            .
+          </p>
+          <div className="mt-6">
+            <TextLink to="/contact">Contact</TextLink>
           </div>
         </div>
-      </section>
-
-      <section className="pb-16 sm:pb-24">
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-minimal text-muted-foreground mb-6">KEY VISUAL</h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10">
-              {projectAssets.map((asset) => (
-                <div key={asset.name} className="group">
-                  <div className="w-full aspect-[3/2] bg-muted mb-3 overflow-hidden">
-                    <img
-                      src={asset.file}
-                      alt={`${asset.name} — Swisscoast project image`}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h3 className="text-sm sm:text-base font-medium mb-2">{asset.name}</h3>
-                  <a
-                    href={asset.file}
-                    download
-                    className="text-minimal text-foreground hover:text-muted-foreground transition-colors duration-300"
-                  >
-                    DOWNLOAD ↓
-                  </a>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 sm:py-24 bg-muted">
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-minimal text-muted-foreground mb-6">USAGE GUIDELINES</h2>
-            <ul className="space-y-3 text-muted-foreground text-sm sm:text-base">
-              <li>— Use the logo without distortion, recolouring or added effects.</li>
-              <li>— Keep clear space around the logo equal to at least half its height.</li>
-              <li>— Credit images as “Swisscoast AG”.</li>
-              <li>— Do not imply partnership or endorsement without written agreement.</li>
-            </ul>
-            <p className="text-muted-foreground text-sm sm:text-base mt-8">
-              Need high-resolution originals, an interview or a specific format? Write to{" "}
-              <a
-                href="mailto:office@swisscoast.ch"
-                className="text-foreground hover:text-muted-foreground transition-colors"
-              >
-                office@swisscoast.ch
-              </a>
-              .
-            </p>
-          </div>
-        </div>
-      </section>
-    </div>
+      </Section>
+    </>
   );
 };
 

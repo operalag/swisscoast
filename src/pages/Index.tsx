@@ -1,54 +1,43 @@
-import Navigation from "@/components/Navigation";
 import Seo from "@/components/Seo";
 import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import About from "@/components/About";
-import Contact from "@/components/Contact";
+import ProofOfConcept from "@/components/home/ProofOfConcept";
+import Capabilities from "@/components/home/Capabilities";
+import Sectors from "@/components/home/Sectors";
+import SolutionsTeaser from "@/components/home/SolutionsTeaser";
+import TrustTeaser from "@/components/home/TrustTeaser";
+import InsightsTeaser from "@/components/home/InsightsTeaser";
+import CompanyStrip from "@/components/home/CompanyStrip";
+import ConversionPaths from "@/components/site/ConversionPaths";
+import { claim, company } from "@/data/site";
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
+    <>
       <Seo
-        title="Swisscoast AG — Swiss Technology Partner in Pfäffikon SZ since 2003"
-        description="Swisscoast AG, founded in 2003 as Scenic Swisscoast GmbH, is a Swiss technology company in Pfäffikon SZ serving universities, enterprises, DLT economies and foundations worldwide."
+        title="Swisscoast AG — Institutional DLT Infrastructure for Sovereign Assets & Public Utilities"
+        description="Institutional DLT infrastructure for sovereign assets, public utilities and real-world tokenization. Engineered in Switzerland since 2003. Live municipal reference: Muri bei Bern."
         path="/"
-        keywords="Blockchain Firma Schweiz, Schweizer Blockchain Unternehmen, Blockchain Pfäffikon SZ, Kanton Schwyz, Blockchain Entwicklung Schweiz, Smart Contract Entwickler Schweiz, Hedera Hashgraph Schweiz, digitaler Schweizer Franken, Schweizer Stablecoin, Web3 Agentur Schweiz, DLT Beratung Schweiz, Swisscoast AG"
+        keywords="public asset tokenization Switzerland, institutional DLT infrastructure, tokenization of public utilities, municipal bond tokenization, GovTech blockchain Schweiz, Tokenisierung öffentliche Infrastruktur, Hedera Hashgraph Schweiz, Registerwertrechte, digitale Gemeindegutscheine, Swisscoast AG Pfäffikon SZ"
         jsonLd={{
           "@context": "https://schema.org",
-          "@type": "ProfessionalService",
-          name: "Swisscoast AG",
-          url: "https://swisscoast.org",
-          image: "https://swisscoast.org/media-kit/swisscoast-logo.jpeg",
-          email: "office@swisscoast.ch",
-          foundingDate: "2003",
-          alternateName: "Scenic Swisscoast GmbH",
-          priceRange: "$$$",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "Schindellegistrasse 73",
-            addressLocality: "Pfäffikon",
-            addressRegion: "SZ",
-            postalCode: "8808",
-            addressCountry: "CH",
-          },
-          geo: { "@type": "GeoCoordinates", latitude: 47.2033, longitude: 8.7797 },
-          areaServed: "Worldwide",
-          knowsLanguage: ["de-CH", "en"],
-          knowsAbout: ["Software development", "Distributed ledger technology", "Technology advisory"],
-          sameAs: [
-            "https://www.linkedin.com/company/swisscoast/",
-            "https://twitter.com/swisscoast",
-          ],
+          "@type": "WebSite",
+          name: company.name,
+          url: company.url,
+          description: claim.short,
+          inLanguage: "en",
+          publisher: { "@type": "Corporation", name: company.name, url: company.url },
         }}
       />
-      <Navigation />
       <Hero />
-
-
-      <Services />
-      <About />
-      <Contact />
-    </div>
+      <ProofOfConcept />
+      <Capabilities />
+      <Sectors />
+      <SolutionsTeaser />
+      <TrustTeaser />
+      <CompanyStrip />
+      <InsightsTeaser />
+      <ConversionPaths />
+    </>
   );
 };
 

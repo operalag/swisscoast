@@ -1,18 +1,961 @@
-# Swisscoast AG
+# Swisscoast AG — complete site content
 
-> Swiss technology company headquartered in Pfäffikon SZ, Switzerland. Founded in 2003 as Scenic Swisscoast GmbH (UID CHE-110.173.134); converted to Swisscoast AG in 2024. Serves universities, enterprises, DLT economies and foundations worldwide with advisory, software engineering, distributed ledger technology and research.
+> Institutional DLT Infrastructure for Sovereign Assets, Public Utilities & Real-World Tokenization — Engineered in Switzerland since 2003. Swisscoast AG is a privately held, for-profit Swiss stock corporation in Pfäffikon SZ (UID CHE-110.173.134), founded in 2003 as Scenic Swisscoast GmbH. It is a technology company, not a foundation and not a supervised financial institution.
 
-## Pages
-- [Home](https://swisscoast.org/)
-- [Expertise](https://swisscoast.org/services)
-- [About](https://swisscoast.org/about)
-- [Insights](https://swisscoast.org/blog)
-- [Academy](https://swisscoast.org/learn)
-- [Contact](https://swisscoast.org/contact)
+## Company
+- Legal name: Swisscoast AG (formerly Scenic Swisscoast GmbH)
+- Legal form: Aktiengesellschaft (Swiss stock corporation)
+- Founded: 8 August 2003; stock corporation since 2024
+- Registered seat: Freienbach, Canton of Schwyz; offices: Schindellegistrasse 73, 8808 Pfäffikon SZ, Switzerland
+- UID: CHE-110.173.134; register: Commercial Register of the Canton of Schwyz
+- Share capital: CHF 100,000, fully paid in, 1,000,000 registered shares
+- Positioning: Mission-critical infrastructure with jurisdictional integrity
+- E-mail: office@swisscoast.ch
 
-## Ecosystem observation
-Swisscoast AG closely follows the DogeOS launch through [DogeCompass](https://dogecompass.swisscoast.net/).
+## Sectors served
+- 01 Municipalities & Governments: Earmarked vouchers, subsidies and participation instruments that a council can explain, audit and budget for. Examples: Purpose-bound voucher schemes; Earmarked subsidies; Citizen participation in local projects.
+- 02 Infrastructure & Utilities: Financing and usage rights for energy, water and network operators, issued and serviced as ledger-based instruments. Examples: Project financing for energy and water works; Digital concessions and usage rights; Automated fee collection.
+- 03 Financial Institutions & Issuers: Issuance, compliance rules and Swiss-franc settlement for banks, issuers and arrangers bringing real-world assets on-chain. Examples: Ledger-based securities under Swiss law; Token-level compliance controls; Coupon and dividend servicing.
+- 04 International Organizations & Foundations: Traceable, rule-bound disbursement for UN bodies, NGOs and foundations with strict accountability requirements. Examples: Transparent fund flows; Conditional disbursement; Verifiable impact reporting.
+
+## Proof of concept: Muri bei Bern (BIDI)
+In Muri bei Bern, residents who volunteer for nature conservation receive BIDI biodiversity vouchers on their phone and spend them at participating local businesses. Swisscoast AG operates the platform.
+- Live operation: Launched in May 2026, in operation. Launched as a pilot with the municipality, initially for one year, replacing an earlier paper voucher. (Source: Digital Watch Observatory, 15 May 2026, https://dig.watch/updates/swiss-town-introduces-blockchain-voucher)
+- Acceptance points: Local businesses accept BIDI. Shops, restaurants and services join online, receive a wallet automatically and take payment by QR code. (Source: Map of participating businesses, https://muri.swisscoast.org/geschaefte)
+- Swiss-franc parity: 1 BIDI = 1 CHF. Vouchers are denominated at par with the franc. According to the BIDI association, the municipality backs the vouchers issued in the pilot in francs. (Source: Verein BIDI-Organisation, https://bidigut.ch/)
+- Working with authorities: A project of the municipality. Delivered by Swisscoast AG together with the Gemeinde Muri and Apps with Love AG, on Hedera. (Source: BIDI programme site, Muri bei Bern, https://muri.swisscoast.org)
+
+### How the architecture scales to larger public assets
+1. Purpose-bound vouchers (in production): Value is issued for a defined purpose, held in a citizen wallet and redeemed with approved businesses. Roles, approvals and every movement are recorded. Adds: Wallets, roles and approvals, acceptance network, public audit trail.
+2. Earmarked subsidies and fees (same architecture): The same wallets, roles and rules carry larger flows: subsidies that can only be spent as intended, and fees or tariffs collected automatically. Adds: Higher identity level, spending rules per programme, budget reporting.
+3. Bonds and infrastructure participation (same architecture): The register entry becomes a ledger-based security under Swiss law. Investors hold a claim or a participation, serviced in francs on the same ledger. Adds: Registration agreement, investor eligibility rules, custody, regulated partners.
+
+## Infrastructure & Public Asset Tokenization
+### 01 Municipal & cantonal bonds
+Public debt issued as a ledger-based security: the register keeps itself, denominations can be small enough for residents, and coupons are paid by rule rather than by file transfer.
+- Instrument: Bond or note issued as a ledger-based security
+- What the ledger adds: Holder register that is always current; Coupon and redemption payments triggered automatically; Smaller denominations for local participation
+- Legal anchor: Art. 973d ff. Code of Obligations; borrowing approved under cantonal and municipal finance law as for any bond
+- Reference: Swiss public issuers have already placed digital bonds on SIX Digital Exchange, including the Canton of Basel-Stadt (CHF 105 million, 2023) and the City of Lugano (CHF 100 million, 2024).
+
+### 02 Financing for energy & water works
+Project bonds or participation rights for hydropower, district heating, water supply and grid upgrades, with servicing that can follow metered revenues.
+- Instrument: Project bond, participation certificate or share in a utility company
+- What the ledger adds: Distributions calculated from agreed revenue data; Investor eligibility enforced at token level; One register for the whole life of a long-dated asset
+- Legal anchor: Claims and membership rights as ledger-based securities; shares where the articles of association allow it (Art. 622 CO)
+
+### 03 Digital concessions & usage rights
+Concessions, permits and capacity rights recorded as register entries with a holder, a term and a fee schedule, so that the authority always knows who holds what and what is due.
+- Instrument: Non-transferable or conditionally transferable right with expiry
+- What the ledger adds: Term, conditions and fees attached to the right itself; Fee collection and renewal reminders by rule; Transfers only with the authority's approval
+- Legal anchor: The concession remains an act of the competent authority under public law; the ledger records and administers it
+
+### 04 Earmarked subsidies & voucher schemes
+Public money that can only be spent for its intended purpose, with approved recipients and businesses, and a complete record for the audit office.
+- Instrument: Purpose-bound voucher or subsidy credit at par with the Swiss franc
+- What the ledger adds: Spending restricted to the approved purpose and network; Issuance tied to a verified activity or entitlement; Programme reporting without manual reconciliation
+- Legal anchor: Designed as a voucher within a limited network; anti-money-laundering and deposit rules assessed per programme
+- Reference: Live reference: the BIDI biodiversity vouchers of the municipality of Muri bei Bern.
+
+### Swiss-franc settlement layer
+Swisscoast has engineered Swiss-franc stablecoins since 2018 and applies that experience as the settlement layer for tokenized public and infrastructure assets.
+- Delivery versus payment: The asset and the francs change hands in one step, or not at all. No counterparty waits for the other leg.
+- Interest and coupon payments: On the payment date, every registered holder is paid according to the current register, without a paying-agent file.
+- Dividend distribution: Distributions from a utility or project company reach participants in proportion to their holding at the record date.
+- Fee and tariff collection: Concession fees, usage charges and tariffs are collected by rule and credited to the public account they belong to.
+
+### Swiss DLT Act: ledger-based securities
+The DLT Act was adopted on 25 September 2020; ledger-based securities (Registerwertrechte) have existed since 1 February 2021, the remaining provisions since 1 August 2021.
+- Requirement (Art. 973d para. 2 no. 1 CO): Creditors, but not the obligor, have the power of disposal over their rights by technical means. Technical control: Holder-controlled keys: only the holder's signature moves an entry. Compliance controls are configured so that they do not give the issuer the power to dispose of holders' rights.
+- Requirement (Art. 973d para. 2 no. 2 CO): Integrity is protected against unauthorised alteration, for example through joint administration by several independent participants. Technical control: Entries are ordered and finalised by a public network operated by independent organisations. No single party, including the issuer and Swisscoast, can rewrite them.
+- Requirement (Art. 973d para. 2 no. 3 CO): The content of the rights, the functioning of the ledger and the registration agreement are recorded in the ledger or in linked accompanying data. Technical control: Terms, registration agreement and a description of the ledger are fingerprinted and linked to the token, so every holder refers to the same documents.
+- Requirement (Art. 973d para. 2 no. 4 CO): Creditors can view the information and entries concerning them and check the integrity of the ledger without the help of third parties. Technical control: Holders verify their own entries through public explorers and mirror nodes, independently of the issuer's systems.
+Investors hold fractions of a claim or participation, not of the physical asset. Whether a specific instrument qualifies is determined by the issuer's legal counsel.
+
+### ESG and green infrastructure
+- From verified work to verified impact: In Muri bei Bern a voucher only comes into existence when conservation work has been done and approved. The same pattern, evidence first and instrument second, is what a green bond needs for its use-of-proceeds and impact reporting.
+- Green, social and sustainability bonds: The Climate Bonds Initiative recorded about USD 1 trillion of aligned green, social, sustainability and sustainability-linked issuance in 2025. Issuers in this market must show where proceeds went and what they achieved.
+- Carbon certificates with a data trail: Hedera's open-source Guardian framework supports digital measurement, reporting and verification, linking a certificate to the documents and approvals behind it. It records evidence; it does not replace the verifier.
+- A ledger with a small energy footprint: An academic study with University College London researchers modelled Hedera at 0.00002 to 0.00004 kWh per transaction. An ESG instrument should not be issued on infrastructure that undermines its own purpose.
+
+### Platform modules
+- Issuance & registry: Creates instruments as native ledger assets with fixed or managed supply and keeps the holder register.
+- Wallet & onboarding: Password-free sign-in and automatic wallet creation, so citizens and businesses need no prior ledger knowledge.
+- Roles & approvals: Administrators, organisers, businesses and participants each see their own workspace; issuance follows an approval step.
+- Acceptance & payments: QR-code payments, a dashboard for businesses and franc-denominated value at par.
+- Compliance rules: Token-level controls for who may hold and transfer an instrument, applied where its legal nature requires them.
+- Reporting & notarisation: Transaction analytics for the programme owner and reports anchored on the ledger so they cannot be changed afterwards.
+
+### Commercial model
+- White-label platform licences (recurring): Authorities, utilities and issuers license the platform and run it under their own name and rules.
+- Operation & hosting (recurring): Swisscoast operates the platform and the underlying infrastructure for the client as a managed service.
+- Per-transaction fees (recurring): A fee on issuance, payment or redemption, so cost follows actual use of the programme.
+- Project & advisory work (project): Structuring, integration and implementation for a specific issue or programme.
+
+## Payment solutions for municipalities
+- Citizen wallet without the jargon: Residents sign in with a link sent by e-mail. A wallet is created for them in the background.
+- Payment at the counter by QR code: Businesses display a code; customers scan it and pay in vouchers valued at par with the franc.
+- A workspace for every role: The municipality approves and audits, organisers issue, businesses see their receipts in real time.
+- One record for the audit office: Every issuance and payment is on one ledger. Reports can be anchored so they cannot be changed afterwards.
+
+## Banking-grade node infrastructure
+- Banking-grade nodes in a Swiss consortium: Swisscoast AG operates nodes of a banking-grade infrastructure as a member of the Association of SwissDLT Node Operators, the organisations that run SwissDLT and govern the network. (Source: https://swissdlt.tech/about.html)
+- Sealed in Switzerland: SwissDLT is an Ethereum-compatible consortium ledger. Its signers all run in Switzerland and seal a block every four seconds, so the record stays under one jurisdiction. (Source: https://swissdlt.tech/network.html)
+- Used by a bank and a city: Since 2023, acrevis Bank has issued the vouchers of the city of Gossau on SwissDLT: one redemption record shared by bank, city and shops. (Source: https://swissdlt.tech/use-cases.html)
+- Bridge provided by Swisscoast: Swisscoast provides the network's bridge to a public Ethereum network. It runs with published limits and a documented trust model. (Source: https://swissdlt.tech/docs.html#bridges)
+### Solutions on the infrastructure
+- A dedicated ledger for your organisation: Your own Ethereum-compatible chain with your signers and your governance, set up by the consortium with testing, compliance work and operations by several independent operators.
+- Managed node operations: Signer and archive nodes with monitoring and recovery, hosted in Switzerland. The consortium lists this as an offer in preparation.
+- Tools that come with the network: Explorer and open data, file timestamping without uploading the file, token issuance and a bridge to public networks.
+- Shared records for several parties: Regional vouchers, product provenance and verifiable evidence: records that several organisations share and none should own alone.
+
+## Tokenization stack
+### Stage 01: Asset origination & SPV structuring
+The asset, its cash flows and its legal wrapper are defined before anything is issued. The technology follows the structure, not the other way round.
+- Define the asset and the cash flows that service the instrument
+- Choose the issuer: the authority itself, a utility company or a project vehicle
+- Draft terms and the registration agreement
+- Obtain the approvals required under public and corporate law
+- On the ledger: Nothing moves yet. Terms and the registration agreement are prepared and fingerprinted so they can be linked to the instrument.
+- Control: Resolutions and approvals are referenced in the issuance documentation.
+- Parties: Issuer, Legal counsel, Arranger, Auditor
+- Result: Term sheet, registration agreement, approved structure
+
+### Stage 02: Smart-contract minting & compliance rules
+The instrument is created on the ledger with its supply rule and the conditions under which it may be held and transferred.
+- Create the instrument as a native ledger asset or, where the logic requires it, as a smart contract
+- Fix the supply rule: one-off, capped or managed
+- Configure who may hold the instrument and when transfers are allowed
+- Link the terms and the registration agreement to the instrument
+- On the ledger: Token creation and configuration, using the ledger's token service and its standard controls for eligibility, freeze and pause.
+- Control: Eligibility and transfer rules are enforced by the ledger itself, not by a back-office check after the fact.
+- Parties: Issuer, Swisscoast, Legal counsel
+- Result: Instrument on the ledger with linked documentation
+
+### Stage 03: Custody & KYC/AML
+Investors are identified at the level the instrument requires, and holdings are kept so that they stay the investor's property if an intermediary fails.
+- Identify investors through the issuer or a regulated intermediary
+- Admit verified wallets to the instrument
+- Offer self-custody or custody with a supervised provider
+- Keep holdings individually attributable to each investor
+- On the ledger: Eligibility status per wallet. Personal data stays off the ledger; only the fact that a wallet is admitted is recorded.
+- Control: Identity level is set per instrument: from an e-mail-verified wallet for vouchers to full identification for securities.
+- Parties: Investors, Bank or custodian, Issuer
+- Result: Admitted holders, custody arrangement, screening record
+
+### Stage 04: Secondary market & redemption settlement
+The instrument changes hands between eligible holders, is serviced in francs over its life and is redeemed and cancelled at maturity.
+- Transfers between admitted holders, on a licensed venue where the law requires one
+- Delivery versus payment against Swiss francs
+- Coupons, dividends and fees paid by rule
+- Redemption at maturity and cancellation of the instrument
+- On the ledger: Transfers with finality in seconds, scheduled payments, redemption and burn.
+- Control: Every movement is visible to the holder and the issuer and can be reported to auditors and supervisors.
+- Parties: Investors, Trading venue, Paying agent, Issuer
+- Result: Settled trades, serviced payments, redeemed instrument
+
+## Why Hedera
+- Deterministic finality in seconds (3 to 5 seconds, then final): Once a transaction has a consensus timestamp it cannot be reorganised. A payment or transfer is settled, not merely likely to stay settled. (Source: https://docs.hedera.com/evm/overview/why-hedera-for-evm)
+- Fees fixed in US dollars (USD 0.001 per token transfer): Network fees are set in dollars and published in a schedule, so the cost of a programme can be budgeted in francs years ahead instead of depending on a fee auction. (Source: https://docs.hedera.com/networks/fees)
+- Proven fault tolerance (Asynchronous Byzantine fault tolerance): The hashgraph consensus algorithm has a machine-checked proof of asynchronous Byzantine fault tolerance, completed at Carnegie Mellon University. (Source: https://hedera.com/blog/coq-proof-completed-by-carnegie-mellon-professor-confirms-hashgraph-consensus-algorithm-is-asynchronous-byzantine-fault-tolerant/)
+- Governed by named organisations (A council of up to 39 members): The network is governed by the Hedera Council, whose members serve limited terms and include Google, IBM, Deutsche Telekom, EDF, Nomura and the London School of Economics. (Source: https://hederacouncil.org/)
+- Open-source code base (Hosted by the Linux Foundation): The complete source code was contributed to Linux Foundation Decentralized Trust as project Hiero in 2024, so the technology does not depend on a single vendor. (Source: https://www.lfdecentralizedtrust.org/announcements/hedera-becomes-founding-premier-member-of-linux-foundation-decentralized-trust)
+- A Swiss ecosystem next door (The Hashgraph Association, Freienbach SZ): The Hashgraph Association is a Swiss non-profit association seated in the same municipality as Swisscoast. The two organisations conducted market research on a digital Swiss currency in 2023. (Source: https://www.hashgraph.swiss/policies/articles-of-association)
+### What an institutional buyer should weigh
+- Consensus nodes are operated by council members. The network is public to use, but not open for anyone to validate.
+- Fees are quoted in dollars but paid in HBAR, so an operator keeps a working balance and manages that exposure.
+- The council sets the fee schedule and can change it.
+
+## Security and data protection
+- Native assets before custom code: Wherever possible, instruments are created with the ledger's own token service instead of bespoke contract code. Less custom code means less that can go wrong. The BIDI voucher in Muri bei Bern is a native token with a fixed supply and no administrative, supply, freeze or wipe key. Nobody, including Swisscoast, can alter it.
+- No personal data on the ledger: A public ledger cannot forget. Names, e-mail addresses and identity documents therefore stay in conventional systems; the ledger holds wallet addresses and fingerprints only. Stated in the privacy notice of the BIDI platform.
+- Swiss and European data protection law: Platforms are operated under the revised Swiss Federal Act on Data Protection, in force since 1 September 2023, and the GDPR where it applies. For public bodies the cantonal data protection regime is assessed as well.
+- Data location agreed with each client: Where client data is hosted, and under which jurisdiction, is defined contractually with each client before a platform goes into operation.
+- Identity at the right level: A voucher needs a verified e-mail address; a security needs an identified investor. Platforms connect to external identity providers, and the Swiss state e-ID is designed for use by public and private services once its trust infrastructure is in operation. The Federal Council expects the e-ID trust infrastructure to be introduced in 2027.
+- No tracking: Citizen-facing platforms work without tracking cookies and without third-party analytics. Only the session data needed to run the service is stored. Stated in the privacy notice of the BIDI platform.
+
+## Strategic roadmap
+Quantum-resistant encryption combined with sovereign infrastructure. Public assets are issued for decades. The keys that protect them must outlast today's cryptography, and the infrastructure that runs them must remain under a jurisdiction the issuer chooses.
+- Quantum-resistant encryption: Preparing signatures and key management for post-quantum standards, so that long-dated public instruments stay secure as cryptography changes.
+- Sovereign infrastructure: Nodes, data and operations located and governed in a jurisdiction of the client's choice, with Switzerland as the home base.
+- Both, together: Long-lived encryption on infrastructure with jurisdictional integrity: the combination that mission-critical public systems require.
+
+## Milestones
+- 2003 — Founded as Scenic Swisscoast GmbH: Entered in the Swiss commercial register on 8 August 2003 as a software company for databases, reporting and online platforms.
+- 2017 — Smart contract for UNICEF: Realised an Ethereum smart contract that forwarded the proceeds of a charity auction to UNICEF's own smart contract, reported at the time as the first UNICEF Ethereum smart contract.
+- 2018 — Swiss-franc stablecoin engineering begins: Start of continuous engineering work on Swiss-franc stablecoins and franc-denominated settlement on public ledgers.
+- 2023 — Research on a digital Swiss currency: Conducted a market study on the needs and concerns around a digital Swiss currency together with the Hedera Hashgraph Association.
+- 2024 — Conversion into Swisscoast AG: Converted from a limited liability company into a stock corporation, renamed Swisscoast AG and moved its registered seat to Freienbach, Canton of Schwyz, with offices in Pfäffikon SZ.
+- 2026 — Municipal voucher programme goes live: The municipality of Muri bei Bern launches BIDI, a biodiversity voucher programme on Hedera, with Swisscoast AG as platform operator.
+
+## Executive Briefings
+### Tokenization for Public Finance — Rights, governance and the route from pilot to programme
+Assess public-sector tokenization through rights, Swiss bond precedents, lifecycle controls and accountable programme decisions.
+For: Municipal finance directors, utility leaders, treasury teams and finance committees
+1. What tokenization is — and what it is not
+2. What public bodies and utilities can tokenize
+3. The lifecycle: from structuring to redemption
+4. Governance, budget law and risk for public bodies
+5. From pilot to programme
+
+### The Swiss DLT Framework — Securities, custody, market rules and digital identity
+Understand the Swiss DLT framework and the questions it raises for issuance, custody, trading, data protection and public-sector onboarding.
+For: Public authorities, infrastructure operators, bank treasury and compliance leaders
+1. The DLT Act at a glance
+2. Ledger-based securities: Articles 973d–973i
+3. Insolvency protection, custody and infrastructure rights
+4. Trading venues, offering rules and anti-money-laundering
+5. Data protection, identity and public-sector compliance
+
+### Hedera for Institutions — Network assurance, governance and issuer controls
+A decision framework for assessing Hedera infrastructure: consensus, costs, accountability, native issuer services and defensible sustainability reporting.
+For: Municipal executives, infrastructure operators, treasury, risk and compliance leaders
+1. The network in plain language
+2. Finality and cost predictability
+3. Governance and accountability
+4. Native services for regulated issuers
+5. Sustainability and ESG reporting
+
+### Earmarked Vouchers and Municipal Onboarding — Purpose, controls and a practical municipal pathway
+A municipal decision framework for purpose-bound vouchers, using the attributed Muri BIDI example to examine legal framing, onboarding, financial controls and impact evidence.
+For: Municipal executives, programme owners, finance, procurement, data protection and merchant-service teams
+1. Purpose-bound digital value
+2. The Muri bei Bern model
+3. Legal and budget framing
+4. Onboarding citizens and merchants
+5. Measuring impact and scaling
+
+## Insights
+### How Swiss Municipalities Can Tokenize Infrastructure Projects under the DLT Act
+BLUEPRINT · PUBLIC FINANCE · 2026-12-02 · https://swisscoast.org/blog/blueprint-municipal-infrastructure-tokenization-dlt-act
+A practical framework for connecting municipal borrowing authority, ledger-based securities and Swiss-franc settlement, from political mandate to redemption.
+Key takeaways:
+- Tokenisation changes the representation of financing rights, not the authority to borrow.
+- Identify the issuer, repayment source and investor rights before selecting a ledger.
+- Municipal and cantonal prospectus treatment must not be assumed to be identical.
+- Settlement, custody and redemption need tested arrangements before issuance.
+
+A municipality considering a digital financing instrument should begin with a conventional question: what obligation is it prepared and authorised to undertake? The ledger comes later. This blueprint proposes a decision process for financing infrastructure through digitally represented rights, while keeping political authority, creditor protection and operational responsibility visible throughout the instrument’s life.
+
+The legal starting point is the Swiss Code of Obligations (CO), Articles 973d onwards. These provisions allow a right to be constituted as a ledger-based security through an agreement and a qualifying securities ledger. They do not themselves approve a municipal project, allocate borrowing powers or create a right over a physical asset. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+## Start with the financing objective
+
+Three objectives are worth testing, rather than assuming. First, could a different issuance and administration process improve financing execution after all costs are included? Secondly, could an appropriately structured offering enable citizen participation on understandable terms? Thirdly, could linked records improve scrutiny of proceeds, distributions and project reporting?
+
+Prepare a comparison against a conventional loan or bond. Include legal documentation, distribution, custody, settlement, investor support, cyber resilience and eventual migration. Do not equate smaller digital units with affordable distribution: servicing many small holdings may consume the expected saving. A proposed transparency benefit should specify exactly which information becomes easier to verify and who remains responsible for its accuracy.
+
+Keep participation distinct from ownership. A resident subscribing to a project bond would hold the contractual payment right described in the issue documents, not a segment of a water main. If civic engagement is the principal objective, ask whether a consultation or non-investment participation programme would meet it without creating a financing instrument.
+
+## Public-law authority comes before issuance
+
+There is no substitute for an issuer-specific competence memorandum. Identify the applicable cantonal legislation, municipal constitution, budget, expenditure authorisation, financing delegation and any referendum requirements. Distinguish the decision to incur project expenditure from the execution of financing. Determine whether the municipal assembly, municipal parliament or electorate must decide, and which actions the executive may subsequently take.
+
+Two verified cantonal examples show why this distinction matters:
+
+- **Zurich:** the canton’s April 2025 model constitution for assembly municipalities allocates financial powers between electorate, assembly and municipal executive. Its model provisions address assembly financial powers and executive expenditure execution; monetary limits are deliberately left for local determination. It is a model, not proof of any particular municipality’s authority. Read the adopted local constitution and, for a parliamentary municipality, its own allocation of powers. [2](https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/politik-staat/gemeinden/gemeindeorganisation/mugo/versammlungsgemeinden/mugo_versg_mit-kommentar.pdf)
+- **Bern:** the canton’s municipal finance guidance explains that execution of an approved commitment credit includes financing through external funds. It also requires the deciding body to be informed about financing, subsequent costs and affordability. The guidance distinguishes parliamentary municipalities when discussing the reporting of completed investment credits. A financing transaction should therefore be traced back to the competent expenditure decision, not treated automatically as a fresh popular vote. [3](https://www.gemeinden.dij.be.ch/content/dam/gemeinden_dij/dokumente/de/arbeitshilfen/Gemeindefinanzen/arbeitshilfe%20gemeindefinanzen%20gesamtdokument-de.pdf)
+
+Cantonal supervision is a separate workstream, not a synonym for prior approval of every bond. Bern’s guidance provides a concrete example: where a balance-sheet deficit exists, the financial plan must be submitted annually to the cantonal municipal and spatial-planning office, with a copy to the prefecture, until the deficit is eliminated. This is supervisory reporting, not a universal bond-approval rule. Ask the competent cantonal authority which additional conditions apply to the proposed issuer and its financial position. [3](https://www.gemeinden.dij.be.ch/content/dam/gemeinden_dij/dokumente/de/arbeitshilfen/Gemeindefinanzen/arbeitshilfe%20gemeindefinanzen%20gesamtdokument-de.pdf)
+
+## Compare the legal wrappers
+
+The following is a structuring worksheet, not a statement that every form is available to every municipality. Each option needs public-law and instrument-specific review. The ledger-based route supplies representation and transfer mechanics; it does not supply missing corporate powers or public authorisations. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+| Proposed structure | Right to define | Key assessment | Main diligence question |
+| --- | --- | --- | --- |
+| Direct municipal bond | Claim against the municipality | Connect borrowing execution to valid public decisions | Is repayment general municipal debt or contractually limited? |
+| Utility-company bond or participation | Debt claim or defined corporate participation | Separate company obligations from municipal obligations | Is any municipal support explicit, authorised and documented? |
+| Special-purpose vehicle | Claim against a project entity | Test cash-flow isolation, contracts and governance | What happens if construction or operating receipts disappoint? |
+| Cooperative share | Membership and associated economic rights | Check statutes, admission, transfer and exit mechanics | Can the proposed membership right validly use this representation? |
+
+Do not present an entity as insolvency-remote merely because it has a separate name. For every candidate structure, draw a diagram showing the project owner, borrower, operator, revenue collector, paying agent and investors. Add guarantees only where they actually exist and have been authorised.
+
+## A ten-step execution blueprint
+
+### 1. Obtain a political mandate
+
+Prepare an options paper describing the public purpose, conventional funding alternative, proposed investor group and maximum preparation budget. Specify decision gates. The mandate should authorise investigation, not imply that technology procurement commits the municipality to issuance.
+
+### 2. Define the asset and repayment cash flows
+
+Describe construction scope, operating responsibility and the source of debt service. Distinguish general budget resources from project receipts and restricted funds. Stress-test delayed completion, higher costs and lower collections. Document whether investors have recourse to the issuer generally, a project entity or specified contractual security.
+
+### 3. Select the wrapper and registration agreement
+
+Obtain advice on the issuer’s capacity and the proposed right. Under Article 973d, the parties must agree that the right is entered in the qualifying ledger and can be exercised and transferred only through it. Record the right’s content, ledger operation and registration agreement in the ledger or linked accompanying data. Align those documents with public approvals and issue terms. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+### 4. Set eligibility and the disclosure route
+
+FinSA Article 35 establishes prospectus duties for public offerings and trading admission. Article 36 provides offer exemptions, including professional-client-only offers, offers to fewer than 500 investors, acquisitions of at least CHF 100,000 per investor, minimum denominations of CHF 100,000, and offers not exceeding CHF 8 million over twelve months. These are alternative statutory tests, not permission to ignore other duties. Count the investors addressed, not merely successful subscribers. [4](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2019/758/20261001/en/pdf-a/fedlex-data-admin-ch-eli-cc-2019-758-20261001-en-pdf-a.pdf)
+
+Do not assume that a municipality shares a canton’s exemption. Article 37(1)(h) expressly covers securities issued or unconditionally protected by the specified unlimited and irrevocable guarantees of the Confederation or cantons, alongside other named bodies; municipalities are not named as a general category. Assess the exact issuer, guarantee and offering, and assess admission separately. A prospectus exemption is not an AML exemption or a statement about investment suitability. [4](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2019/758/20261001/en/pdf-a/fedlex-data-admin-ch-eli-cc-2019-758-20261001-en-pdf-a.pdf)
+
+### 5. Design the token and compliance controls
+
+Translate the agreed terms into an implementation specification: authorised supply, denomination, transfer conditions, investor record, corporate-action dates and redemption. Article 973d requires creditor disposal power, integrity protection and access to relevant records. Document how any administrator intervention remains consistent with those requirements; do not make unrestricted issuer seizure a default feature. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+### 6. Appoint custody and compliance providers
+
+Specify who identifies investors, verifies eligibility, maintains identity-to-holding records and handles changes of account or representative. Have counsel allocate applicable AML responsibilities by activity and provider. Request an insolvency analysis of custody, not simply evidence that addresses are technically separate. Rehearse lost-access and provider-failure procedures before subscriptions open.
+
+### 7. Contract the Swiss-franc settlement process
+
+Define when subscription money is irrevocably received and when securities are delivered. If using a linked payment arrangement, test failed payments, timeouts and reconciliation. The SNB’s Helvetia project provides wholesale central bank money on SDX, but its June 2025 extension explicitly does not commit to permanent introduction. Do not treat pilot infrastructure as an unconditional, perpetual service available directly to residents. [8](https://www.snb.ch/en/publications/communication/press-releases/2025/pre_20250630)
+
+### 8. Issue only after a documented readiness gate
+
+Require sign-off on authorisations, legal documents, investor records, operational tests, cash arrangements and support materials. Use a controlled issuance rehearsal. Confirm that subscribed amount, received funds and created rights match before declaring completion. Maintain an exception register for rejected subscriptions and refunds.
+
+### 9. Report throughout the instrument’s life
+
+Agree a reporting calendar for financial performance, proceeds allocation, material project changes and instrument events. Reconcile ledger positions with custody and accounting records. Separate independently evidenced project information from management assertions. Public reporting should avoid publishing personal investor data merely to demonstrate that a ledger exists.
+
+### 10. Redeem and preserve evidence
+
+Fund principal repayment in advance of maturity, establish the final entitlement record and reconcile completed payments. Article 973e connects performance to the ledger-identified creditor and corresponding ledger adjustment. Design cancellation or retirement of rights accordingly, including unpaid and disputed positions. Preserve accessible documents and evidence after the technology service ends. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+## What the public-sector precedents establish
+
+The examples below demonstrate digital public borrowing on regulated infrastructure. They do not establish that a municipal project token automatically has the same legal structure, distribution access or settlement arrangements.
+
+| Issuer | Verified event date | Amount | Evidence and scope |
+| --- | --- | --- | --- |
+| City of Lugano | 5 February 2024, issuance date stated by city | CHF 100 million | Second digitally native bond; dual listing on SDX and SIX Swiss Exchange; included in Helvetia III |
+| Canton Basel-Stadt | 15 November 2023, announcement; 1 December 2023, settlement | CHF 105 million | Cantonal announcement verifies size; SDX release confirms wholesale-CBDC settlement |
+
+The Lugano row follows the city’s own announcement, rather than substituting a later settlement event for issuance. Basel-Stadt’s amount comes from its own release. SDX’s 4 December 2023 announcement confirms that Basel-Stadt and Canton Zurich bonds settled on 1 December; it does not supply the sizes of both transactions, so no Zurich amount is inferred here. [5](https://www.lugano.ch/dam/jcr:fd40b8f5-d295-4bcb-990b-d825f3e46d46/20240207-cs-secondo-bond-digitale.pdf) [6](https://www.bs.ch/medienmitteilungen/fd/2023-basel-stadt-lanciert-erste-digitale-anleihe) [7](https://www.prnewswire.com/news-releases/swiss-cantons-basel-city-and-zurich-pioneer-the-settlement-of-digital-bonds-transactions-in-snbs-swiss-franc-wcbdc-on-six-digital-exchange-302003630.html)
+
+## Risks, mitigations and the approval gate
+
+Use a risk register with named owners. For deficient authority, require the competence memorandum and completed approvals. For weak project economics, retain conventional affordability and sensitivity analysis. For custody failure, require documented allocation, recovery procedures and exit assistance. For software faults, use independent review, controlled releases and tested suspension arrangements consistent with investor rights. For settlement disruption, maintain liquidity contingencies and defined failure procedures.
+
+Treat liquidity as a separate risk. A transferable instrument should not be marketed as readily saleable without evidence of an actual trading and distribution arrangement. Ask what an investor can do if no buyer appears. Likewise, do not claim that public visibility of transactions proves the underlying project has delivered its intended outcome.
+
+Before proceeding, the decision committee should be able to answer yes to each question:
+
+- Is the public purpose clear, and is the conventional financing comparator documented?
+- Are project approval, borrowing execution and supervisory obligations distinguished?
+- Are issuer, payment rights, recourse and any guarantees unambiguous?
+- Has the offering and trading-admission analysis been signed off?
+- Can eligible investors obtain workable custody and understandable documentation?
+- Have settlement, distributions, recovery and redemption been rehearsed?
+- Is someone accountable for ongoing reporting and an orderly technology exit?
+
+A negative answer should return the proposal to design, not be deferred to the issuance day.
+
+## How Swisscoast approaches this
+
+Swisscoast works rights-first: public authority, instrument terms and operational accountability are settled before a ledger is chosen. What we deliver is a traceable connection between the financing decision, the legal claim, the register and the payment process, with explicit responsibility for exceptions and long-term operation.
+
+## Important notice
+
+This article provides general information as of December 2026 and is not legal, tax or investment advice. Its blueprint is a planning framework, not confirmation that any particular municipality, instrument or technical implementation satisfies applicable requirements; obtain qualified advice and verify current law and provider arrangements before taking a decision.
+
+### Digital Local Currencies and Earmarked Vouchers in the Public Sector
+BLUEPRINT · PUBLIC FINANCE · 2026-11-26 · https://swisscoast.org/blog/digital-local-currencies-earmarked-vouchers-public-sector
+A municipal blueprint for purpose-bound digital vouchers: policy design, Swiss legal questions, financial controls and the BIDI example in Muri bei Bern.
+Key takeaways:
+- Define the entitlement and public purpose before selecting the technology.
+- A restricted merchant network does not by itself resolve Swiss AML classification.
+- Separate voucher issuance, outstanding obligations and franc settlement in the control model.
+- BIDI illustrates recognition and local redemption, not independently measured ecological impact.
+
+A municipality considering digital vouchers should begin with a public-finance question: what entitlement is being created, for whom, and against whose budget? The useful innovation is not a new monetary label. It is the possibility of expressing a narrowly defined entitlement in a form that can be issued, checked, redeemed and reconciled consistently. This blueprint proposes a decision framework, not a presumption that every programme needs a distributed ledger.
+
+## Define the instrument before choosing the technology
+
+For this blueprint, **purpose-bound digital value** means an electronically recorded entitlement whose spending or redemption is constrained by programme rules. Those constraints might concern eligible recipients, approved suppliers, qualifying purchases or an authorised period. The definition is deliberately functional: the legal classification still requires separate analysis.
+
+Four distinctions should guide the specification:
+
+- **Cash subsidy:** once paid without continuing restrictions, the recipient controls expenditure. A purpose-bound award instead retains programme conditions at redemption.
+- **Paper voucher:** the entitlement may be similar; the proposed difference is electronic administration, not necessarily different economic substance.
+- **General-purpose local currency:** a circulation-oriented design aims at repeated exchange within an area. An earmarked voucher can instead end when an approved merchant presents it for settlement.
+- **Digital record versus money held:** a balance on a screen should not be confused with the bank funds needed to honour it.
+
+Treat these as design categories, not statutory definitions. Before procurement, write a plain-language promise: who owes what, when that obligation arises, where it can be used, and how the holder obtains redress. If the promise cannot be explained without describing the software, the specification is not ready.
+
+## Start from a public purpose
+
+Volunteer recognition is one possible use; supplier-restricted assistance is another. The following are candidate policy designs, not claims that all have been deployed on ledgers:
+
+1. **Volunteer recognition:** award an entitlement after an authorised organiser confirms qualifying work.
+2. **Energy renovation:** reserve support for approved works and release payment against accepted evidence, rather than treating an application approval as proof of completion.
+3. **Mobility:** restrict assistance to approved transport services, with an explicit policy on access for people without smartphones.
+4. **Social benefits:** consider merchant or purchase restrictions only where justified by the programme mandate; preserve confidential assessment and a practicable appeals route.
+5. **Local-economy stimulus:** define the eligible business area and the settlement commitment before inviting merchants.
+6. **Tourist cards:** distinguish access to services from stored monetary value, and specify who compensates participating operators.
+
+A verified European precedent for targeted spending is Vienna’s restaurant-voucher initiative. Its [municipal announcement of 13 May 2020](https://presse.wien.gv.at/2020/05/13/das-geht-aufs-haus-stadt-wien-legt-gutscheine-fuer-restaurant-besuche-auf) described household vouchers for participating hospitality businesses. It is an example of a restricted policy instrument, not evidence that Vienna used distributed-ledger infrastructure. The transferable lesson is to specify eligible expenditure and merchant reimbursement separately from the delivery medium.
+
+## Worked example: BIDI in Muri bei Bern
+
+In Muri bei Bern, [BIDI biodiversity vouchers](https://muri.swisscoast.org) recognise local nature-conservation work: hedge maintenance, control of invasive neophytes, riparian restoration. Participants receive the vouchers in a wallet on their phone and spend them at participating local businesses and services, where the programme values **1 BIDI at 1 CHF**. Swisscoast AG operates the platform; the programme is a project of the municipality.
+
+The platform gives each role its own entry point: citizens register and receive a wallet, businesses register and manage a dashboard, organisers create activities and administrators approve them. Every voucher movement is recorded on a public ledger. What the record shows is that an approved activity took place and was recognised; it is not, by itself, an independently audited ecological result.
+
+Two things define what the voucher is. The [platform terms, dated 20 May 2026](https://muri.swisscoast.org/agb) classify BIDI as a coupon or digital proof of participation, not legal tender, a cryptocurrency or a security. Acceptance by businesses is voluntary, the assigned value is indicative, and holders have no legal entitlement to exchange, repurchase or cash payout.
+
+The funding sits with the programme's sponsors. According to the [BIDI association](https://www.bidigut.ch/) and the [local nature association](https://www.xn--nvv-mugr-d6ab.ch/2026/05/dein-engegement-wird-mit-bidi-verdankt/), the municipality of Muri bei Bern backs the vouchers issued in the pilot in Swiss francs so that participating businesses can exchange them back into francs. The lesson for any municipality designing a similar scheme: the platform terms define the instrument, while the sponsor's funding commitment is a separate arrangement that has to be documented in its own right.
+
+As a worked process, the programme separates three stages: undertake a nature activity, receive recognition in vouchers, and redeem locally. A municipality adapting this pattern should add its own documented approval and reconciliation controls around those stages, and should settle the funding account structure, settlement timetable, treatment of outstanding vouchers and expiry policy in its own programme rules. None of these can be inferred from an exchange ratio or the presence of a wallet.
+
+The distinction matters particularly for reporting. Voucher issuance can evidence recognition of an activity under programme rules. It should not, without a separate measurement method, be described as a quantified biodiversity gain or a carbon credit.
+
+## Swiss legal framing: four separate checks
+
+### Payment regulation and anti-money-laundering scope
+
+Do not import a European “limited network” exemption into a Swiss assessment. [FINMA Circular 2011/1](https://www.finma.ch/de/~/media/finma/dokumente/dokumentencenter/myfinma/rundschreiben/finma-rs-2011-01-01-01-2017.pdf), paragraphs 63–66, distinguishes an issuer selling its own goods from arrangements enabling payments between other parties. It expressly says a closed user circle does not itself determine whether the Anti-Money Laundering Act applies.
+
+The legal workstream should therefore map issuer, recipient, merchant, processor and settlement agent; identify who provides payment-system access; and test professional activity and any relevant exclusions against the actual flows. Restricting the merchant list is a control, not a complete regulatory conclusion. Ask separately whether any applicable simplified due-diligence thresholds depend on reloadability, transferability, cash withdrawal or transaction aggregation. This blueprint does not offer a universal monetary AML exemption.
+
+### Banking Act deposit questions
+
+The [Federal Department of Finance’s explanatory report of 5 July 2017](https://www.newsd.admin.ch/newsd/message/attachments/49033.pdf) discusses Banking Ordinance Article 5 exceptions, including small amounts allocated to payment instruments or systems solely for future purchases and without interest. It records FINMA practice concerning **CHF 3,000** in that context. This is a historically documented deposit-treatment threshold, not a blanket AML safe harbour or confirmation of a municipal scheme’s present classification.
+
+Obtain a current assessment of the deposit exceptions and the identity and status of the obligor before launch. In particular, distinguish a budget-funded award from money accepted from the public, and distinguish funds held by the municipality from funds received by a private operator. Do not copy a threshold into software until counsel has confirmed its scope, aggregation method and continuing applicability.
+
+### Budget authority and outstanding obligations
+
+Ask the municipal finance function to document the applicable cantonal and municipal budget, accounting and authorisation rules. The following is a proposed reconciliation discipline, not a prescribed accounting entry: opening unredeemed awards, plus valid issuance, less redemption, cancellation and legally effective expiry, should explain the closing outstanding entitlement.
+
+Decide when expenditure is recognised, what liability or commitment is recorded, and how merchant claims awaiting settlement are presented. Explain whether awards are prefunded and whether reserved cash corresponds to outstanding claims. Never treat unused balances as unrestricted savings merely because no payment has yet reached a merchant. Recognition, expiry and any release of balances should be approved under the applicable accounting framework.
+
+### Data protection and administrative fairness
+
+The [Federal Data Protection and Information Commissioner](https://www.edoeb.admin.ch/en/tasks-data-protection) distinguishes supervision of private parties and federal bodies from that of cantonal and municipal authorities, which falls to the relevant cantonal or municipal supervisory authorities. A municipal project should therefore identify the applicable public-sector regime as well as obligations affecting private service providers.
+
+As a design recommendation, keep eligibility files, addresses and sensitive benefit information outside a public ledger. Use minimal references, documented access rights and retention schedules. Obtain advice on whether apparently pseudonymous references remain personal data. Include correction, access, account recovery and complaints procedures in the service design rather than assuming a technical transaction history is sufficient.
+
+## The design decisions to approve
+
+The table is a proposed commissioning checklist, not a description of BIDI’s implementation.
+
+| Decision | Question for approval | Practical control to specify |
+| --- | --- | --- |
+| Peg | Is the entitlement denominated in francs? | Publish the conversion promise and rounding rule |
+| Expiry | Does the entitlement lapse, and on what authority? | Notices, exceptions and authorised accounting treatment |
+| Eligible merchants | Which geography, sectors and purchases qualify? | Admission criteria, review and removal procedure |
+| Redemption and settlement | When does a merchant obtain a franc claim? | Accepted-redemption record, bank reconciliation and dispute window |
+| Float | Who holds funds and bears shortfalls? | Named account holder, access controls and funding checks |
+| Identity level | What evidence is necessary for each role? | Proportionate enrolment and duplicate-award controls |
+| Offline use | What happens without connectivity or a smartphone? | Assisted channel, exposure limits and later reconciliation |
+
+Resolve refunds explicitly. A cancelled purchase should not accidentally transform a restricted entitlement into unrestricted cash. Likewise, an offline mechanism should have a defined loss allocation: convenience without an exposure limit is not a complete operating model.
+
+## Build the operating model around reconciliation
+
+Allocate a policy owner, budget owner, award approver, merchant-support function and reconciliation function. Separate the ability to approve an award from the ability to change settlement instructions. Require documented authorisation for replacement vouchers and corrections. An append-only history can preserve the original event while a subsequent authorised event records the remedy.
+
+A proposed monthly management pack should include:
+
+- awards approved, issued, redeemed, cancelled and outstanding;
+- time from qualifying activity to available entitlement;
+- time from merchant acceptance to confirmed franc settlement;
+- unmatched bank items and unresolved merchant disputes;
+- participation and redemption by cohort, with disclosure controls;
+- assisted-channel use, failed payments and recovery requests;
+- administrative cost per successfully completed award.
+
+Choose denominators before setting targets. A redemption rate should identify the issue cohort, observation period and treatment of expiry. Merchant participation should distinguish registered businesses from those accepting actual redemptions. Programme evaluation should ask whether the policy objective was achieved, rather than equating wallet registrations or transaction counts with public benefit.
+
+Test the complete service with an incorrect award, a lost access credential, a merchant refund and an unavailable settlement bank interface. Require evidence that totals reconcile after each scenario. The acceptance criterion should be a controlled service, not simply a successful demonstration payment.
+
+## Extending the architecture without overstating the precedent
+
+The same conceptual components—eligibility, authorisation, restricted entitlement, evidence and reconciliation—could support renovation subsidies or larger earmarked transfers. A concession-fee workflow could reuse references linking obligations, approved calculations, invoices and payment confirmation. That is an architectural proposition, not a statement that these instruments share a legal classification or that such transactions have been completed.
+
+For larger flows, reassess approvals, custody, counterparty exposure, procurement and dispute resolution from the beginning. A voucher pilot is not permission to increase financial scale automatically. Commission a comparison with an ordinary database and bank-payment workflow; retain the ledger only where independent parties genuinely benefit from shared verification.
+
+## How Swisscoast approaches this
+
+Swisscoast operates the BIDI platform for Muri bei Bern. We treat purpose, entitlement and reconciliation as the commissioning questions; the ledger serves the operating model rather than defining it. A specification should make the financial promise, approval boundaries, privacy requirements and recovery process understandable to the municipality before any platform is selected.
+
+## Important notice
+
+This article provides general information as of December 2026 and is not legal, tax or investment advice. Programme design, regulatory classification and accounting treatment require assessment of the specific arrangements and applicable rules by appropriately qualified advisers and the responsible authorities.
+
+### Ledger-Based Securities (Registerwertrechte) for Public Issuers and Infrastructure Operators
+REGULATORY GUIDE · REGULATION · 2026-11-12 · https://swisscoast.org/blog/ledger-based-securities-registerwertrechte-guide
+A requirement-by-requirement guide to ledger-based securities, with practical controls for issuance, transfer, custody and investor protection.
+Key takeaways:
+- A qualifying ledger and a registration agreement are both necessary.
+- Ledger-based rights do not convey ownership of the underlying physical infrastructure.
+- Custodian insolvency segregation is conditional and does not eliminate issuer credit risk.
+- The legal requirements need demonstrable technical and organisational controls.
+
+A ledger entry is not, by itself, a financing right. For public issuers and infrastructure operators, the relevant question is whether an identifiable right has been validly constituted, whether the register meets the statutory requirements and whether investors can exercise that right through a workable custody and payment arrangement. This guide separates those questions from the choice of network or software.
+
+The central framework is Articles 973d–973i of the Swiss Code of Obligations (CO), introduced through the federal legislation adapting existing laws to distributed-ledger technology. The official amending Act is the primary statutory reference used below; the implementation recommendations are a proposed evidence framework, not an official certification standard. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+## What changed, and when
+
+The Federal Council’s commencement notice confirms that the provisions enabling ledger-based securities took effect on **1 February 2021**. The DLT legislation was an umbrella amendment to existing laws, not a single licence for digital-asset businesses. The notice identifies changes to the CO, the Intermediated Securities Act and private international law in that first phase. [2](https://www.admin.ch/en/nsb?id=81563)
+
+The infrastructure framework subsequently included a DLT trading-facility category. FINMA’s announcement of its first licence records **1 August 2021** as the relevant commencement date for that framework. Keep the two dates distinct: legal constitution of a ledger-based right and licensing of a trading infrastructure are different matters. [4](https://www.finma.ch/en/news/2025/03/20250318-mm-dlt-handelssystem/)
+
+For an issuer, the practical consequence is a division of work. Instrument counsel defines the right and its legal form. Public-law or corporate counsel checks power and authorisation. Operational teams establish custody, payment and continuity arrangements. Technical teams must demonstrate that the agreed register actually performs the functions on which the legal analysis depends.
+
+## Article 973d: constitution and the securities ledger
+
+Article 973d(1) requires an agreement under which the right is entered in a qualifying securities ledger and can be exercised and transferred only through that ledger. A database used merely to mirror a separate definitive register should not be described as satisfying this structure without further analysis. The documents must identify which record is legally operative. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+Article 973d(2) then sets four requirements:
+
+1. **Creditor control:** technical procedures must give creditors, not the debtor, power to dispose of their rights.
+2. **Integrity:** appropriate organisational and technical measures must protect against unauthorised alteration. The statute gives joint administration by multiple independent participants as an example.
+3. **Documented content and operation:** the right’s content, register operation and registration agreement must be in the register or linked accompanying data.
+4. **Inspection and verification:** creditors must be able to inspect information and entries concerning them and verify the integrity of the relevant register content without third-party intervention. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+Article 973d(3) places an organisational duty on the debtor: the ledger must be appropriate to its purpose and operate in accordance with the registration agreement at all times. A network’s general technical description is therefore insufficient. The issuer needs an explanation of the complete arrangement, including application logic, permissions, documents and operational dependencies. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+As a design recommendation, keep administrator powers narrow, disclosed and reviewable. If a service provider can silently rewrite entitlements, the legal team should examine that capability against creditor control and integrity requirements. If documents are linked, preserve durable versions and demonstrate that investors can retrieve the governing version after a software migration.
+
+## Articles 973e and 973f: effects and transfer
+
+Article 973e connects performance to the creditor identified by the ledger and the corresponding adjustment of that ledger. Performance at maturity to the ledger-identified creditor can discharge the debtor even if that person is not the true creditor, unless the debtor acts fraudulently or with gross negligence. This makes reliable entitlement records and exception handling central to payment operations. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+The same article protects an acquirer who obtains the right from the creditor shown in the ledger despite that transferor lacking disposal authority, unless the acquirer acts in bad faith or with gross negligence. It also limits the defences the debtor can raise, subject to the categories specified in the article. Good-faith acquisition is a qualified legal protection, not an assertion that every technically successful transaction is legally unchallengeable. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+Under Article 973f(1), transfers follow the registration agreement. Paragraph 2 addresses dispositions where bankruptcy, seizure or a debt-restructuring moratorium affects the creditor: the statutory protection requires prior submission, irrevocability under the relevant system rules and actual registration within 24 hours. Paragraph 3 gives priority to the good-faith recipient of a certificated security over a competing good-faith recipient of the ledger-based right relating to the same entitlement. Avoid duplicate representations. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+The implementation brief should therefore define submission, irrevocability, registration and the evidence retained for each. Do not equate network confirmation with every aspect of insolvency-law effectiveness. Reconcile any conversion from an earlier form of security and retain proof that superseded representations cannot circulate independently.
+
+## Articles 973g and 973h: collateral and lost access
+
+Article 973g permits security to be created without transferring the ledger-based security where the security interest is visible in the register and only the secured party can dispose of the right if the secured obligation is not satisfied. It also refers to the Civil Code rules governing retention and pledges of securities and rights. A platform label saying “pledged” does not alone establish the required control or legal effectiveness. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+Article 973h provides for judicial cancellation where the entitled person credibly demonstrates original disposal power and its loss. Following cancellation, the right may be asserted outside the register or a replacement requested from the debtor at the entitled person’s expense. The parties can provide a simplified cancellation procedure through the specified procedural adjustments. This is not a general authorisation for an issuer to overwrite disputed holdings unilaterally. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+Recommended recovery procedures should distinguish loss of signing access, a compromised credential, disputed title and a court-directed replacement. Each needs its own escalation path. A helpdesk should never improvise the legal effect of an administrative reset.
+
+## Article 973i: information and liability
+
+The debtor must inform each acquirer about the content of the right, how the ledger works and the measures protecting its functioning and integrity. The article applies also to a right offered as a ledger-based security. The debtor is liable for damage caused by inaccurate, misleading or legally non-compliant information unless it proves that it exercised the required care; agreements excluding or limiting that liability are void. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+Prepare an investor-facing description that matches the actual deployment. Record material dependencies and intervention powers rather than relying on broad statements about decentralisation. Proposed internal controls include document ownership, legal review of technical descriptions, change approval and a history of investor communications.
+
+## Distinguish the forms of security
+
+This functional comparison is intended for structuring discussions. Article 973c addresses simple uncertificated securities, Article 973d the ledger-based form, and the DLT amendments also connect the framework to intermediated securities. The precise creation and disposal formalities of the selected form require instrument-specific review. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+| Form | Functional starting point | Record or representation to identify | Structuring caution |
+| --- | --- | --- | --- |
+| Certificated security | Right linked to a security document | Definitive certificate and custody chain | Avoid a surviving certificate competing with a digital representation |
+| Simple uncertificated security | Uncertificated right under Article 973c | Issuer’s legally relevant records | Do not assume a digital record has ledger-based transfer effects |
+| Intermediated security | Custody and account-based holding framework | Relevant custodian and securities-account arrangement | Analyse intermediary rules, not just the underlying token |
+| Ledger-based security | Agreement and qualifying ledger under Article 973d | Legally operative ledger and linked terms | Evidence creditor control, integrity and the agreed transfer mechanism |
+
+## Represent the right, not the dam
+
+Article 973d concerns a right constituted through agreement and registration. The DLT amendment also expressly allows corporate shares to be issued as ledger-based rights where the statutory conditions are met. Those provisions do not make a register entry a conveyance of physical infrastructure. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+For a proposed bond, describe the payment claim. For a corporate participation, describe the membership and economic rights under the applicable company documents. A fractional denomination can divide the relevant claim or participation; it must not be presented as a fractional proprietary interest in a dam, pipe or electricity network merely because the proceeds fund that asset.
+
+A useful drafting test is to remove every reference to technology and read the investor-rights clause again. Against whom can the investor enforce payment? Who owns the infrastructure? Is there actual security, and how is it constituted? If the documents cannot answer, the representation layer is being asked to conceal a structuring gap.
+
+## Insolvency: allocation is not a guarantee
+
+DEBA Article 242a addresses surrender of crypto-based assets controlled by a bankrupt custodian. The statutory conditions include an undertaking to keep the assets available for the claimant at all times and either individual allocation or allocation to a pool with the claimant’s share ascertainable. Article 242b separately addresses access to, or surrender of, data where a third party establishes a legal or contractual entitlement. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+The DLT amendments to Banking Act Article 16 include qualifying crypto-based assets among custody assets, with corresponding allocation conditions. Article 37d provides for segregation of custody assets through the referenced intermediated-securities provisions, including treatment of a shortfall for pooled custody. Do not replace these conditional rules with an unqualified claim that assets are protected in every insolvency. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+Custodian segregation and issuer solvency answer different questions. Recovering a security from a failed custodian does not make the issuer’s payment promise risk-free. Recommended diligence should request allocation records, reconciliation evidence, contractual availability obligations, recovery costs and procedures for accessing essential data after service-provider failure.
+
+## Trading, offering and AML touchpoints
+
+On **18 March 2025**, FINMA announced a DLT trading-facility licence for **BX Digital AG**, its first such licence. FINMA described a small facility aimed at supervised participants, usually banks, and stated that it did not provide custody. The announcement also discusses continuity and public-blockchain settlement risks. Do not treat this licence as approval of unrelated issuers, ledgers or instruments. [4](https://www.finma.ch/en/news/2025/03/20250318-mm-dlt-handelssystem/)
+
+FinSA Article 35 covers public offers and trading admission, including corresponding application to DLT-facility admission. Article 36 contains offer exemptions; Article 37 includes specified issuer and security categories. Municipal status alone should not be substituted for the provision’s express reference to the Confederation and cantons. An offering analysis should examine both the initial distribution and intended subsequent admission or resale. [3](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2019/758/20261001/en/pdf-a/fedlex-data-admin-ch-eli-cc-2019-758-20261001-en-pdf-a.pdf)
+
+AMLA analysis should follow the actual services: payment, exchange, custody and other intermediation require activity-specific assessment. A technology label does not settle it. FINMA’s stablecoin guidance illustrates the separate scrutiny applicable to a payment instrument, including identification and monitoring concerns; that payment-layer analysis should not be confused with the validity of the security itself. [5](https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/4dokumentation/finma-aufsichtsmitteilungen/20240726-finma-aufsichtsmitteilung-06-2024.pdf)
+
+## Legal requirement → technical control
+
+These are proposed controls and evidence, not statutory safe harbours. The legal requirements derive from Articles 973d–973i and the insolvency provisions discussed above. [1](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+| Legal requirement | Technical control | Evidence to request |
+| --- | --- | --- |
+| Creditor disposal power | Restricted, documented signing and intervention permissions | Key-role matrix and adversarial permission tests |
+| Integrity protection | Controlled upgrades, independent validation and tamper-evident records | Architecture, change history and recovery tests |
+| Linked terms and agreement | Versioned documents with durable identifiers | Retrieval demonstration and governing-version record |
+| Investor inspection and verification | Exportable records and independent verification tools | Test from an investor-controlled environment |
+| Agreed transfer rules | Validated transfer logic and eligibility checks | Successful and rejected-transfer test cases |
+| Collateral control | Visible encumbrance and tested enforcement permissions | Default and release scenarios reviewed by counsel |
+| Lost-access procedure | Controlled case handling linked to legal decisions | Recovery rehearsal and decision audit trail |
+| Issuer information duty | Approved description tied to deployed configuration | Disclosure sign-off and update history |
+| Custody allocation | Segregated allocation records and reconciliations | Reconciliation reports and insolvency handover package |
+
+## How Swisscoast approaches this
+
+Swisscoast works with a requirement-to-evidence matrix: the legal right, the governing agreement, the deployed controls and the operational owner remain traceable. Our architecture reviews ask what an investor can verify and recover, not merely whether a transaction appears on a ledger.
+
+## Important notice
+
+This article provides general information as of December 2026 and is not legal, tax or investment advice. It is not a legal opinion, a regulatory approval or confirmation that any instrument or implementation complies with Swiss law; qualified advisers should assess the current legislation, facts and contractual arrangements.
+
+### From Biodiversity Vouchers to Green Bonds: Verifiable Impact for Sustainable Public Infrastructure
+BRIEFING NOTE · SUSTAINABILITY · 2026-11-05 · https://swisscoast.org/blog/green-bonds-carbon-credits-verifiable-impact
+How public issuers can connect sustainable expenditure, digital evidence and independent review—without confusing a ledger record with verified environmental impact.
+Key takeaways:
+- Separate allocation of proceeds, completed activity and measured environmental outcomes.
+- Digital issuance does not replace green-bond frameworks or independent review.
+- Shared ledgers can preserve evidence provenance but cannot validate faulty source data.
+- Energy estimates need dated assumptions and a whole-application assessment.
+
+A voucher recognising conservation work and a bond financing environmental infrastructure have different legal and financial functions. They nevertheless raise a common governance question: can a reviewer connect an authorised activity, the money assigned to it and the evidence supporting the resulting claim? Digital infrastructure is useful when it makes those connections inspectable. It is not a substitute for defining the claim or independently examining its basis.
+
+## A substantial market, with important measurement boundaries
+
+The [Climate Bonds Initiative’s Global State of the Market 2024](https://www.climatebonds.net/files/documents/publications/Climate-Bonds_Sustainable_Debt_2024_Global-State-of-the-Market_24-Sep-2025.pdf) reports USD6.9 trillion of recorded cumulative green, social, sustainability and sustainability-linked debt by the end of 2024, of which USD5.7 trillion met its alignment methodologies. These are not interchangeable totals: recorded labels and methodology-aligned instruments describe different populations.
+
+For 2024, the report gives approximately USD1.05 trillion of aligned issuance. Green issuance contributed USD671.7 billion, with reported year-on-year growth of 9%; social and sustainability issuance grew by 9% and 32%, respectively. The broader aggregate also includes sustainability-linked bonds, which should not be silently presented as use-of-proceeds green, social and sustainability bonds. These dated observations establish market scale and category growth; they are not a December 2026 market estimate.
+
+There is a further reason for precision. The report’s highlights describe aggregate growth as 11% relative to USD946.9 billion in 2023, while another summary bullet states 31%. This note does not choose between those conflicting aggregate growth statements. It uses the category-specific figures above and retains the reporting date and methodology boundary. An institutional impact report should apply the same discipline to its own inconsistent data rather than letting an attractive headline decide the result.
+
+## The Swiss sovereign reference point
+
+The [Swiss Confederation’s July 2022 Green Bond Framework](https://www.efv.admin.ch/dam/en/sd-web/Fm3xDBwolhAZ/Beilage-01-Rahmenwerk-gruene-Eidg-Anleihen-e.pdf) sets out eligible expenditure, selection, management of proceeds, reporting and external review. Its expenditure categories include clean transportation; agriculture, forestry, natural landscapes and biodiversity; and green buildings and energy efficiency. It provides a domestic reference for organising evidence around public expenditure rather than around a technology label.
+
+For a municipal or utility issuer, the useful questions are practical. Which budget lines are eligible? How are allocations checked? What happens when an initially eligible project changes? Which impacts can be reported directly, and which depend on models or third-party evidence? A smaller issuer should answer those questions in proportion to its programme, without suggesting that adopting a similar reporting architecture confers the Confederation’s status.
+
+## What the issuer needs to evidence
+
+The [ICMA Green Bond Principles](https://www.icmagroup.org/sustainable-finance/the-principles-guidelines-and-handbooks/green-bond-principles-gbp/) organise the voluntary framework around four core components: use of proceeds, process for project evaluation and selection, management of proceeds, and reporting. They also identify the importance of a green-bond framework and external review. Digital issuance does not remove any of those workstreams.
+
+Translate them into an evidence specification:
+
+1. **Use of proceeds:** identify eligible expenditure and retain the underlying basis for allocation.
+2. **Evaluation and selection:** record the criteria, decision-maker, approval and relevant version of the framework.
+3. **Management of proceeds:** reconcile allocations, unallocated amounts and subsequent changes without counting the same expenditure twice.
+4. **Reporting:** distinguish financial allocation from environmental results, publish methods and disclose material limitations.
+
+The [European Commission’s explanation of the European Green Bond Standard](https://finance.ec.europa.eu/events/getting-ready-european-green-bond-standard-stakeholder-workshop-2024-10-22_en) states that the voluntary standard became available on **21 December 2024**. It relies on EU taxonomy criteria and introduces an EU-level registration and supervision system for external reviewers, supervised by ESMA. It should therefore be described as an available regulatory framework, not as a proposal awaiting introduction. Whether to use the designation requires a separate transaction-specific assessment; an ICMA-aligned instrument is not automatically a European Green Bond.
+
+## Biodiversity recognition is not carbon-credit issuance
+
+In Muri bei Bern, [BIDI biodiversity vouchers](https://muri.swisscoast.org) are awarded for nature-conservation work such as hedge maintenance, control of invasive neophytes and riparian restoration. The programme values **1 BIDI at 1 CHF** at participating local businesses and services. Swisscoast AG operates the platform, on which a voucher only comes into existence once an approved activity has taken place.
+
+The [platform terms, dated 20 May 2026](https://muri.swisscoast.org/agb) classify BIDI as a coupon or digital proof of participation, not legal tender, a cryptocurrency or a security; acceptance is voluntary and there is no legal entitlement to a cash payout.
+
+According to the [BIDI association](https://www.bidigut.ch/) and the [local nature association](https://www.xn--nvv-mugr-d6ab.ch/2026/05/dein-engegement-wird-mit-bidi-verdankt/), the municipality backs the vouchers issued in the pilot in Swiss francs. That funding commitment belongs to the programme's sponsors and is separate from the platform itself.
+
+That example offers a useful boundary. Evidence that an approved volunteer activity occurred is not automatically evidence of an additional tonne of avoided emissions, a permanent removal or a quantified change in ecological condition. Do not convert a franc-denominated reward into an environmental unit by implication. A financing instrument can reference records of activity, but its impact claims need their own measurement and verification basis.
+
+## The integrity problem starts before the ledger
+
+The [Integrity Council for the Voluntary Carbon Market’s Core Carbon Principles](https://icvcm.org/core-carbon-principles/) identify requirements including additionality, permanence, robust quantification, independent validation and verification, and no double counting. These are substantive tests. A uniquely numbered record alone cannot establish that an activity would not otherwise have happened or that stored carbon will remain stored.
+
+An issuer should distinguish at least three types of statement: money was allocated; an activity was completed; an environmental outcome was achieved. Each calls for different evidence and potentially a different reviewer. Equipment installation is not measured energy saving. Estimated energy saving is not necessarily a transferable carbon credit. Purchasing a credit is not the same claim as reducing the issuer’s own operational emissions.
+
+Require a process for discovering and correcting errors. A subsequent correction should explain the affected reporting periods, allocations and instruments. Preserving an earlier statement is useful for accountability only if users can also see that it was superseded.
+
+## What a ledger can contribute
+
+As an architectural proposal, a shared ledger can record tamper-evident references to approvals, allocation events and signed measurement submissions. A reviewer could then follow an instrument identifier to a project, its approved expenditure and a versioned evidence package. Access-controlled source systems should retain personal, commercially sensitive and technically detailed records where appropriate.
+
+Digital measurement, reporting and verification—dMRV—should be specified as a controlled workflow rather than a stream of unexplained sensor readings. Record instrument calibration, data ownership, missing observations, calculation versions, reviewer decisions and exceptions. Link a reported result to the method that generated it, not just to the latest file with the same name.
+
+The [documentation of the open-source Guardian](https://guardian.hedera.com/) describes a policy workflow engine that digitises methodology requirements and supports environmental-asset workflows using Hedera as a trust layer. This is relevant infrastructure for organising attestations and review steps. It does not mean every policy implemented in the software has been approved by a standard setter or that the resulting environmental claims have passed independent verification.
+
+## Where shared records do not help
+
+A ledger cannot inspect a wetland, calibrate a meter or resolve an unrealistic counterfactual. It cannot stop duplicate claims made in an unconnected registry merely by maintaining uniqueness within its own system. Nor does linking a bond to a project record establish that investors own the underlying environmental attributes.
+
+For procurement, turn these limitations into requirements. Specify authoritative registries, rights to environmental attributes, reviewer independence, correction procedures and the conditions for suspension of reporting. Ask whether data providers have incentives to overstate performance. A durable false statement is still false; the advantage of the system should be accountable provenance and correction, not a promise of infallibility.
+
+## Public precedents: digital bonds are not hypothetical
+
+On [16 February 2023, the Hong Kong Monetary Authority announced](https://www.hkma.gov.hk/eng/news-and-media/press-releases/2023/02/20230216-3/) the government’s HK$800 million tokenised green-bond offering. The announcement describes delivery-versus-payment settlement across a private blockchain network and the role of the Central Moneymarkets Unit. It also distinguishes technical records from their legal effect, explaining statutory settlement finality and legally definitive ownership records for platform participants.
+
+On [7 February 2024, the authority announced](https://www.hkma.gov.hk/eng/news-and-media/press-releases/2024/02/20240207-6/) around HK$6 billion equivalent of digital green bonds across Hong Kong dollar, renminbi, US dollar and euro tranches. The announcement describes access through existing market-infrastructure linkages and the integration of green disclosures into the digital platform. These are dated public precedents for issuance and information architecture, not proof that tokenisation independently improves environmental outcomes.
+
+## Energy use belongs in the infrastructure assessment
+
+A sustainability-labelled instrument should not exclude its own digital infrastructure from scrutiny. In [the original proof-of-stake energy study](https://arxiv.org/html/2302.00627v3), the published table estimates Hedera energy consumption at **0.000003 kWh per transaction**, equivalent to **0.003 Wh**. Cite that as a modelled, study-specific estimate, not a guaranteed present-day consumption level for every application action.
+
+The paper discusses modelling boundaries and differences in throughput and validator assumptions. Those qualifications matter: a per-transaction allocation depends on the denominator, and an application action may require several network operations. Storage, sensors, application servers and reviewer systems also belong in the project’s wider assessment. Do not turn a low historical ledger estimate into an unsupported “zero-impact” claim.
+
+## Map each claim to evidence and responsibility
+
+The following is a proposed assurance matrix, informed by the ICMA components and carbon-integrity principles above. Exact review scope should be agreed rather than inferred from a job title.
+
+| Impact claim | Evidence package | Who should verify |
+| --- | --- | --- |
+| Proceeds allocated to eligible expenditure | Approved framework, invoices, allocation register, reconciliation | Finance control and appointed allocation reviewer |
+| Renovation completed | Acceptance documents, asset identifiers, completion checks | Responsible engineer or independent technical reviewer |
+| Energy consumption reduced | Meter data, baseline, weather adjustments, calculation version | Qualified energy specialist within an agreed assurance scope |
+| Biodiversity condition improved | Defined indicators, surveys, location and observation periods | Appropriately qualified ecological reviewer |
+| Carbon credit valid and retired | Methodology, registry identity, serial numbers, retirement evidence | Relevant programme bodies and independent reviewer |
+| Digital trail complete | Access logs, signed submissions, correction and retention records | Technology assurance function, separately from impact assessment |
+
+## Commission a reporting system, not a demonstration
+
+Begin with one claim and trace it backwards to its source. Ask a reviewer to reproduce the calculation and a finance officer to reproduce the allocation. Then test a changed project, a defective observation and a disputed claim. Define who can correct the record, how investors are notified and how an old report remains interpretable.
+
+Only after those tests should the issuer decide whether shared ledger references improve the existing reporting process enough to justify the operating burden. The relevant benefit is stronger evidence continuity across organisational boundaries, not the number of digital records created.
+
+## How Swisscoast approaches this
+
+Swisscoast separates the financial instrument, the expenditure trail and the environmental claim. Each needs its own authority and evidence. Shared infrastructure connects those layers while preserving reviewer independence, confidential source records and a clear process for correcting published information.
+
+## Important notice
+
+This article provides general information as of December 2026 and is not legal, tax or investment advice. Market figures are historical observations with stated methodological boundaries; any financing, environmental claim or regulatory designation requires its own professional assessment and supporting evidence.
+
+### Swiss-Franc On-Chain Settlement, the Missing Layer for Tokenized Public Assets
+BRIEFING NOTE · SETTLEMENT · 2026-10-21 · https://swisscoast.org/blog/chf-on-chain-settlement-layer
+A decision framework for Swiss-franc settlement: wholesale central bank money, bank-led payment instructions, private stablecoins and purpose-bound vouchers.
+Key takeaways:
+- The security and cash legs need a single, documented settlement design.
+- Helvetia remains a pilot rather than a commitment to permanent wholesale CBDC.
+- The SBA’s 2025 proof of concept represented payment instructions, not a new form of money.
+- Private stablecoins and vouchers require separate analysis of claims, access and redemption.
+
+A public issuer can define a digital bond precisely and still have an incomplete financing process. The unresolved element may be the payment arrangement: how subscription money arrives, how securities are delivered against it, how periodic distributions reach investors and how principal is repaid. This briefing proposes a framework for assessing that cash leg without assuming that every Swiss-franc-denominated digital instrument is equivalent.
+
+The recommended starting point is a payment-chain diagram. Identify the payer, the legal payment obligation, the payment provider, the asset or instruction used, the recipient and the evidence of discharge. Then repeat the exercise for a failed transfer, a provider outage and the end of the instrument’s life. A label such as “on-chain francs” answers none of those questions by itself.
+
+## Why the cash leg matters
+
+For this note, delivery versus payment means a design intended to link securities delivery with payment so that one is not completed without the other on the agreed terms. The project team should specify whether that linkage occurs within one system, through coordinated instructions or through contractual and operational controls across systems. Do not describe a process as atomic merely because both legs involve digital records.
+
+There are at least four operational cases to design:
+
+- **Subscriptions and secondary transfers:** establish when money is committed, when the right changes hands and how incomplete transactions unwind.
+- **Coupons and dividends:** establish who is entitled, who authorises the distribution, how the amount is determined and what happens to unsuccessful payments.
+- **Fees and tariffs:** establish the legal basis of the receivable, the payer’s identity where required and the event that discharges the bill.
+- **Earmarked disbursements:** establish who may release funds, what evidence is required and how disputes or unused balances are handled.
+
+Automation should implement those decisions, not make them implicitly. A programmed transfer can be technically successful while still being directed to an ineligible account, based on the wrong entitlement record or inconsistent with a payment obligation. Treat the link between legal entitlement and operational instruction as a control point.
+
+## Four Swiss-franc approaches
+
+The SNB, the Swiss Bankers Association (SBA) and FINMA describe different arrangements with different claims and operating models. Their publications should not be read as interchangeable endorsements of a single settlement asset. [1](https://www.snb.ch/en/publications/communication/press-releases/2025/pre_20250630) [2](https://www.swissbanking.ch/_Resources/Persistent/7/9/e/a/79ea024daa9834c99fc299db5d5f69c4317525a2/20250916_Ergebnisbericht%20PoC%20Deposit%20Token_EN_FINAL.pdf) [3](https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/4dokumentation/finma-aufsichtsmitteilungen/20240726-finma-aufsichtsmitteilung-06-2024.pdf)
+
+| Approach | What must be understood | Potential role to assess | Main constraint or diligence question |
+| --- | --- | --- | --- |
+| Wholesale central bank money in Helvetia on SDX | Central bank money provided for financial institutions in a pilot | Institutional digital-securities settlement | Access through the relevant infrastructure; no commitment to permanence |
+| Bank-led deposit-token model | In the SBA’s 2025 proof of concept, a digital payment instruction debiting and crediting bank accounts | Conditional and interoperable bank payment workflows | Distinguish the instruction from the deposit and settlement asset |
+| Privately issued franc stablecoin | Instrument-specific claim, issuer and stabilisation arrangement | Programmable transfers where legally and operationally suitable | Issuer, redemption, reserve or guarantee structure, and AML obligations |
+| Purpose-bound voucher | Programme-defined entitlement within stated acceptance and redemption rules | Restricted benefits or local participation programmes | Not a general settlement substitute merely because denominated in francs |
+
+The voucher row is a proposed programme-design category, not a finding that a particular programme is exempt from financial-market law. Before choosing it, define whether the holder receives a discount, a claim for goods or services, or a monetary redemption claim. Those distinctions need legal assessment rather than inference from the word “voucher”.
+
+### Wholesale central bank money: Helvetia
+
+The SNB’s **30 June 2025** announcement states that it has provided wholesale central bank digital currency for financial institutions on SDX since the end of 2023. It extended the pilot until **at least mid-2027**, while explicitly stating that the extension is not a commitment to introduce wholesale CBDC permanently. Those qualifications belong in any public issuer’s procurement and continuity analysis. [1](https://www.snb.ch/en/publications/communication/press-releases/2025/pre_20250630)
+
+The same announcement expands Helvetia to include settlement of tokenised assets with traditional central bank money through an RTGS link. It provides BX Digital with a production-environment connection to the Swiss Interbank Clearing system. This establishes an important comparison: connecting digital securities to existing payment infrastructure is another design path, not necessarily a failure to make the money leg sufficiently digital. [1](https://www.snb.ch/en/publications/communication/press-releases/2025/pre_20250630)
+
+For an issuer, the questions are practical. Which institution provides access? Which cash and securities accounts are needed? What hours and cut-offs apply? What happens if a transaction is initiated but not completed? Ask for documented service arrangements and a migration plan rather than assuming that a central-bank pilot directly serves every investor or public payment use case.
+
+### Deposit tokens: read the actual model
+
+The SBA’s **September 2025** results report describes a proof of concept conducted with PostFinance, Sygnum Bank and UBS. It tested peer-to-peer payments between clients of different banks and an escrow-like conditional settlement case using a public blockchain with permissioned access and SIC settlement. The report is evidence of a test, not proof of universal commercial availability. [2](https://www.swissbanking.ch/_Resources/Persistent/7/9/e/a/79ea024daa9834c99fc299db5d5f69c4317525a2/20250916_Ergebnisbericht%20PoC%20Deposit%20Token_EN_FINAL.pdf)
+
+Crucially, that implementation represented payment instructions under Swiss law, triggering debits and credits in conventional bank accounts. The report explicitly distinguishes the model from a new form of money or a crypto asset. It should therefore not be described as an already issued, freely circulating claim that replaces all underlying bank deposits. [2](https://www.swissbanking.ch/_Resources/Persistent/7/9/e/a/79ea024daa9834c99fc299db5d5f69c4317525a2/20250916_Ergebnisbericht%20PoC%20Deposit%20Token_EN_FINAL.pdf)
+
+A public issuer assessing a bank-led proposal should request the precise legal and operational model. Does the digital record instruct a payment, evidence a bank liability or transfer a claim? Which bank owes the recipient after completion? Which record determines a successful payment? Product terminology is less useful than an answer to those questions and a tested reconciliation process.
+
+### Privately issued franc stablecoins
+
+FINMA Guidance **06/2024**, dated **26 July 2024**, explains that stablecoin holders generally have a payment claim against the issuer and discusses the resulting banking-law and other regulatory questions. It also addresses structures using bank default guarantees and the minimum requirements FINMA expects of those guarantees. A guarantee arrangement should not be presented as equivalent to central bank money. [3](https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/4dokumentation/finma-aufsichtsmitteilungen/20240726-finma-aufsichtsmitteilung-06-2024.pdf)
+
+The guidance highlights money-laundering, terrorist-financing and sanctions-circumvention risks. It discusses identifying stablecoin holders and verifying beneficial ownership, including the significance of transfer restrictions. A public issuer should examine the actual compliance architecture and responsibility allocation, not assume that screening only the initial subscriber resolves subsequent payment flows. [3](https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/4dokumentation/finma-aufsichtsmitteilungen/20240726-finma-aufsichtsmitteilung-06-2024.pdf)
+
+Recommended diligence should identify the debtor, the holder’s enforceable claim, redemption conditions, fees, suspension powers and treatment on insolvency. Where reserves are part of the arrangement, ask who owns them, where they are held and what evidence supports the claimed protection. Where a guarantee is relied on, assess its actual terms rather than an informal description of bank backing.
+
+### Purpose-bound vouchers
+
+A voucher design can start with a restricted policy objective rather than general-purpose settlement: reward specified participation, permit spending with designated recipients or limit use to a particular service. This is a proposed design pattern, not a conclusion about any named programme’s legal classification.
+
+The programme rules should define issue authority, funding, acceptance, expiry, merchant reimbursement and dispute handling. A franc reference value does not answer whether the holder can demand francs, nor whether the instrument is suitable for paying a bond coupon. Do not use a restricted benefit instrument to satisfy a monetary obligation without confirming that the obligation and recipient arrangements permit it.
+
+## Design criteria for public issuers
+
+Use a written scorecard rather than a single “supported currency” checkbox. The following criteria are recommended procurement questions, not a universal accounting or legal classification.
+
+| Criterion | Questions to resolve | Evidence to request |
+| --- | --- | --- |
+| Finality and discharge | When is the payment irrevocable, and when is the debt discharged? | Legal analysis and settlement rules |
+| Counterparty exposure | Against whom does the recipient have a claim at each stage? | Contractual payment-chain map |
+| Reserve or guarantee risk | What protection exists, and what can prevent access to it? | Relevant agreements and verified reporting |
+| Programmability | Who can change conditions, suspend execution or authorise exceptions? | Permission matrix and change controls |
+| Accounting treatment | How are balances, instructions, receipts and liabilities recognised? | Issuer-specific accounting memorandum |
+| Reporting | Can treasury reconcile every event to the general ledger? | Sample statements and exception reports |
+| AML and sanctions | Who identifies parties, monitors transfers and handles blocked payments? | Responsibility allocation and operational procedures |
+| Continuity | Can the issuer pay if the selected service ends? | Tested alternative-payment and migration plan |
+
+For accounting, specify the question rather than inventing a universal answer. The team should assess the exact contractual right and applicable reporting framework. Separate an unused payment instruction, a bank balance, a private issuer claim and a voucher liability in the analysis; a common display denomination does not establish common treatment.
+
+## What automation should look like operationally
+
+### Coupon payment
+
+Start with approved instrument terms and a reconciled entitlement record. Calculate the gross amount, apply the relevant tax analysis and obtain the required authorisation. Pre-fund the selected payment route. Validate recipient eligibility and account status before submitting instructions. Record successful, pending, rejected and blocked payments separately.
+
+For ledger-based securities, CO Article 973e connects performance to the ledger-identified creditor and corresponding ledger adjustment. The payment process therefore needs a legally reviewed link to the operative register, not merely an exported list of addresses. Do not cancel an entitlement simply because a batch was submitted; completion evidence and unresolved cases need their own treatment. [4](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+### Dividend distribution
+
+Begin only after the competent corporate decision and instrument-specific entitlement analysis. Determine the record used for allocation, reconcile holdings and document the authorised distributable amount. The proposed payment engine should execute the approved instruction, retain evidence and route exceptions for review rather than determine distributability itself.
+
+Test a recipient changing custody near the entitlement cut-off, a blocked recipient and an amount that cannot be delivered through the selected route. Define the fallback in advance. Any alternative method must remain consistent with the obligation, investor documentation and applicable compliance requirements.
+
+### Fee collection and earmarked disbursement
+
+For fees, link the payment instruction to a bill or assessed receivable. Confirm that a debit mandate or other appropriate authority exists; possession of a digital account identifier should not be treated as permission to collect. Reconcile partial payments, refunds and disputed bills independently of the transfer log.
+
+For earmarked expenditure, separate the approval of an eligible expense from the release of money. Recommended controls include dual authorisation, evidence retention, amount limits and an exception route where evidence is disputed. Prefer a transparent accountable process over a rule that releases funds automatically on an unreliable external signal.
+
+## Open questions for the decision committee
+
+- Will the proposed route remain available for the full life of the financing, and what happens if a pilot changes?
+- Can every intended investor receive, hold and redeem the selected payment instrument?
+- Does the arrangement transfer money, a private claim or only an instruction?
+- Who bears a loss during a mismatch between securities delivery and payment?
+- Can public accounting, reporting and audit requirements be met without publishing personal data?
+- What evidence will prove that each payment obligation has actually been discharged?
+
+A sensible first implementation should be bounded: one instrument, one defined payment workflow and explicit fallback arrangements. Expansion should depend on demonstrated reconciliation, exception handling and legal clarity, not simply on transaction counts.
+
+## How Swisscoast approaches this
+
+Swisscoast has engineered Swiss-franc stablecoins since 2018 and designs the cash leg together with the asset right: clear counterparties, enforceable payment terms, controlled permissions and reconciled records. The objective is an accountable settlement process that survives provider changes, failed transfers and redemption, not a particular monetary label.
+
+## Important notice
+
+This article provides general information as of December 2026 and is not legal, tax or investment advice. The operational examples are planning recommendations, not confirmation of product availability, accounting treatment or regulatory compliance; obtain qualified advice and verify current laws, provider terms and pilot conditions before implementation.
+
+### Choosing a Ledger for Public Infrastructure: Finality, Fee Predictability and Governance
+BRIEFING NOTE · TECHNOLOGY · 2026-10-08 · https://swisscoast.org/blog/choosing-a-ledger-for-public-infrastructure
+A procurement framework for comparing ledger finality, fees, governance, security and portability, with a reusable weighted evaluation template.
+Key takeaways:
+- Distinguish protocol finality from legal settlement finality and application completion.
+- USD-denominated fees improve forecasting but do not guarantee a fixed franc budget.
+- Compare governance authority and remedies, not decentralisation labels alone.
+- Require tested recovery, reconciled exports and credible supplier-exit arrangements.
+
+Choosing a ledger for public infrastructure is a procurement decision about service continuity, financial control and accountability. Transaction speed is only one input. A municipality, utility or regulated issuer should first establish which parties need a shared record, what legal claim that record supports, and whether a conventional database with bank settlement would meet the requirement more simply. The framework below is intended for a documented comparison, not a predetermined platform choice.
+
+## Begin with the obligation, not the network
+
+Write down what the proposed system records: an entitlement, a security, a payment instruction or evidence concerning an external event. Define which record is authoritative and who can remedy a mistake. Treat the ledger, application, custody arrangement and settlement asset as separate procurement components, even if one supplier offers them together.
+
+A useful requirements document should specify:
+
+- the point at which the application may treat an operation as complete;
+- acceptable disruption and recovery arrangements;
+- expected and stressed transaction volumes;
+- who can authorise transfers, change rules and recover credentials;
+- information that must remain confidential;
+- records and functionality that must survive a supplier exit.
+
+These are proposed procurement questions. They should be answered before a vendor’s benchmark becomes the project’s acceptance criterion. In particular, do not confuse a network confirming an instruction with a bank having settled francs or with a legal claim becoming enforceable.
+
+## Finality: what can still change?
+
+**Probabilistic finality** means confidence increases as further network activity makes an alternative transaction history less likely. The practical question is how much residual reversal risk the application accepts before acting. A waiting policy should therefore be part of the service specification, rather than an undocumented wallet setting.
+
+**Deterministic finality** means a protocol decision establishes the transaction’s final status under the protocol’s stated assumptions. It is not a guarantee against software defects, stolen credentials, governance intervention or failures outside that protocol. Procurement should ask vendors to state both the decision rule and its failure assumptions.
+
+Avoid the misleading shorthand that every public network offers only probabilistic finality. [Ethereum’s proof-of-stake documentation](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/) describes explicit checkpoint finalisation supported by validator votes and economic penalties. It also discusses circumstances affecting finalisation. An application should distinguish transaction inclusion, confirmation policy and protocol finalisation rather than treating them as one event.
+
+[Hedera’s technical overview](https://docs.hedera.com/learn/getting-started/why-hedera) describes deterministic hashgraph consensus and finality. Buyers should test that claim against their actual transaction path, including submission, receipt retrieval and downstream processing. A network’s consensus property does not set the recovery time for an application database or merchant-support service.
+
+### Technical finality is not statutory settlement finality
+
+The [Hong Kong Monetary Authority’s February 2023 tokenised green-bond announcement](https://www.hkma.gov.hk/eng/news-and-media/press-releases/2023/02/20230216-3/) expressly addresses statutory finality through the Central Moneymarkets Unit and the legal status of platform records. That is a useful procurement lesson: legal finality requires its own analysis. Ask counsel to identify the relevant rules, authoritative record and insolvency implications for the proposed arrangement; do not infer them from consensus speed.
+
+## Fees: predictable denomination is not a fixed budget
+
+[Ethereum’s gas documentation](https://ethereum.org/en/developers/docs/gas/) explains a base fee that responds to demand and an optional priority fee, alongside the amount of computational work required. Competitive inclusion and changing network demand complicate expenditure forecasting. The purchaser should model transaction composition, congestion and fee caps rather than applying a single historical average to a multi-year programme.
+
+[Hedera’s fee model](https://docs.hedera.com/learn/core-concepts/fee-model) denominates fees in USD and converts them into the network’s payment unit when charged. That can reduce one source of budgeting uncertainty, but a Swiss-franc budget still faces exchange-rate exposure, fee-schedule changes and differences in transaction complexity. A USD-denominated schedule is not a contractual price freeze.
+
+The [official fee schedule](https://docs.hedera.com/hedera/networks/mainnet/fees) lists the following base or low-end estimates in USD. The documentation warns that transaction characteristics can increase charges and that prices may change.
+
+| Operation | Published USD amount | Budget qualification |
+| --- | --- | --- |
+| CryptoTransfer | $0.0001 | Base assumptions do not describe every transfer |
+| TokenTransfer | $0.001 | Custom fees and transaction characteristics need checking |
+| TokenCreate | $1.00 | Creation is separate from ongoing lifecycle operations |
+| TokenMint, fungible | $0.001 | Application workflow may require additional calls |
+| TokenGrantKyc | $0.001 | An administrative control, not a legal compliance opinion |
+| ConsensusSubmitMessage | $0.0008 | Payload and fee configuration can affect the total |
+
+The same schedule describes variable-rate multipliers for supported high-volume entity creation. It would therefore be inaccurate to promise that every Hedera operation is immune to demand-related pricing. Require the exact service mix, applicable extras and the treatment of high-volume modes to be included in the cost model.
+
+For a permissioned platform, request the complete commercial schedule: admission, implementation, annual service, nodes, custody, support, upgrades, data extraction and termination. A low or absent transaction charge is not evidence of lower total cost. Compare cash outflows and operating responsibilities under equivalent service assumptions.
+
+## Compare governance, not labels
+
+The table is an analytical procurement comparison. Public permissionlessness concerns participation rules; it does not mean every application must allow unrestricted transfers. Conversely, restricting validators does not by itself establish adequate accountability.
+
+| Model | Potential procurement advantage | Limitation to investigate | Evidence to request |
+| --- | --- | --- | --- |
+| Public permissionless network | Broad independent participation and public verification | Coordinating upgrades and remedies across independent actors | Protocol rules, implementation diversity, incident history and upgrade process |
+| Council-governed public network | Identifiable rule-setting body with a public shared ledger | Concentration of node admission and governance authority | Governing documents, node criteria, minutes, fee-change and emergency procedures |
+| Permissioned consortium or market-infrastructure platform | Defined participants and contractual responsibilities | Operator dependence, access restrictions and limited alternative venues | Rulebook, supervisory perimeter, service obligations and exit arrangements |
+
+Hedera’s [official overview](https://docs.hedera.com/learn/getting-started/why-hedera) describes council governance and open-source node software through Hiero. These features answer different questions. Identifiable governance can assist due diligence, while concentration remains a consideration. Open code supports inspection, but it does not confer an unrestricted right to operate a consensus node or a guaranteed route for changing network policy.
+
+For a consortium platform run by a market-infrastructure operator, assess the specific rulebook rather than assuming all participants have equal influence. Ask which legal entity contracts with the issuer, who authorises upgrades and whether service users can realistically change provider without reissuing the instrument. The model comparison is not a claim that any particular operator has approved a proposed product.
+
+## Security and token-level controls
+
+Require a plain-language description of the security model: who validates, what voting or economic assumptions protect consensus, and which failures can halt progress or compromise safety. Commission security review across the complete application, including signing devices, administrator accounts and recovery processes. A robust consensus mechanism cannot compensate for a single exposed issuance credential.
+
+[Hedera’s token-service documentation](https://docs.hedera.com/hedera/sdks-and-apis/sdks/token-service) documents administrative operations including KYC, freeze and other token-management functions. Such capabilities can support an issuer’s control design; they do not establish that the issuer has satisfied financial regulation. Ask which keys exist, which are optional, who holds them and whether key changes require independent approval.
+
+Test both overreach and failure. Can an administrator freeze an innocent holder without review? Can a lost administrator key make a necessary correction impossible? Should pause or recovery powers exist, and what contractual notice accompanies their use? Specify the answer in governance documents as well as software settings. Technical capability and authorised use are separate controls.
+
+## Energy, openness and vendor independence
+
+The [original comparative proof-of-stake energy research](https://arxiv.org/html/2302.00627v3) reports a study-specific estimate for Hedera of 0.000003 kWh per transaction. This is evidence to examine with its model assumptions, not a timeless service guarantee. Assess the whole application footprint, including data services and retained evidence, and require suppliers to state measurement periods and boundaries.
+
+For openness, distinguish source-code availability, licence rights, reproducible deployment, public interfaces and operational access. Request a dependency register and identify components that only one supplier can maintain. Source availability alone does not ensure that a replacement operator can recover credentials or access essential historical data.
+
+Vendor independence should be demonstrated. Require another team to reconstruct balances or entitlements from exported records, reconcile outstanding obligations and run an agreed recovery procedure. For portability, specify what is portable: application logic, data, legal claims and holder access may each need a different migration mechanism. Moving code does not automatically move an enforceable instrument.
+
+## A reusable weighted evaluation template
+
+The weights below are a proposed starting point totalling 100%, not an empirical ranking. Change them through a documented approval process before viewing bids. Score each item from zero to five and multiply by its weight divided by five; the resulting total is out of 100.
+
+| Criterion | Weight | Required evaluation evidence |
+| --- | --- | --- |
+| Finality and settlement fit | 15% | Protocol explanation, tested completion policy and legal mapping |
+| Multi-year total cost | 15% | Normal, stressed and change scenarios, including exit |
+| Security and recovery | 15% | Threat model, key controls and observed recovery exercise |
+| Governance and accountability | 15% | Decision rights, incident process and enforceable responsibilities |
+| Compliance and privacy controls | 15% | Role mapping, transfer-control tests and data architecture |
+| Openness and vendor independence | 10% | Licences, interfaces and replacement-maintainer demonstration |
+| Exit and portability | 10% | Reconciled export and migration rehearsal |
+| Energy and operational footprint | 5% | Dated measurements with explicit boundaries |
+
+Keep evidence quality visible beside the numerical score. A vendor assertion, a reproducible test and an independently examined result should not receive identical evidential treatment. Apply mandatory gates where appropriate: an unacceptable privacy design or missing legal authority should not be offset by cheap transactions.
+
+## Procurement should end with a rehearsal
+
+Run an end-to-end acceptance exercise covering issuance, a permitted transfer, a prohibited transfer, a failed submission, reconciliation and recovery. Include an unavailable provider and an export to a replacement environment. Observe who takes decisions and how long unresolved exceptions remain, rather than recording only the fastest successful path.
+
+Require a change register for network upgrades, fee changes and application releases. Make the budget owner responsible for reviewing cost assumptions periodically and the service owner responsible for recovery readiness. The best-supported choice is the one whose limitations the institution can manage, not the one with the strongest isolated benchmark.
+
+## How Swisscoast approaches this
+
+Swisscoast builds on Hedera and operates nodes in a Swiss consortium ledger. In both cases we evaluate infrastructure against the obligation and the operating model first: finality, costs, administrative powers, privacy and exit are specified as testable requirements, so that the choice remains explainable to finance, procurement and oversight functions.
+
+## Important notice
+
+This article provides general information as of December 2026 and is not legal, tax or investment advice. Published technical descriptions and fee schedules can change; procurement and instrument design require current verification, transaction-specific legal analysis and appropriate professional review.
 
 ## Contact
-- Email: office@swisscoast.ch
+- Investors & strategic partners: Request Investor Deck & RWA Thesis — office@swisscoast.ch
+- Issuers, utilities & public authorities: Schedule a Public Sector / Infrastructure Consultation — office@swisscoast.ch
 - Address: Schindellegistrasse 73, 8808 Pfäffikon SZ, Switzerland
+
+## Notice
+The content of this site is general information. It is not an offer or solicitation to buy or sell securities and not legal, tax or investment advice.

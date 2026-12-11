@@ -1,5 +1,7 @@
-import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import Seo from "@/components/Seo";
+import TextLink from "@/components/site/TextLink";
 
 const NotFound = () => {
   const location = useLocation();
@@ -9,15 +11,23 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-gray-600">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 underline hover:text-blue-700">
-          Return to Home
-        </a>
+    <section className="bg-sky pt-40 pb-32 min-h-[70vh]">
+      <Seo title="Page not found — Swisscoast AG" description="The requested page does not exist." path={location.pathname} noindex />
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="label-caps text-primary mb-4">ERROR 404</p>
+          <h1 className="text-4xl sm:text-6xl font-light heading-tight mb-6">This page does not exist</h1>
+          <p className="text-lg text-muted-foreground mb-10">
+            The address may have changed during the restructuring of this site.
+          </p>
+          <div className="flex flex-wrap justify-center gap-x-10 gap-y-2">
+            <TextLink to="/">Home</TextLink>
+            <TextLink to="/services">Solutions</TextLink>
+            <TextLink to="/blog">Insights</TextLink>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

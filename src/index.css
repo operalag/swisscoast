@@ -113,11 +113,12 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 
-  .text-architectural {
+  /* Named without a "text-" prefix so that class merging never mistakes them for a colour or size. */
+  .heading-tight {
     @apply tracking-[-0.02em] leading-[1.1];
   }
 
-  .text-minimal {
+  .label-caps {
     @apply tracking-wide uppercase text-xs font-medium;
   }
 
@@ -147,5 +148,21 @@
     to {
       @apply opacity-100 translate-y-0;
     }
+  }
+}
+
+/* Printing an insight as a document: hide the site frame, keep the text black on white. */
+@media print {
+  body {
+    background: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-delayed {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

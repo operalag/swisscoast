@@ -1,144 +1,129 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import Navigation from "@/components/Navigation";
-import { blogPosts } from "@/data/blogPosts";
+import { ArrowRight } from "lucide-react";
+import Seo from "@/components/Seo";
+import ConversionPaths from "@/components/site/ConversionPaths";
+import { PageHero, Section } from "@/components/site/Section";
+import { formatInsightDate, insightCategories, insights, type Insight, type InsightCategory } from "@/data/insights";
+import { cn } from "@/lib/utils";
+
+type Filter = "ALL" | InsightCategory;
+
+const typeLabel = (insight: Insight) => insight.type.charAt(0) + insight.type.slice(1).toLowerCase();
+
+const PaperCard = ({ insight, featured = false }: { insight: Insight; featured?: boolean }) => (
+  <article
+    className={cn(
+      "group relative flex flex-col rounded-lg border border-border bg-card shadow-elegant transition-all duration-500 hover:-translate-y-1 hover:border-accent",
+      featured ? "p-6 sm:p-10 lg:p-12" : "p-6 sm:p-8",
+    )}
+  >
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-5">
+      <span className="label-caps rounded-full bg-primary px-3 py-1 text-primary-foreground">{insight.type}</span>
+      <span className="label-caps text-muted-foreground">{insight.category}</span>
+    </div>
+    <h2
+      className={cn(
+        "font-light heading-tight group-hover:text-primary transition-colors duration-500",
+        featured ? "text-2xl sm:text-4xl max-w-4xl" : "text-xl sm:text-2xl",
+      )}
+    >
+      <Link to={`/blog/${insight.id}`} className="after:absolute after:inset-0 focus-visible:outline-none">
+        {insight.title}
+      </Link>
+    </h2>
+    <p className={cn("mt-4 text-muted-foreground leading-relaxed flex-1", featured && "sm:text-lg max-w-3xl")}>
+      {insight.excerpt}
+    </p>
+    <p className="mt-5 text-sm text-muted-foreground">
+      <span className="text-foreground">For: </span>
+      {insight.audience}
+    </p>
+    <div className="mt-6 pt-5 border-t border-border flex items-center justify-between gap-4 text-xs text-muted-foreground">
+      <span>
+        {formatInsightDate(insight.date)} · {insight.readTime}
+      </span>
+      <span className="inline-flex items-center gap-2 label-caps text-primary">
+        Read {typeLabel(insight).toLowerCase()}
+        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+      </span>
+    </div>
+  </article>
+);
 
 const Blog = () => {
-  const [activeCategory, setActiveCategory] = useState("ALL");
-  
-  const categories = ["ALL", "DEFI", "STABLECOIN", "SUSTAINABILITY"];
-  
-  const filteredPosts = activeCategory === "ALL" 
-    ? blogPosts 
-    : blogPosts.filter(post => post.category === activeCategory);
+  const [filter, setFilter] = useState<Filter>("ALL");
+  const filters: Filter[] = ["ALL", ...insightCategories];
+  const visible = filter === "ALL" ? insights : insights.filter((insight) => insight.category === filter);
+  const [featured, ...rest] = visible;
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navigation />
-      
-      <section className="pt-32 pb-20">
-        <div className="container mx-auto px-6">
-          <div className="max-w-7xl mx-auto">
-            <div className="mb-12">
-              <h1 className="text-6xl md:text-8xl font-light text-architectural mb-8">
-                INSIGHTS
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-3xl">
-                Exploring the intersection of distributed ledger technology, decentralised 
-                finance, and the future of digital currencies.
-              </p>
-              <p className="text-lg text-muted-foreground max-w-3xl mt-6">
-                We closely follow the DogeOS launch through{" "}
-                <a href="https://dogecompass.swisscoast.net/" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4 hover:text-muted-foreground transition-colors">
-                  DogeCompass
-                </a>.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+    <>
+      <Seo
+        title="Insights — Whitepapers and Regulatory Guides on Public-Sector Tokenization | Swisscoast AG"
+        description="Blueprints, regulatory guides and briefing notes for municipalities, utilities, issuers and investors: the Swiss DLT Act, ledger-based securities, Swiss-franc settlement, earmarked vouchers and green infrastructure."
+        path="/blog"
+        keywords="tokenization whitepaper Switzerland, DLT Act guide, Registerwertrechte, municipal bond tokenization, digitale Lokalwährung Gemeinde, zweckgebundene Gutscheine, CHF on-chain settlement, green bond tokenization"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Swisscoast Insights",
+          url: "https://swisscoast.org/blog",
+          hasPart: insights.map((insight) => ({
+            "@type": "Article",
+            headline: insight.title,
+            datePublished: insight.date,
+            url: `https://swisscoast.org/blog/${insight.id}`,
+          })),
+        }}
+      />
+      <PageHero
+        eyebrow="INSIGHTS"
+        title="Whitepapers and regulatory guides for public-sector tokenization"
+        lead="Working papers for finance directors, utility executives, issuers and investors. Each one cites its sources and says what it does not cover."
+      />
 
-      <section className="pb-16">
-        <div className="container mx-auto px-6">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex flex-wrap gap-8 justify-center md:justify-start">
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  onClick={() => setActiveCategory(category)}
-                  className={`text-minimal transition-colors duration-300 relative group ${
-                    activeCategory === category 
-                      ? "text-foreground" 
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {category}
-                  <span className={`absolute bottom-0 left-0 w-full h-px bg-foreground transition-transform duration-300 origin-left ${
-                    activeCategory === category 
-                      ? "scale-x-100" 
-                      : "scale-x-0 group-hover:scale-x-100"
-                  }`}></span>
-                </button>
-              ))}
-            </div>
-          </div>
+      <Section>
+        <div className="flex flex-wrap gap-2 mb-10 sm:mb-14" role="group" aria-label="Filter papers by topic">
+          {filters.map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={() => setFilter(item)}
+              aria-pressed={filter === item}
+              className={cn(
+                "label-caps rounded-full border px-4 py-2 transition-colors duration-300",
+                filter === item
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border text-muted-foreground hover:border-primary hover:text-foreground",
+              )}
+            >
+              {item === "ALL" ? "All topics" : item}
+            </button>
+          ))}
         </div>
-      </section>
 
-      <section className="pb-32">
-        <div className="container mx-auto px-6">
-          <div className="max-w-7xl mx-auto">
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-16">
-              {filteredPosts.map((post) => (
-                <article key={post.id} className="group">
-                  <Link to={`/blog/${post.id}`} className="block">
-                    <div className="relative overflow-hidden mb-6">
-                      <img 
-                        src={post.image} 
-                        alt={post.title}
-                        className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                      
-                      <div className="absolute top-4 left-4 bg-background/90 backdrop-blur-sm px-3 py-1">
-                        <span className="text-xs text-foreground font-medium">
-                          {post.category}
-                        </span>
-                      </div>
-                    </div>
-                    
-                    <div className="space-y-4">
-                      <div className="flex items-center text-xs text-muted-foreground space-x-4">
-                        <span>{post.date}</span>
-                        <span>•</span>
-                        <span>{post.readTime}</span>
-                      </div>
-                      
-                      <h2 className="text-xl lg:text-2xl font-light text-architectural group-hover:text-muted-foreground transition-colors duration-500">
-                        {post.title}
-                      </h2>
-                      
-                      <p className="text-muted-foreground leading-relaxed line-clamp-3">
-                        {post.excerpt}
-                      </p>
-                      
-                      <div className="pt-4">
-                        <span className="text-minimal text-foreground hover:text-muted-foreground transition-colors duration-300 relative group-hover:underline">
-                          READ MORE
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+        {featured && <PaperCard insight={featured} featured />}
 
-      <section className="py-32 bg-muted">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl md:text-6xl font-light text-architectural mb-8">
-              Stay Informed
-            </h2>
-            <p className="text-xl text-muted-foreground mb-12">
-              Follow our latest insights on DLT, DeFi, and the future of digital finance
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
-              <input 
-                type="email" 
-                placeholder="Enter your email"
-                className="flex-1 px-6 py-4 bg-background border border-border text-foreground placeholder:text-muted-foreground"
-              />
-              <button className="px-8 py-4 bg-foreground text-background hover:bg-muted-foreground transition-colors duration-300">
-                SUBSCRIBE
-              </button>
-            </div>
+        {rest.length > 0 && (
+          <div className="mt-8 grid md:grid-cols-2 gap-6 sm:gap-8">
+            {rest.map((insight) => (
+              <PaperCard key={insight.id} insight={insight} />
+            ))}
           </div>
-        </div>
-      </section>
-    </div>
+        )}
+
+        <p className="mt-12 text-sm text-muted-foreground max-w-3xl">
+          All papers are general information and not legal, tax or investment advice. Laws and market data are cited as of
+          the publication date of each paper.
+        </p>
+      </Section>
+
+      <ConversionPaths
+        title="Discuss a paper with us"
+        lead="If a blueprint matches a project on your desk, or the thesis behind these papers interests you as an investor, choose your path."
+      />
+    </>
   );
 };
 

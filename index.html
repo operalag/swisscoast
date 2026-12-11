@@ -2,39 +2,43 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Tags marked data-fallback serve crawlers without JavaScript; the app replaces them with page-specific ones. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Swisscoast AG — Swiss Technology Partner since 2003</title>
-    <meta name="description" content="Swiss technology company in Pfäffikon SZ, founded in 2003 as Scenic Swisscoast GmbH, serving universities, enterprises, DLT economies and foundations worldwide.">
-    <meta name="keywords" content="Swisscoast, ClimateActions, ClimateTokens, MyBluePlanet, climate app Switzerland, Hedera, Hashgraph, HORUS, BIDI, DeFi, blockchain, distributed ledger technology, digital Swiss Franc, stablecoin, Hedera Hashgraph, Hashgraph Ventures, Swiss blockchain, DLT, smart contracts, HBAR, prediction markets, decentralized finance">
+    <title>Swisscoast AG — Institutional DLT Infrastructure for Sovereign Assets & Public Utilities</title>
+    <meta name="description" data-fallback content="Institutional DLT infrastructure for sovereign assets, public utilities and real-world tokenization. Engineered in Switzerland since 2003. Live municipal reference: Muri bei Bern." />
+    <meta name="keywords" data-fallback content="public asset tokenization, institutional DLT infrastructure, sovereign assets, public utilities tokenization, real-world asset tokenization, municipal bonds, Swiss DLT Act, ledger-based securities, Registerwertrechte, Hedera Hashgraph, GovTech Switzerland, municipal payment solutions, Swiss-franc settlement, Swisscoast AG" />
 
     <meta name="author" content="Swisscoast AG" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://swisscoast.org" />
+    <meta name="robots" data-fallback content="index, follow" />
 
-    <meta property="og:title" content="Swisscoast AG — Swiss Technology Partner since 2003" />
-    <meta property="og:description" content="Swiss technology company in Pfäffikon SZ, founded in 2003 as Scenic Swisscoast GmbH, serving universities, enterprises, DLT economies and foundations worldwide." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://swisscoast.org" />
+    <meta property="og:title" data-fallback content="Swisscoast AG — Institutional DLT Infrastructure for Sovereign Assets & Public Utilities" />
+    <meta property="og:description" data-fallback content="Institutional DLT infrastructure for sovereign assets, public utilities and real-world tokenization. Engineered in Switzerland since 2003. Live municipal reference: Muri bei Bern." />
+    <meta property="og:type" data-fallback content="website" />
     <meta property="og:site_name" content="Swisscoast AG" />
     <meta property="og:locale" content="en_CH" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@swisscoast" />
-    <meta name="twitter:title" content="Swisscoast AG — Swiss Technology Partner since 2003" />
-    <meta name="twitter:description" content="Swiss technology company in Pfäffikon SZ, founded in 2003 as Scenic Swisscoast GmbH, serving universities, enterprises, DLT economies and foundations worldwide." />
+    <meta name="twitter:title" data-fallback content="Swisscoast AG — Institutional DLT Infrastructure for Sovereign Assets & Public Utilities" />
+    <meta name="twitter:description" data-fallback content="Institutional DLT infrastructure for sovereign assets, public utilities and real-world tokenization. Engineered in Switzerland since 2003." />
 
     <link rel="icon" type="image/jpeg" href="/favicon.jpeg" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Site summary for AI systems" />
 
-    <script type="application/ld+json">
+    <!-- org-schema:start (written by scripts/generate-llms.ts from src/data/site.ts) -->
+    <script type="application/ld+json" data-fallback>
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
+      "@type": "Corporation",
       "name": "Swisscoast AG",
-      "alternateName": "Swisscoast",
+      "alternateName": "Scenic Swisscoast GmbH",
       "url": "https://swisscoast.org",
-      "logo": "https://swisscoast.org/favicon.ico",
-      "description": "Swiss technology company founded in 2003, serving universities, enterprises, DLT economies and foundations worldwide.",
-      "foundingDate": "2003",
+      "logo": "https://swisscoast.org/media-kit/swisscoast-logo.jpeg",
+      "email": "office@swisscoast.ch",
+      "description": "Swisscoast AG builds institutional distributed-ledger infrastructure for sovereign assets, public utilities and real-world tokenization. A privately held, for-profit Swiss stock corporation, engineered in Switzerland since 2003.",
+      "slogan": "Institutional DLT Infrastructure for Sovereign Assets, Public Utilities & Real-World Tokenization — Engineered in Switzerland since 2003.",
+      "foundingDate": "2003-08-08",
+      "taxID": "CHE-110.173.134",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Schindellegistrasse 73",
@@ -43,29 +47,71 @@
         "postalCode": "8808",
         "addressCountry": "CH"
       },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "email": "office@swisscoast.ch",
-        "contactType": "customer service"
-      },
+      "areaServed": [
+        "CH",
+        "EU"
+      ],
+      "knowsLanguage": [
+        "de-CH",
+        "en"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "email": "office@swisscoast.ch",
+          "contactType": "Investors & strategic partners"
+        },
+        {
+          "@type": "ContactPoint",
+          "email": "office@swisscoast.ch",
+          "contactType": "Issuers, utilities & public authorities"
+        }
+      ],
       "sameAs": [
         "https://www.linkedin.com/company/swisscoast/",
         "https://twitter.com/swisscoast"
       ],
-      "knowsAbout": ["Hedera Hashgraph", "DeFi", "Blockchain", "Distributed Ledger Technology", "Stablecoins", "Smart Contracts", "HBAR", "Prediction Markets"]
+      "knowsAbout": [
+        "Tokenization of public assets",
+        "Ledger-based securities under the Swiss DLT Act",
+        "Hedera Hashgraph",
+        "Municipal voucher and payment systems",
+        "Swiss-franc on-chain settlement",
+        "Node infrastructure",
+        "Real-world asset tokenization"
+      ]
     }
     </script>
+    <!-- org-schema:end -->
   </head>
 
   <body>
     <div id="root"></div>
 
-    <!-- Static content for crawlers and no-JS user agents -->
+    <!-- Static content for crawlers and user agents without JavaScript -->
     <noscript>
-      <h1>Swisscoast AG</h1>
-      <p>Swiss technology company in Pfäffikon SZ, founded in 2003 as Scenic Swisscoast GmbH. We serve universities, enterprises, DLT economies and foundations worldwide.</p>
-      <nav><a href="/services">Expertise</a> · <a href="/about">About</a> · <a href="/blog">Insights</a> · <a href="/learn">Academy</a> · <a href="/contact">Contact</a></nav>
-      <p>Schindellegistrasse 73, 8808 Pfäffikon SZ, Switzerland · office@swisscoast.ch</p>
+      <h1>Swisscoast AG — Institutional DLT Infrastructure for Sovereign Assets, Public Utilities &amp; Real-World Tokenization</h1>
+      <p>Engineered in Switzerland since 2003. Swisscoast AG is a privately held, for-profit Swiss stock corporation in Pfäffikon SZ, founded in 2003 as Scenic Swisscoast GmbH. It builds, operates and licenses ledger infrastructure for institutions that issue and manage public value.</p>
+      <h2>Who we serve</h2>
+      <ul>
+        <li>Municipalities &amp; Governments</li>
+        <li>Infrastructure &amp; Utilities</li>
+        <li>Financial Institutions &amp; Issuers</li>
+        <li>International Organizations &amp; Foundations</li>
+      </ul>
+      <h2>Proof of concept: Muri bei Bern (BIDI)</h2>
+      <p>The municipality of Muri bei Bern rewards nature-conservation work with BIDI vouchers on Hedera that residents spend at local businesses. 1 BIDI = 1 CHF. Swisscoast AG operates the platform. <a href="/case-studies/muri-bei-bern">Read the case study</a>.</p>
+      <h2>Solutions</h2>
+      <ul>
+        <li><a href="/solutions/public-asset-tokenization">Infrastructure &amp; Public Asset Tokenization</a>: municipal bonds, financing of energy and water works, digital concessions, earmarked subsidies and voucher schemes under the Swiss DLT Act</li>
+        <li><a href="/services#municipal-payments">Payment solutions for municipalities</a></li>
+        <li><a href="/technology#infrastructure">Banking-grade node infrastructure</a> in a Swiss consortium ledger</li>
+      </ul>
+      <nav>
+        <a href="/services">Solutions</a> · <a href="/technology">Technology</a> · <a href="/case-studies/muri-bei-bern">Case study</a> · <a href="/blog">Insights</a> · <a href="/briefings">Executive Briefings</a> · <a href="/investors">Investors</a> · <a href="/about">About</a> · <a href="/contact">Contact</a>
+      </nav>
+      <p>Swisscoast AG, Schindellegistrasse 73, 8808 Pfäffikon SZ, Switzerland · UID CHE-110.173.134 · office@swisscoast.ch</p>
+      <p>The complete site content is available as plain text at <a href="/llms-full.txt">/llms-full.txt</a>.</p>
     </noscript>
 
     <script type="module" src="/src/main.tsx"></script>
