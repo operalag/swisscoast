@@ -39,6 +39,7 @@ const Services = () => {
         keywords="public asset tokenization, municipal payment solution, Gemeinde Zahlungslösung, digitale Gutscheine Gemeinde, node infrastructure Switzerland, tokenization utilities, Tokenisierung Infrastruktur Schweiz"
       />
       <PageHero
+        backdrop="interlaken"
         eyebrow="SOLUTIONS"
         title={infrastructureClaim}
         lead="Three solution areas for institutions that issue, manage or disburse public value: tokenization of public assets, payment solutions for municipalities, and the node infrastructure beneath both."

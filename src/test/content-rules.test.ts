@@ -49,6 +49,10 @@ describe("references that must not appear", () => {
     expect(filesMentioning(/github\.com/i)).toEqual([]);
   });
 
+  it("never offers an investor deck or RWA thesis", () => {
+    expect(filesMentioning(/investor deck|rwa thesis/i)).toEqual([]);
+  });
+
   it("names no people of the company", () => {
     expect(filesMentioning(/caradonna|eyholzer|stulz|deiss|camacho|gmünder|gmuender|habegger|wegmann/i)).toEqual([]);
   });
@@ -66,7 +70,7 @@ describe("positioning", () => {
     expect(claim.tagline).toBe("Engineered in Switzerland since 2003.");
   });
 
-  it("serves the four investor-relevant sectors, in this order", () => {
+  it("serves the four sectors, in this order", () => {
     expect(sectors.map((sector) => `${sector.number} ${sector.title}`)).toEqual([
       "01 Municipalities & Governments",
       "02 Infrastructure & Utilities",
@@ -77,7 +81,7 @@ describe("positioning", () => {
 
   it("offers exactly the two audience-specific requests, both to the office address", () => {
     expect(conversionPaths.map((path) => path.label)).toEqual([
-      "Request Investor Deck & RWA Thesis",
+      "Get in Touch as a Partner",
       "Schedule a Public Sector / Infrastructure Consultation",
     ]);
     for (const path of conversionPaths) expect(path.href.startsWith("mailto:office@swisscoast.ch?")).toBe(true);

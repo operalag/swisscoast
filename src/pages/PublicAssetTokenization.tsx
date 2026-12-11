@@ -56,6 +56,7 @@ const PublicAssetTokenization = () => {
         }}
       />
       <PageHero
+        backdrop="zurich"
         eyebrow="SOLUTIONS · MAIN CATEGORY"
         title="Infrastructure & Public Asset Tokenization"
         lead="A bond, a stake in a waterworks, a concession and a subsidy are all rights that someone holds and someone owes. Swisscoast puts those rights on a ledger that keeps the register, enforces the rules and settles in Swiss francs."
@@ -335,7 +336,7 @@ const PublicAssetTokenization = () => {
 
       <ConversionPaths
         title="Plan an issue or a programme"
-        lead="Public bodies and issuers start with a consultation. Investors start with the deck and the thesis."
+        lead="Public bodies and issuers start with a consultation. Partners can reach us directly."
       />
     </>
   );

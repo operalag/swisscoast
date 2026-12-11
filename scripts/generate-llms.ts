@@ -39,9 +39,8 @@ const pages: [string, string, string][] = [
   ["Case study: Muri bei Bern (BIDI)", muri.path, "Municipal voucher programme on a public ledger"],
   ["Insights", "/blog", "Whitepapers, blueprints and regulatory guides"],
   ["Executive Briefings", "/briefings", "Executive briefing and municipal onboarding programme"],
-  ["Investors & Strategic Partners", "/investors", "Investment thesis, milestones, governance, strategic roadmap"],
   ["About", "/about", "Company, milestones since 2003, UNICEF reference, governance"],
-  ["Contact", "/contact", "Investor requests and public-sector consultations"],
+  ["Contact", "/contact", "Partnership enquiries and public-sector consultations"],
   ["Media kit", "/media-kit", "Logo, key visual, company facts, press PDF"],
 ];
 

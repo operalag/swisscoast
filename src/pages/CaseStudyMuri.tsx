@@ -75,6 +75,7 @@ const CaseStudyMuri = () => {
         }}
       />
       <PageHero
+        backdrop="bern"
         eyebrow="CASE STUDY · GOVTECH"
         title="Muri bei Bern: biodiversity vouchers on a public ledger"
         lead="The municipality of Muri bei Bern thanks residents who work for nature with BIDI vouchers that are spent at local businesses. Swisscoast AG operates the platform that issues, transfers and records them."

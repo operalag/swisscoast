@@ -2,13 +2,15 @@ import { company } from "@/data/site";
 import { milestones } from "@/data/milestones";
 import SourceNote from "@/components/site/SourceNote";
 import TextLink from "@/components/site/TextLink";
+import { Backdrop } from "@/components/site/Section";
 
 const unicef = milestones.find((milestone) => milestone.year === "2017")!;
 
 /** Company background with the UNICEF reference, on a dark band. */
 const CompanyStrip = () => (
-  <section className="bg-navy text-snow py-16 sm:py-24 lg:py-28" aria-label="About Swisscoast AG">
-    <div className="container mx-auto px-4 sm:px-6">
+  <section className="relative overflow-hidden bg-navy text-snow py-16 sm:py-24 lg:py-28" aria-label="About Swisscoast AG">
+    <Backdrop landmark="bern" opacityClass="opacity-20" fadeClass="bg-gradient-to-b from-navy/40 to-navy/90" onDark />
+    <div className="relative container mx-auto px-4 sm:px-6">
       <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16">
         <div className="lg:col-span-6">
           <p className="label-caps text-sky mb-4">THE COMPANY</p>
@@ -28,9 +30,6 @@ const CompanyStrip = () => (
           <div className="mt-8 flex flex-wrap gap-x-10 gap-y-2">
             <TextLink to="/about" onDark>
               About the company
-            </TextLink>
-            <TextLink to="/investors" onDark>
-              Investors &amp; strategic partners
             </TextLink>
           </div>
         </div>

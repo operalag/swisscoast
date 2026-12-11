@@ -32,6 +32,7 @@ const MediaKit = () => {
         }}
       />
       <PageHero
+        backdrop="matterhorn"
         eyebrow="PRESS & MEDIA"
         title="Media kit"
         lead="Logo, key visual, company facts and boilerplate for editorial use, together with a two-page press PDF."

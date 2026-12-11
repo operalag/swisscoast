@@ -43,6 +43,7 @@ const Technology = () => {
         }}
       />
       <PageHero
+        backdrop="bernina"
         eyebrow="TECHNOLOGY & TRUST"
         title="How the infrastructure works, and why it can be relied on"
         lead="The process from asset to redemption, the ledger it runs on, the nodes Swisscoast operates, and how security and data protection are handled."
@@ -174,9 +175,6 @@ const Technology = () => {
               <p className="text-sm text-muted-foreground leading-relaxed">{pillar.description}</p>
             </SurfaceCard>
           ))}
-        </div>
-        <div className="mt-8">
-          <TextLink to="/investors#roadmap">Strategic roadmap for investors</TextLink>
         </div>
       </Section>
 

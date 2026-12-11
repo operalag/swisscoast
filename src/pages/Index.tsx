@@ -6,6 +6,7 @@ import Sectors from "@/components/home/Sectors";
 import SolutionsTeaser from "@/components/home/SolutionsTeaser";
 import TrustTeaser from "@/components/home/TrustTeaser";
 import InsightsTeaser from "@/components/home/InsightsTeaser";
+import SwissLandmarks from "@/components/home/SwissLandmarks";
 import CompanyStrip from "@/components/home/CompanyStrip";
 import ConversionPaths from "@/components/site/ConversionPaths";
 import { claim, company } from "@/data/site";
@@ -34,6 +35,7 @@ const Index = () => {
       <Sectors />
       <SolutionsTeaser />
       <TrustTeaser />
+      <SwissLandmarks />
       <CompanyStrip />
       <InsightsTeaser />
       <ConversionPaths />

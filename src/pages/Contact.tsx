@@ -8,10 +8,10 @@ const Contact = () => {
   return (
     <>
       <Seo
-        title="Contact Swisscoast AG — Investor Requests and Public-Sector Consultations"
-        description="Request the Swisscoast investor deck and RWA thesis, or schedule a public sector and infrastructure consultation. Swisscoast AG, Schindellegistrasse 73, 8808 Pfäffikon SZ, Switzerland."
+        title="Contact Swisscoast AG — Partnerships and Public-Sector Consultations"
+        description="Get in touch as a partner, or schedule a public sector and infrastructure consultation. Swisscoast AG, Schindellegistrasse 73, 8808 Pfäffikon SZ, Switzerland."
         path="/contact"
-        keywords="Swisscoast Kontakt, investor deck tokenization, public sector tokenization consultation, Tokenisierung Gemeinde Beratung, Swisscoast AG Pfäffikon SZ"
+        keywords="Swisscoast Kontakt, public sector tokenization consultation, Tokenisierung Gemeinde Beratung, Swisscoast AG Pfäffikon SZ"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
@@ -20,9 +20,10 @@ const Contact = () => {
         }}
       />
       <PageHero
+        backdrop="lavaux"
         eyebrow="CONTACT"
         title="Start with the request that fits you"
-        lead="Investors receive the deck and the thesis. Public bodies, utilities and issuers get a consultation on their own project."
+        lead="Public bodies, utilities and issuers get a consultation on their own project. Partners and institutions can reach us directly."
       />
 
       <Section ariaLabel="Conversion paths">

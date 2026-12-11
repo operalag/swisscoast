@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { company, conversionPaths, type ConversionPath } from "@/data/site";
 import { cn } from "@/lib/utils";
+import { Backdrop } from "@/components/site/Section";
 
 interface ConversionButtonProps {
   path: ConversionPath;
@@ -26,7 +27,7 @@ export const ConversionButton = ({ path, onDark = false, className }: Conversion
 );
 
 interface ConversionPathsProps {
-  /** Show only one audience, e.g. on the investor page. */
+  /** Show only one audience, e.g. on a sector page. */
   only?: ConversionPath["id"];
   title?: string;
   lead?: string;
@@ -40,8 +41,9 @@ const ConversionPaths = ({
 }: ConversionPathsProps) => {
   const paths = only ? conversionPaths.filter((p) => p.id === only) : conversionPaths;
   return (
-    <section className="bg-ocean text-snow py-16 sm:py-24" aria-label="Next steps">
-      <div className="container mx-auto px-4 sm:px-6">
+    <section className="relative overflow-hidden bg-ocean text-snow py-16 sm:py-24" aria-label="Next steps">
+      <Backdrop landmark="lavaux" opacityClass="opacity-20" fadeClass="bg-gradient-to-r from-ocean via-ocean/80 to-ocean/40" onDark />
+      <div className="relative container mx-auto px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mb-10 sm:mb-14">
             <p className="label-caps text-sky mb-4">NEXT STEP</p>

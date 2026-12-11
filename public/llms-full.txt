@@ -953,7 +953,7 @@ Swisscoast builds on Hedera and operates nodes in a Swiss consortium ledger. In 
 This article provides general information as of December 2026 and is not legal, tax or investment advice. Published technical descriptions and fee schedules can change; procurement and instrument design require current verification, transaction-specific legal analysis and appropriate professional review.
 
 ## Contact
-- Investors & strategic partners: Request Investor Deck & RWA Thesis — office@swisscoast.ch
+- Partners & institutions: Get in Touch as a Partner — office@swisscoast.ch
 - Issuers, utilities & public authorities: Schedule a Public Sector / Infrastructure Consultation — office@swisscoast.ch
 - Address: Schindellegistrasse 73, 8808 Pfäffikon SZ, Switzerland
 

@@ -106,6 +106,7 @@ const Briefings = () => {
           }}
         />
         <PageHero
+        backdrop="interlaken"
           eyebrow="EXECUTIVE BRIEFINGS"
           title="An executive briefing and municipal onboarding programme"
           lead="For authorities, infrastructure operators and financial institutions that need to decide on tokenization, not to programme it. Read at your own pace, or use the chapters to prepare a council or board session."

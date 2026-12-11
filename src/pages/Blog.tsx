@@ -78,6 +78,7 @@ const Blog = () => {
         }}
       />
       <PageHero
+        backdrop="zurich"
         eyebrow="INSIGHTS"
         title="Whitepapers and regulatory guides for public-sector tokenization"
         lead="Working papers for finance directors, utility executives, issuers and investors. Each one cites its sources and says what it does not cover."
@@ -121,7 +122,7 @@ const Blog = () => {
 
       <ConversionPaths
         title="Discuss a paper with us"
-        lead="If a blueprint matches a project on your desk, or the thesis behind these papers interests you as an investor, choose your path."
+        lead="If a blueprint matches a project on your desk, or you would like to work with us, choose your path."
       />
     </>
   );

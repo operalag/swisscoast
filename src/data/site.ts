@@ -86,7 +86,6 @@ export const primaryNav: NavItem[] = [
   { label: "Case Study", to: "/case-studies/muri-bei-bern" },
   { label: "Insights", to: "/blog" },
   { label: "Briefings", to: "/briefings" },
-  { label: "Investors", to: "/investors" },
   { label: "About", to: "/about" },
 ];
 
@@ -94,7 +93,7 @@ const mailto = (subject: string, lines: string[]): string =>
   `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
 
 export interface ConversionPath {
-  id: "investors" | "public-sector";
+  id: "partners" | "public-sector";
   audience: string;
   label: string;
   description: string;
@@ -104,18 +103,17 @@ export interface ConversionPath {
 /** The two audience-specific conversion paths that replace a generic contact e-mail. */
 export const conversionPaths: ConversionPath[] = [
   {
-    id: "investors",
-    audience: "Investors & strategic partners",
-    label: "Request Investor Deck & RWA Thesis",
+    id: "partners",
+    audience: "Partners & institutions",
+    label: "Get in Touch as a Partner",
     description:
-      "For equity and infrastructure investors, family offices and strategic partners evaluating public-sector and real-world-asset tokenization.",
-    href: mailto("Request: Investor deck & RWA thesis", [
+      "For banks, technology providers, foundations and other organisations interested in working with Swisscoast on public-sector and real-world-asset infrastructure.",
+    href: mailto("Partnership enquiry", [
       "Organisation:",
       "Name and role:",
-      "Type of investor or partner:",
       "Area of interest:",
       "",
-      "Please send us the Swisscoast investor deck and RWA thesis.",
+      "We would like to get in touch with Swisscoast.",
     ]),
   },
   {

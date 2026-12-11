@@ -49,6 +49,7 @@ const About = () => {
         }}
       />
       <PageHero
+        backdrop="lavaux"
         eyebrow="ABOUT"
         title={`A Swiss stock corporation, building software since ${company.foundedYear}`}
         lead={`${claim.short} It is a privately held, for-profit company, not a foundation.`}
@@ -144,7 +145,6 @@ const About = () => {
               lead="Swisscoast AG is represented by its board of directors. Signing authority is joint: two signatures are required to bind the company. Share capital, seat and purpose are public in the commercial register."
               className="mb-8"
             />
-            <TextLink to="/investors#governance">Governance in detail</TextLink>
           </div>
           <div className="lg:col-span-7 grid sm:grid-cols-2 gap-6">
             {principles.map(([title, text]) => (

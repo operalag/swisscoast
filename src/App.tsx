@@ -9,7 +9,6 @@ import Services from "./pages/Services";
 import PublicAssetTokenization from "./pages/PublicAssetTokenization";
 import Technology from "./pages/Technology";
 import CaseStudyMuri from "./pages/CaseStudyMuri";
-import Investors from "./pages/Investors";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
@@ -40,7 +39,7 @@ const App = () => (
             <Route path="/case-studies" element={<Navigate to={MURI} replace />} />
             <Route path="/projects" element={<Navigate to={MURI} replace />} />
             <Route path="/work" element={<Navigate to={MURI} replace />} />
-            <Route path="/investors" element={<Investors />} />
+            <Route path="/investors" element={<Navigate to="/" replace />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/blog" element={<Blog />} />

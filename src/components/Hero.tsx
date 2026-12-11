@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import heroImage from "@/assets/hero-swisscoast-blue.jpg";
+import { landmarks } from "@/data/landmarks";
 import { claim } from "@/data/site";
 
 const Hero = () => {
@@ -10,14 +10,23 @@ const Hero = () => {
       aria-label="Swisscoast AG — institutional DLT infrastructure, engineered in Switzerland since 2003"
     >
       <img
-        src={heroImage}
-        alt="Snow-covered Swiss Alps reflected in a deep blue mountain lake"
+        src={landmarks.matterhorn.src}
+        alt={landmarks.matterhorn.alt}
         width={1920}
-        height={1088}
-        className="absolute inset-0 w-full h-full object-cover"
+        height={1279}
+        fetchPriority="high"
+        className="absolute inset-0 w-full h-full object-cover object-[center_20%]"
       />
       <div className="absolute inset-0 hero-overlay" />
-      <div className="absolute inset-0 bg-navy/35" />
+      <div className="absolute inset-0 bg-navy/25" />
+      <a
+        href={landmarks.matterhorn.sourceUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="absolute bottom-3 right-4 z-10 text-[0.65rem] tracking-wide text-snow/50 hover:text-snow"
+      >
+        {landmarks.matterhorn.place} · Pexels
+      </a>
 
       <div className="relative z-10 container mx-auto px-4 sm:px-6 pt-28 pb-20 sm:pt-36 sm:pb-28">
         <div className="max-w-7xl mx-auto">
