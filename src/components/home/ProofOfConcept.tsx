@@ -35,8 +35,7 @@ const ProofOfConcept = () => (
               </div>
               <figcaption className="mt-3 text-xs text-muted-foreground">
                 {muriPhoto.credit} ·{" "}
-                <a href={muriPhoto.license.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{muriPhoto.license.label}</a>{" "}
-                · <a href={muriPhoto.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Wikimedia Commons</a>
+                <a href={muriPhoto.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{muriPhoto.sourceLabel}</a>
               </figcaption>
             </figure>
           </div>
