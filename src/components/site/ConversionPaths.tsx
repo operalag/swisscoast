@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { company, conversionPaths, type ConversionPath } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { Backdrop } from "@/components/site/Section";
+import { Button } from "@/components/ui/button";
 
 interface ConversionButtonProps {
   path: ConversionPath;
@@ -11,19 +12,19 @@ interface ConversionButtonProps {
 
 /** A single audience-specific call to action. Opens a pre-filled e-mail request. */
 export const ConversionButton = ({ path, onDark = false, className }: ConversionButtonProps) => (
-  <a
-    href={path.href}
+  <Button
+    asChild
+    variant={onDark ? "onDark" : "default"}
     className={cn(
-      "group inline-flex items-center justify-between gap-4 rounded-md px-5 py-4 text-left text-sm font-medium tracking-wide transition-all duration-300",
-      onDark
-        ? "bg-snow text-navy hover:bg-sky"
-        : "bg-primary text-primary-foreground hover:bg-primary/90",
+      "group h-auto min-h-11 justify-between gap-4 whitespace-normal px-5 py-4 text-left tracking-wide duration-300",
       className,
     )}
   >
+    <a href={path.href}>
     <span>{path.label}</span>
     <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-  </a>
+    </a>
+  </Button>
 );
 
 interface ConversionPathsProps {
@@ -41,7 +42,7 @@ const ConversionPaths = ({
 }: ConversionPathsProps) => {
   const paths = only ? conversionPaths.filter((p) => p.id === only) : conversionPaths;
   return (
-    <section className="relative overflow-hidden bg-ocean text-snow py-16 sm:py-24" aria-label="Next steps">
+    <section className="relative overflow-hidden bg-gradient-ocean text-snow py-16 sm:py-24" aria-label="Next steps">
       <Backdrop landmark="lavaux" opacityClass="opacity-20" fadeClass="bg-gradient-to-r from-ocean via-ocean/80 to-ocean/40" onDark />
       <div className="relative container mx-auto px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">

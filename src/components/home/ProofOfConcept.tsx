@@ -54,7 +54,7 @@ const ProofOfConcept = () => (
           ))}
         </dl>
 
-        <div className="mt-14 sm:mt-20 rounded-lg bg-ocean text-snow p-6 sm:p-10 lg:p-12">
+        <div className="mt-14 sm:mt-20 rounded-lg bg-gradient-ocean text-snow p-6 sm:p-10 lg:p-12">
           <div className="max-w-3xl">
             <p className="label-caps text-sky mb-4">FROM A VOUCHER TO A PUBLIC ASSET</p>
             <h3 className="text-2xl sm:text-3xl font-light heading-tight">

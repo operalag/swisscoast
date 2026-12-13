@@ -59,7 +59,7 @@ const FlashCards = ({ cards }: FlashCardsProps) => {
 
           <div
             aria-hidden={!isFlipped}
-            className="absolute inset-0 flex flex-col items-center justify-center rounded-lg bg-ocean p-6 sm:p-8 text-center text-snow"
+            className="absolute inset-0 flex flex-col items-center justify-center rounded-lg bg-gradient-ocean p-6 sm:p-8 text-center text-snow"
             style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
           >
             <p className="label-caps text-sky mb-4">Definition</p>

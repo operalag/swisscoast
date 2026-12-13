@@ -126,14 +126,6 @@
     background: var(--gradient-overlay);
   }
 
-  .bg-ocean {
-    background: var(--gradient-ocean);
-  }
-
-  .bg-sky {
-    background: var(--gradient-sky);
-  }
-
   .reveal {
     @apply opacity-0 translate-y-8;
     animation: reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;

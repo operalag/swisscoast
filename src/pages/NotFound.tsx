@@ -11,7 +11,7 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <section className="bg-sky pt-40 pb-32 min-h-[70vh]">
+    <section className="bg-gradient-sky pt-40 pb-32 min-h-[70vh]">
       <Seo title="Page not found — Swisscoast AG" description="The requested page does not exist." path={location.pathname} noindex />
       <div className="container mx-auto px-4 sm:px-6">
         <div className="max-w-3xl mx-auto text-center">

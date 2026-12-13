@@ -106,6 +106,8 @@ export default {
       backgroundImage: {
         'gradient-hero': 'var(--gradient-hero)',
         'gradient-overlay': 'var(--gradient-overlay)',
+        'gradient-ocean': 'var(--gradient-ocean)',
+        'gradient-sky': 'var(--gradient-sky)',
       },
       boxShadow: {
         'architectural': 'var(--shadow-architectural)',

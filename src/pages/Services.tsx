@@ -63,7 +63,7 @@ const Services = () => {
       </PageHero>
 
       <Section id="public-asset-tokenization" ariaLabel="Infrastructure and public asset tokenization">
-        <div className="rounded-lg bg-ocean text-snow p-6 sm:p-10 lg:p-14">
+        <div className="rounded-lg bg-gradient-ocean text-snow p-6 sm:p-10 lg:p-14">
           <p className="label-caps text-sky mb-4">MAIN CATEGORY</p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-light heading-tight max-w-3xl">
             Infrastructure &amp; Public Asset Tokenization

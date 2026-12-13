@@ -37,8 +37,8 @@ type Tone = "plain" | "sky" | "ocean" | "muted";
 
 const tones: Record<Tone, string> = {
   plain: "bg-background",
-  sky: "bg-sky",
-  ocean: "bg-ocean text-snow",
+  sky: "bg-gradient-sky",
+  ocean: "bg-gradient-ocean text-snow",
   muted: "bg-muted",
 };
 
@@ -92,7 +92,7 @@ interface PageHeroProps {
 
 /** Opening block of every inner page. */
 export const PageHero = ({ eyebrow, title, lead, children, backdrop = "matterhorn" }: PageHeroProps) => (
-  <section className="relative overflow-hidden bg-sky pt-28 sm:pt-40 pb-14 sm:pb-20">
+  <section className="relative overflow-hidden bg-gradient-sky pt-28 sm:pt-40 pb-14 sm:pb-20">
     <Backdrop landmark={backdrop} opacityClass="opacity-40" fadeClass="bg-gradient-to-r from-sky via-sky/85 to-sky/30" />
     <div className="relative container mx-auto px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">

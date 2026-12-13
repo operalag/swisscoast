@@ -11,3 +11,4 @@
 - Mark page-level tags in `index.html` with `data-fallback` and set the real ones through `Seo`; `main.tsx` removes the fallbacks so no page sends two descriptions, canonicals or company blocks.
 - Keep insight topic filters in the URL so filtered views survive reloads and can be shared.
 - After dynamic module, chapter, quiz or tab changes, move keyboard focus to the newly displayed content; stale focus disorients keyboard and screen-reader users.
+- Keep gradient backgrounds under `bg-gradient-*` utilities, separate from solid color utilities; shared names also generate hover variants and can destroy text contrast.

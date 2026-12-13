@@ -44,7 +44,7 @@ const BlogPost = () => {
       />
 
       <article>
-        <header className="bg-sky pt-28 sm:pt-36 pb-12 sm:pb-16">
+        <header className="bg-gradient-sky pt-28 sm:pt-36 pb-12 sm:pb-16">
           <div className="container mx-auto px-4 sm:px-6">
             <div className="max-w-4xl mx-auto">
               <Link
@@ -95,7 +95,7 @@ const BlogPost = () => {
                   <a
                     href={insightPdfPath(insight)}
                     download={`swisscoast-${insight.id}.pdf`}
-                    className="flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 label-caps text-primary-foreground transition-colors hover:bg-ocean"
+                    className="flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 label-caps text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                   >
                     <Download className="h-4 w-4" aria-hidden="true" /> Download branded PDF
                   </a>
@@ -111,7 +111,7 @@ const BlogPost = () => {
             </aside>
 
             <div className="lg:col-span-8 lg:order-1 min-w-0">
-              <section aria-label="Key takeaways" className="rounded-lg bg-ocean text-snow p-6 sm:p-8">
+              <section aria-label="Key takeaways" className="rounded-lg bg-gradient-ocean text-snow p-6 sm:p-8">
                 <p className="label-caps text-sky mb-4">Key takeaways</p>
                 <ul className="space-y-3">
                   {insight.keyTakeaways.map((takeaway) => (
