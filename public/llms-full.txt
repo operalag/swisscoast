@@ -226,6 +226,256 @@ For: Municipal executives, programme owners, finance, procurement, data protecti
 5. Measuring impact and scaling
 
 ## Insights
+### Sovereign Asset Tokenization: Rights, Settlement and Institutional Readiness
+REPORT · REGULATION · 2026-12-13 · https://swisscoast.org/blog/sovereign-tokenization-legal-settlement
+A legal-first decision framework for public issuers: define the right, design the cash leg and test institutional access before committing to a ledger.
+Key takeaways:
+- The enforceable right and authority to issue come before the ledger.
+- Linked delivery and payment do not remove issuer credit or operational risk.
+- Helvetia’s extension is not a commitment to permanent wholesale CBDC.
+- A readiness decision needs evidence for access, recovery and lifecycle cost.
+
+Tokenising a public asset is not primarily a decision about a ledger. It is a decision about an enforceable right, the authority to create it and the money used to discharge it. A technically successful transfer can still leave an issuer with an unresolved legal or payment obligation.
+
+This report draws on the supplied December 2026 research synthesis, *Tokenisierung von Real-World Assets (RWA) & Staatlichen Vermögenswerten*, particularly its architecture, risk and implementation sections. Its central distinction—between the asset, legal arrangements, ledger and cash leg—is useful. Its market totals, illustrative savings model and future adoption timetable are not independently verified here and are not treated as established facts. The framework below is Swisscoast AG analysis; the primary-source examples are separately linked.
+
+## Define what the holder actually owns
+
+A financing claim, a participation in a project entity and a record about a physical asset are different things. Calling each one a token does not make their remedies equivalent. The preparation memorandum should describe the debtor, governing law, repayment source and consequences of default before specifying transfer mechanics.
+
+Swiss ledger-based securities provide a concrete legal starting point. The DLT legislation introduced Code of Obligations provisions for rights constituted through a registration agreement and qualifying securities ledger. That is a framework for rights and their exercise, not a general permission to borrow or a transfer of municipal land ownership. Public-law authority and the issuer’s own approvals remain separate questions. [2](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+For a public utility, the key distinction may be whether the holder has recourse to the utility, a project company or a guarantor. For a municipality, it may be whether financing execution follows an authorised expenditure decision. These are diligence questions, not conclusions that can be inferred from the technology.
+
+## Design the cash leg alongside the security
+
+Payment arrangements should specify the settlement asset, permitted participants, legal discharge point, failure handling and reconciliation. “Delivery versus payment” is a design objective; it is not evidence that a particular implementation eliminates every risk.
+
+The SNB’s June 2025 announcement describes two approaches within Project Helvetia: wholesale central bank digital currency on SDX and an RTGS link using traditional central bank money for tokenised assets. It extends the pilot until at least mid-2027 and explicitly makes no commitment to permanent wholesale CBDC introduction. A public issuer therefore needs an access assessment and a contingency arrangement, not an assumption that pilot infrastructure is universally available. [3](https://www.snb.ch/en/publications/communication/press-releases/2025/pre_20250630)
+
+Linked delivery and payment can reduce principal exposure when the legal and operational arrangements support it. Issuer credit risk, liquidity risk, operational disruption and custody problems remain distinct. An analysis should identify which exposure is reduced, which party carries the remaining exposure and what happens when one leg cannot complete.
+
+## Connect to institutions rather than create another island
+
+Hong Kong’s February 2024 digital green bond announcement documents access through existing Euroclear and Clearstream accounts via CMU links, a digitally native issuance format and use of ICMA’s Bond Data Taxonomy. It also distinguishes legal title held by direct platform participants from beneficial interests held through intermediary arrangements. The lesson is not that every issuer should copy that platform; it is that access, data standards and holding structures belong in the design brief. [4](https://www.hkma.gov.hk/eng/news-and-media/press-releases/2024/02/20240207-6/)
+
+A proposal that requires every institution to establish an unfamiliar wallet may move administrative work rather than remove it. Map the intended holders’ custody routes, payment channels and reporting requirements before promising easier distribution.
+
+## A readiness matrix for the issuer
+
+The following is a proposed Swisscoast assessment tool, not a statutory checklist or certification.
+
+| Decision area | Evidence to request | Reason to pause |
+| --- | --- | --- |
+| Authority and instrument | Approvals, terms and legal opinion | The debtor or repayment right is unclear |
+| Register and custody | Registration agreement and recovery procedure | Access depends on one unrecoverable credential |
+| Payment and delivery | Settlement agreement and failure rehearsal | A failed payment leaves an unmatched holding |
+| Distribution | Eligibility, disclosure and custody arrangements | Target holders cannot access the instrument |
+| Service continuity | Provider exit plan and reconciled export | Records become unusable when a supplier leaves |
+
+Rehearse a rejected subscription, a lost credential, an interrupted payment and a disputed entitlement. A readiness gate should require named organisational owners for each exception, rather than relying on normal-path demonstrations.
+
+## Measure the transition, not just the destination
+
+The supplied synthesis warns about parallel operation of conventional and digital infrastructure. Its illustrative cost waterfall is not a measured result for a Swiss municipality. For a real proposal, compare total lifecycle costs against a conventional loan or bond, including legal preparation, custody, integration, support, reconciliation and eventual retirement.
+
+Record a baseline and agree the measurement method before implementation. Faster technical confirmation is useful only if it shortens a relevant business process without weakening controls. A credible public-sector proposal can conclude that a conventional instrument is preferable.
+
+## Implementation perspective
+
+Swisscoast’s analytical priority is the continuity between jurisdiction, rights, payments and operation. The practical output is a responsibility map and an evidence-backed readiness decision—not a promise that tokenisation automatically lowers borrowing costs. This report is general information, not a legal opinion, an offer of securities or a claim that Swisscoast participated in the external programmes cited.
+
+### Where Public-Sector Tokenization Creates Value: A Jurisdiction-Aware Framework
+REPORT · PUBLIC FINANCE · 2026-12-13 · https://swisscoast.org/blog/sovereign-tokenization-regional-value
+How to distinguish settlement coordination, programme participation and record integrity without relying on global market forecasts or one-size-fits-all architectures.
+Key takeaways:
+- Start with a specific local constraint, not a regional growth narrative.
+- Financial access, civic participation and activity recognition are different objectives.
+- A trustworthy ledger cannot replace enforceable rights or competent public authority.
+- Transfer questions from precedents; do not transplant their success metrics.
+
+The same tokenisation architecture can address very different public needs. A market with established custody and settlement infrastructure may be looking for better coordination. A public authority with fragmented records may first need reliable rights and administrative continuity. Treating both as one global market obscures the decision that matters: which local constraint is the project supposed to remove?
+
+The supplied December 2026 RWA and sovereign-assets synthesis proposes a regional distinction between capital-market efficiency, access to financing, land-register integrity and infrastructure funding. This report develops that distinction as a decision framework. Its regional scores, market-share estimates and forecasts are not reproduced as verified evidence. The comparisons below are Swisscoast AG analysis, not rankings of countries or predictions of adoption.
+
+## Start with the constraint, not the region
+
+A jurisdiction’s location is a weak substitute for examining its actual institutions. Relevant questions include whether rights are enforceable, payment services are accessible, public decisions are transparent and operational records can survive a supplier change. A sophisticated financial centre can have fragmented technology; a smaller market can have well-designed public administration.
+
+The first work product should be a bottleneck statement: identify the affected users, the present process, its measurable failure and the authority capable of changing it. “Modernising infrastructure” is not specific enough to justify procurement.
+
+## Where settlement coordination is the objective
+
+Project Helvetia offers a primary-source example of examining how tokenised assets can settle in central bank money. The SNB’s June 2025 announcement describes both wholesale CBDC on SDX and an RTGS-link approach, with a production-environment comparison intended to provide further insight. It does not declare one architecture universally superior or commit to permanent wholesale CBDC introduction. [2](https://www.snb.ch/en/publications/communication/press-releases/2025/pre_20250630)
+
+For an issuer already served by established institutions, a proposed benefit may be fewer mismatches between entitlement and payment records. Test whether a new arrangement actually improves that process, and whether gains survive the continued need to maintain conventional records. Central bank settlement access should be checked with the appointed institutions rather than assumed.
+
+## Where participation is the objective
+
+Participation can mean access to a financial instrument, involvement in a public decision or recognition of useful activity. These should not be collapsed into a single narrative about inclusion. A small denomination does not remove suitability, identity, custody or support requirements.
+
+Muri’s BIDI programme provides a different, local example: the BIDI association describes recognition of nature-conservation work through vouchers that can be used at participating businesses, with a fixed Swiss-franc reference value. That is participation in a purpose-bound programme, not a government-bond investment. [3](https://bidigut.ch/)
+
+The transferable design question is how an existing local network can support a digital entitlement without asking every participant to become a financial-technology specialist. Merchant support, recovery and understandable redemption rules may matter more than the choice of token standard.
+
+## Where records and sovereignty are the objective
+
+A shared ledger can preserve a history of entries, but it cannot establish that a disputed land title was valid when recorded. Nor can it replace the authority to correct an error, adjudicate a dispute or restrict disclosure. A title-register proposal should be treated as an institutional reform with a technology layer, not as a shortcut around public administration.
+
+The Swiss DLT legislation is useful precisely because it provides requirements for a particular class of ledger-based rights. It should not be extended by analogy into a claim that every entry represents legal ownership of physical public property. [4](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+For international projects, assess applicable law, decision authority, data access, operational control and enforceable exit provisions individually. Sovereignty depends on the ability to exercise these controls, not simply on the geographic location of a server.
+
+## A comparative procurement worksheet
+
+This is a proposed assessment framework; the entries are not empirical regional statistics.
+
+| Public objective | Baseline to examine | Proposed evidence of improvement |
+| --- | --- | --- |
+| Settlement coordination | Unmatched records and delayed completion | Reconciled completion times and exception counts |
+| Programme participation | Access barriers and support demand | Usability observations and completed redemptions |
+| Record integrity | Disputes and correction procedures | Traceable decisions with accountable authority |
+| Infrastructure financing | Funding alternatives and revenue uncertainty | Lifecycle comparison and stress-tested obligations |
+| Environmental reporting | Quality of underlying evidence | Reviewable activity records and separate outcome assessment |
+
+Choose the non-DLT alternative for each row. If that alternative addresses the problem at lower cost and risk, the digital proposal needs a stronger justification. If there is no trustworthy starting record or competent authority, improving those foundations may be the first project.
+
+## Avoid exporting the wrong success metric
+
+Hong Kong’s 2024 announcement identifies institutional access, standardised bond data and integration of green-bond documentation as features of its digital issuance. Those features are relevant to that capital-market context; they are not direct evidence that a municipal voucher programme improves biodiversity or that a land-register project reduces corruption. [5](https://www.hkma.gov.hk/eng/news-and-media/press-releases/2024/02/20240207-6/)
+
+A useful international comparison transfers a question, not a headline. Ask how access was designed, what remained off-ledger, which institution guaranteed continuity and how the claimed result was measured.
+
+## Implementation perspective
+
+Swisscoast’s interest is in infrastructure that respects jurisdictional differences while making responsibilities explicit. That means adapting the operating model to the public objective rather than selling one architecture as a universal solution. This report does not claim Swisscoast delivered the external programmes cited, and it makes no forecast about national financing costs or market growth.
+
+### Operating Public-Asset Tokenization: Controls, Evidence and Service Continuity
+REPORT · TECHNOLOGY · 2026-12-13 · https://swisscoast.org/blog/public-asset-tokenization-operating-model
+A lifecycle operating model for accountable issuance, recovery, reconciliation and provider exit, with a clear boundary between digital records and external evidence.
+Key takeaways:
+- Separate approval, issuance, operation, evidence verification and payment responsibilities.
+- Rehearse exceptions and provider exit, not just successful transactions.
+- A durable record does not independently verify an environmental outcome.
+- Measure completed business processes against a documented baseline.
+
+The most consequential failures in a public-asset programme may occur after issuance: an entitlement cannot be recovered, a payment cannot be matched, a provider leaves or an environmental record cannot be substantiated. An operating model should therefore be designed for the entire life of the right, not just the transaction that creates it.
+
+This report uses the supplied December 2026 RWA and sovereign-assets synthesis as a thematic starting point, particularly its lifecycle architecture, off-ledger dependencies and implementation playbook. It does not adopt the synthesis’s savings percentages or future timetable as verified results. The control framework below is proposed Swisscoast AG analysis, supported by separately cited legal and institutional examples.
+
+## Separate the responsibilities
+
+At minimum, distinguish the authority approving the programme, the issuer creating the obligation, the operator maintaining the service, the parties verifying external evidence and the institutions moving money. One organisation may hold several roles, but the obligations should still be separately documented.
+
+The Swiss ledger-based securities framework illustrates why technical and legal responsibilities cannot be interchangeable: the registration agreement, ledger integrity and exercise of creditor rights form part of the legal structure. A convenient administrative control is not automatically consistent with that structure. [2](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+Create an authority matrix covering issuance, transfer restrictions, correction, recovery, payment, cancellation and archival access. For each action, identify who may request it, who approves it, what evidence is retained and who handles a dispute. Avoid giving a technology administrator broader economic powers than the documents permit.
+
+## Treat exception handling as core infrastructure
+
+A credible rehearsal should include more than a successful subscription or redemption. Test duplicate instructions, an ineligible recipient, interruption during payment, a compromised account and a service-provider outage. Agree whether an action can be retried safely, how the result is established and when human review is required.
+
+Reconciliation should connect the right, the cash movement and the institution’s accounting record. A technically confirmed transaction is not necessarily a completed business event. The SNB’s comparison of wholesale CBDC and an RTGS-link approach in Project Helvetia reinforces the importance of examining the whole settlement arrangement rather than presuming that every cash leg belongs on the same ledger. [3](https://www.snb.ch/en/publications/communication/press-releases/2025/pre_20250630)
+
+## Define the evidence boundary
+
+A ledger can establish that a statement was recorded and preserve its history. It cannot independently establish the truth of a meter reading, the quality of construction or the ecological effect of an intervention. Those claims require an external evidence process with accountable data producers and review.
+
+Hong Kong’s 2024 digital green bond announcement describes access to the Green Bond Framework and third-party review reports through the digital platform. This demonstrates integration of supporting documentation; it does not mean that tokenisation itself verifies environmental performance. [4](https://www.hkma.gov.hk/eng/news-and-media/press-releases/2024/02/20240207-6/)
+
+For a utility project, separate asset operation, financial reporting and environmental outcomes. Define the measurement period, corrections process and limitations of each data source. Preserve the distinction between an operator’s statement and an independent review.
+
+## Build privacy and recovery together
+
+Public scrutiny does not require publishing every participant’s identity. Decide which data are necessary for the public record, which should be held in controlled systems and which should not be collected. Design account recovery without unnecessarily disclosing identity information to the wider network.
+
+The same reasoning applies to retention. A durable transaction history and a personal-data retention policy serve different purposes. Contracts should specify access, deletion where applicable, archival responsibilities and how an institution can continue administering rights after the public-facing service closes. These are design recommendations, not an assertion that a particular programme already implements every control.
+
+## Procurement evidence for long-lived services
+
+The following table is a proposed acceptance framework, not an audit result or certification of Swisscoast or any cited platform.
+
+| Operating area | Evidence before acceptance | Evidence during operation |
+| --- | --- | --- |
+| Administrative access | Documented authority and approval tests | Review of privileged actions |
+| Entitlement recovery | Rehearsed recovery and disputed cases | Resolution records and reconciliation |
+| Payment completion | Failure and retry scenarios | Matched cash, rights and accounting records |
+| External data | Provenance and correction method | Versioned records and review findings |
+| Supplier continuity | Export format and exit rehearsal | Periodic portability checks |
+
+A provider exit rehearsal should demonstrate that records can be exported, interpreted and reconciled—not merely downloaded. Confirm who will hold the documents, operate replacement services and communicate with holders during a transition.
+
+## Measure useful outcomes
+
+Set operational objectives before deployment: fewer unresolved exceptions, clearer responsibility, faster completed processes or lower total servicing burden. Measure them against a documented baseline. Do not report a reduction in support demand while excluding recovery requests, or a faster settlement time while excluding failed transactions.
+
+For environmental programmes, financial movement and ecological benefit require separate measurement. For financing instruments, successful distribution and secondary-market liquidity are different questions. A service can operate correctly without validating every strategic benefit in the original proposal.
+
+## Implementation perspective
+
+Swisscoast’s analytical lens is mission-critical infrastructure with jurisdictional integrity: who controls the service, how rights remain exercisable and what survives a failure or supplier change. Those questions make the operating model a procurement deliverable rather than an afterthought. This paper is general information and does not certify a platform, promise savings or imply participation in the external programmes cited.
+
+### Muri bei Bern: What a Biodiversity Voucher Programme Teaches About Public-Value Infrastructure
+CASE STUDY · SUSTAINABILITY · 2026-12-13 · https://swisscoast.org/blog/muri-bidi-public-value-case-study
+An evidence-bounded BIDI case study applying sovereign-tokenization questions to local recognition, merchant acceptance and franc redemption—without conflating vouchers with securities.
+Key takeaways:
+- BIDI connects recognition of nature-conservation work with local voucher spending.
+- Programme statements and independent impact evidence must stay distinct.
+- Public support, activity recognition and platform operation are separate responsibilities.
+- A voucher is not a security; financing requires a separate legal and operational design.
+
+Muri bei Bern offers a bounded way to examine public-value infrastructure: a local voucher programme links recognition of nature-conservation work with spending at participating businesses. Its value as a case is not that it proves every ambition of sovereign asset tokenisation. It makes the relationship between an entitlement, a public purpose, a digital record and redemption concrete.
+
+This case study applies the architecture and governance questions from the supplied December 2026 RWA and sovereign-assets research synthesis to BIDI. **Muri is an additional Swisscoast case, not a project described in that source report.** Programme facts below come from the BIDI platform and association; transfer lessons are Swisscoast AG analysis. No independently verified ecological impact, cost reduction or financing outcome is claimed.
+
+## The public purpose and participant journey
+
+The BIDI association describes residents taking part in nature-conservation activities, receiving vouchers on their phones and redeeming them at participating businesses in the Aare region. Its website gives a fixed reference value of one BIDI to one Swiss franc. It describes work records with locations and explanations of the intended biodiversity benefit, allowing the underlying activity to be inspected. These are programme descriptions, not an independent impact evaluation. [2](https://bidigut.ch/)
+
+The BIDI platform presents the local programme and identifies the organisations involved, including Swisscoast AG as platform operator. Its terms govern the digital service and participant relationships. The commercial technology provider should not be confused with the nature-conservation association or with the public authority supporting the programme. [3](https://muri.swisscoast.org) [4](https://muri.swisscoast.org/agb)
+
+The participant journey is deliberately local: activity is recognised, value is made available digitally and a business accepts that value. Each step has a different evidence requirement. A work record supports recognition; a transfer record supports accounting for a movement; a redemption arrangement explains how the business obtains francs.
+
+## What the case makes observable
+
+The programme allows readers to inspect a public-facing service, its participant terms and the association’s explanation of the recognition and redemption model. These establish the published design and the presence of a service. They do not establish independently verified adoption, administrative savings or environmental improvement.
+
+The association states that the municipality secures the vouchers issued in the Muri pilot with francs so participating businesses can exchange them back. This is an attributed programme statement, not an independently reviewed reserve attestation. The legal entitlement and redemption conditions should be read in the applicable programme documents rather than inferred from the reference value alone. [2](https://bidigut.ch/) [4](https://muri.swisscoast.org/agb)
+
+A useful case study preserves those evidence boundaries. Recognition of a completed activity is not the same as measurement of its long-term ecological effect. Local spending is not by itself proof of net additional economic activity.
+
+## Apply the source report’s layered architecture
+
+The supplied synthesis separates the asset or entitlement, legal arrangements, technical record and payment leg. For BIDI, that separation can be used as a review tool without relabelling the voucher as a security.
+
+| Layer | Observable programme element | Further question for an authority |
+| --- | --- | --- |
+| Public purpose | Recognition of nature-conservation work | Who approves qualifying activities? |
+| Entitlement | Voucher with a Swiss-franc reference value | Who owes redemption, and on which terms? |
+| Record | Digital participant and transfer service | How are errors and lost access handled? |
+| Acceptance | Participating local businesses | How are onboarding and support organised? |
+| Cash leg | Published franc-redemption arrangement | How are outstanding vouchers reconciled? |
+
+The questions in the right-hand column are analytical diligence prompts. They are not findings that BIDI lacks the relevant controls, or claims that all controls have been independently tested.
+
+## Lessons for a public-sector operating model
+
+First, define the obligation in terms people can understand. A clear reference value helps communication, but it does not replace the rules about who can redeem and how. Secondly, map the organisations rather than describing one undifferentiated “platform”: public support, activity recognition, technology operation and merchant acceptance involve different responsibilities.
+
+Thirdly, preserve the external evidence. The association’s activity descriptions and locations are an important complement to digital records. A ledger entry cannot independently verify habitat quality. Fourthly, make exception handling visible in institutional diligence: recovery, merchant disputes, incorrect allocations and service interruption should be considered alongside normal use.
+
+These are transferable implementation questions. They are not a promise that the voucher model can be reused unchanged for subsidies, bonds or utility tariffs.
+
+## Where the comparison stops
+
+A purpose-bound voucher is not a ledger-based security merely because it has a digital representation. A financing instrument would need its own issuer authority, defined creditor right, registration agreement where applicable, distribution analysis, custody and settlement arrangements. Swiss ledger-based securities legislation supplies a legal framework for qualifying rights, not an automatic upgrade path from BIDI. [5](https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2021/33/de/pdf-a/fedlex-data-admin-ch-eli-oc-2021-33-de-pdf-a.pdf)
+
+The case therefore demonstrates relevant operating questions at a manageable scale, not proof of completed sovereign financing infrastructure.
+
+## Implementation perspective
+
+For Swisscoast, the useful connection is between local service operation and wider institutional questions: accountable roles, understandable entitlements, reconciled value and jurisdictional continuity. Readers can inspect the existing [Muri case page](https://swisscoast.org/case-studies/muri-bei-bern) alongside the original programme sources. This case is general information; its analytical conclusions are not an independent audit or a quantified assessment of programme impact.
+
 ### How Swiss Municipalities Can Tokenize Infrastructure Projects under the DLT Act
 BLUEPRINT · PUBLIC FINANCE · 2026-12-02 · https://swisscoast.org/blog/blueprint-municipal-infrastructure-tokenization-dlt-act
 A practical framework for connecting municipal borrowing authority, ledger-based securities and Swiss-franc settlement, from political mandate to redemption.

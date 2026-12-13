@@ -61,6 +61,30 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://swisscoast.org/blog/sovereign-tokenization-legal-settlement</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://swisscoast.org/blog/sovereign-tokenization-regional-value</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://swisscoast.org/blog/public-asset-tokenization-operating-model</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://swisscoast.org/blog/muri-bidi-public-value-case-study</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://swisscoast.org/blog/blueprint-municipal-infrastructure-tokenization-dlt-act</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>

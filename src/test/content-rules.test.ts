@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { briefingTotals, learningModules } from "@/data/learningModules";
 import { insights } from "@/data/insights";
 import { insightPdfPath, insightPdfSource } from "@/data/insightPdfs";
+import { sovereignResearch, sovereignResearchSource } from "@/data/sovereignResearch";
 import { PRESS_PDF_PATH, pressPdfSource } from "@/data/mediaKit";
 import { claim, company, conversionPaths, organizationSchema, sectors, yearsInOperation } from "@/data/site";
 
@@ -96,6 +97,23 @@ describe("positioning", () => {
 });
 
 describe("figures derived from data", () => {
+  it("publishes three reports based on the supplied sovereign-assets research", () => {
+    expect(sovereignResearch.filter((item) => item.type === "REPORT")).toHaveLength(3);
+  });
+
+  it("publishes one case study in the source-based series", () => {
+    expect(sovereignResearch.filter((item) => item.type === "CASE STUDY")).toHaveLength(1);
+  });
+
+  it("links the original source report from every piece in the series", () => {
+    expect(sovereignResearchSource.url).toMatch(/^https:\/\/swisscoast\.org\/__l5e\/assets-v1\/.+\.pdf$/);
+    for (const item of sovereignResearch) expect(item.sources).toContainEqual(sovereignResearchSource);
+  });
+
+  it("offers a branded PDF for every piece in the series", () => {
+    expect(sovereignResearch.map((item) => item.pdf)).toEqual([true, true, true, true]);
+  });
+
   it("takes the briefing overview totals from the modules themselves", () => {
     const chapters = learningModules.flatMap((module) => module.chapters);
     expect(briefingTotals).toEqual({

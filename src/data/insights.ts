@@ -7,6 +7,7 @@ import choosingALedgerForPublicInfrastructure from "@/content/insights/choosing-
 import digitalLocalCurrenciesEarmarkedVouchersPublicSector from "@/content/insights/digital-local-currencies-earmarked-vouchers-public-sector.md?raw";
 import greenBondsCarbonCreditsVerifiableImpact from "@/content/insights/green-bonds-carbon-credits-verifiable-impact.md?raw";
 import ledgerBasedSecuritiesRegisterwertrechteGuide from "@/content/insights/ledger-based-securities-registerwertrechte-guide.md?raw";
+import { sovereignResearch } from "@/data/sovereignResearch";
 
 export type InsightType = "REPORT" | "CASE STUDY" | "BLUEPRINT" | "REGULATORY GUIDE" | "BRIEFING NOTE";
 export type InsightCategory =
@@ -40,6 +41,7 @@ export interface Insight {
 }
 
 const unsorted: Insight[] = [
+  ...sovereignResearch,
   {
     id: "blueprint-municipal-infrastructure-tokenization-dlt-act",
     title:
