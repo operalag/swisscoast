@@ -50,19 +50,19 @@ const Footer = () => (
           <dl className="text-sm space-y-2.5">
             <div className="flex gap-3">
               <dt className="w-28 shrink-0 text-snow/60">Legal form</dt>
-              <dd>{company.legalForm}</dd>
+              <dd className="min-w-0 break-words">{company.legalForm}</dd>
             </div>
             <div className="flex gap-3">
               <dt className="w-28 shrink-0 text-snow/60">Registered seat</dt>
-              <dd>{company.seat}</dd>
+              <dd className="min-w-0 break-words">{company.seat}</dd>
             </div>
             <div className="flex gap-3">
               <dt className="w-28 shrink-0 text-snow/60">UID</dt>
-              <dd>{company.uid}</dd>
+              <dd className="min-w-0 break-words">{company.uid}</dd>
             </div>
             <div className="flex gap-3">
               <dt className="w-28 shrink-0 text-snow/60">Register</dt>
-              <dd>
+              <dd className="min-w-0 break-words">
                 <a
                   href={company.registerUrl}
                   target="_blank"
@@ -75,7 +75,7 @@ const Footer = () => (
             </div>
             <div className="flex gap-3">
               <dt className="w-28 shrink-0 text-snow/60">Founded</dt>
-              <dd>
+              <dd className="min-w-0 break-words">
                 {company.foundedYear} as {company.formerName}
               </dd>
             </div>

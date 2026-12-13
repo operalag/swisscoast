@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { CheckCircle2, RotateCcw, XCircle } from "lucide-react";
@@ -18,6 +18,16 @@ const Quiz = ({ questions, onComplete }: QuizProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(() => new Array(questions.length).fill(null));
   const [completed, setCompleted] = useState(false);
+  const questionRef = useRef<HTMLParagraphElement>(null);
+  const resultRef = useRef<HTMLParagraphElement>(null);
+  const focusAfterChange = useRef(false);
+
+  useEffect(() => {
+    if (!focusAfterChange.current) return;
+    focusAfterChange.current = false;
+    const target = completed ? resultRef.current : questionRef.current;
+    target?.focus();
+  }, [completed, currentIndex]);
 
   const question = questions[currentIndex];
   const selectedAnswer = answers[currentIndex];
@@ -30,6 +40,7 @@ const Quiz = ({ questions, onComplete }: QuizProps) => {
   };
 
   const handleNext = () => {
+    focusAfterChange.current = true;
     if (currentIndex === questions.length - 1) {
       setCompleted(true);
       onComplete(scoreAnswers(questions, answers), questions.length);
@@ -39,6 +50,7 @@ const Quiz = ({ questions, onComplete }: QuizProps) => {
   };
 
   const handleRetry = () => {
+    focusAfterChange.current = true;
     setCurrentIndex(0);
     setAnswers(new Array(questions.length).fill(null));
     setCompleted(false);
@@ -51,8 +63,8 @@ const Quiz = ({ questions, onComplete }: QuizProps) => {
     return (
       <div className="max-w-2xl rounded-lg border border-border bg-card p-6 sm:p-8 shadow-elegant">
         <p className="label-caps text-primary mb-4">Knowledge check — result</p>
-        <p className="text-4xl sm:text-5xl font-light heading-tight text-foreground">
-          {correct} of {questions.length}
+        <p ref={resultRef} tabIndex={-1} className="text-4xl sm:text-5xl font-light heading-tight text-foreground focus:outline-none">
+          <span className="sr-only">Knowledge check result: </span>{correct} of {questions.length}
         </p>
         <p className="mt-3 text-muted-foreground">
           {passed
@@ -80,7 +92,7 @@ const Quiz = ({ questions, onComplete }: QuizProps) => {
           })}
         </ul>
 
-        <Button onClick={handleRetry} variant="outline" className="mt-8">
+        <Button onClick={handleRetry} variant="outline" className="mt-8 min-h-11">
           <RotateCcw className="h-4 w-4 mr-2" /> Take the check again
         </Button>
       </div>
@@ -99,7 +111,9 @@ const Quiz = ({ questions, onComplete }: QuizProps) => {
       <Progress value={progress} className="h-1.5" aria-label="Progress through the knowledge check" />
 
       <div className="rounded-lg border border-border bg-card p-5 sm:p-8 shadow-elegant space-y-6">
-        <p className="text-base sm:text-lg text-foreground leading-relaxed">{question.question}</p>
+        <p ref={questionRef} tabIndex={-1} className="text-base sm:text-lg text-foreground leading-relaxed focus:outline-none">
+          <span className="sr-only">Question {currentIndex + 1} of {questions.length}: </span>{question.question}
+        </p>
 
         <div className="space-y-3">
           {question.options.map((option, i) => {
@@ -145,7 +159,7 @@ const Quiz = ({ questions, onComplete }: QuizProps) => {
 
         {answered && (
           <div className="flex justify-end">
-            <Button onClick={handleNext}>{currentIndex === questions.length - 1 ? "Show result" : "Next question"}</Button>
+            <Button onClick={handleNext} className="min-h-11">{currentIndex === questions.length - 1 ? "Show result" : "Next question"}</Button>
           </div>
         )}
       </div>

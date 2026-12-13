@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Seo from "@/components/Seo";
 import ConversionPaths from "@/components/site/ConversionPaths";
@@ -14,7 +13,7 @@ const typeLabel = (insight: Insight) => insight.type.charAt(0) + insight.type.sl
 const PaperCard = ({ insight, featured = false }: { insight: Insight; featured?: boolean }) => (
   <article
     className={cn(
-      "group relative flex flex-col rounded-lg border border-border bg-card shadow-elegant transition-all duration-500 hover:-translate-y-1 hover:border-accent",
+      "group relative flex flex-col rounded-lg border border-border bg-card shadow-elegant transition-all duration-500 hover:-translate-y-1 hover:border-accent focus-within:outline focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-ring",
       featured ? "p-6 sm:p-10 lg:p-12" : "p-6 sm:p-8",
     )}
   >
@@ -52,10 +51,24 @@ const PaperCard = ({ insight, featured = false }: { insight: Insight; featured?:
 );
 
 const Blog = () => {
-  const [filter, setFilter] = useState<Filter>("ALL");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedFilter = searchParams.get("topic");
+  const filter: Filter = insightCategories.includes(requestedFilter as InsightCategory)
+    ? (requestedFilter as InsightCategory)
+    : "ALL";
   const filters: Filter[] = ["ALL", ...insightCategories];
   const visible = filter === "ALL" ? insights : insights.filter((insight) => insight.category === filter);
-  const [featured, ...rest] = visible;
+  const featured = filter === "ALL" ? visible[0] : undefined;
+  const rest = featured ? visible.slice(1) : visible;
+
+  const setFilter = (next: Filter) => {
+    setSearchParams((previous) => {
+      const params = new URLSearchParams(previous);
+      if (next === "ALL") params.delete("topic");
+      else params.set("topic", next);
+      return params;
+    });
+  };
 
   return (
     <>
@@ -93,7 +106,7 @@ const Blog = () => {
               onClick={() => setFilter(item)}
               aria-pressed={filter === item}
               className={cn(
-                "label-caps rounded-full border px-4 py-2 transition-colors duration-300",
+                "label-caps inline-flex min-h-11 items-center rounded-full border px-4 py-2 transition-colors duration-300",
                 filter === item
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border text-muted-foreground hover:border-primary hover:text-foreground",
@@ -104,10 +117,14 @@ const Blog = () => {
           ))}
         </div>
 
+        <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {visible.length} {visible.length === 1 ? "paper" : "papers"} shown{filter === "ALL" ? "" : ` for ${filter.toLowerCase()}`}.
+        </p>
+
         {featured && <PaperCard insight={featured} featured />}
 
         {rest.length > 0 && (
-          <div className="mt-8 grid md:grid-cols-2 gap-6 sm:gap-8">
+          <div className={cn("grid md:grid-cols-2 gap-6 sm:gap-8", featured && "mt-8")}>
             {rest.map((insight) => (
               <PaperCard key={insight.id} insight={insight} />
             ))}

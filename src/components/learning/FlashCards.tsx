@@ -28,10 +28,14 @@ const FlashCards = ({ cards }: FlashCardsProps) => {
         </span>
       </div>
 
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        Key term {currentIndex + 1} of {cards.length}: {card.front}. {isFlipped ? `Definition: ${card.back}` : "Term shown."}
+      </p>
+
       <button
         type="button"
         onClick={() => setIsFlipped((flipped) => !flipped)}
-        aria-label={isFlipped ? "Show the term" : "Show the definition"}
+        aria-label={isFlipped ? `Show the term for ${card.front}` : `Show the definition of ${card.front}`}
         className="block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
         style={{ perspective: "1000px" }}
       >
@@ -44,6 +48,7 @@ const FlashCards = ({ cards }: FlashCardsProps) => {
           }}
         >
           <div
+            aria-hidden={isFlipped}
             className="absolute inset-0 flex flex-col items-center justify-center rounded-lg border border-border bg-card p-6 sm:p-8 text-center shadow-elegant"
             style={{ backfaceVisibility: "hidden" }}
           >
@@ -53,6 +58,7 @@ const FlashCards = ({ cards }: FlashCardsProps) => {
           </div>
 
           <div
+            aria-hidden={!isFlipped}
             className="absolute inset-0 flex flex-col items-center justify-center rounded-lg bg-ocean p-6 sm:p-8 text-center text-snow"
             style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
           >
@@ -64,13 +70,13 @@ const FlashCards = ({ cards }: FlashCardsProps) => {
       </button>
 
       <div className="flex items-center justify-between pt-2">
-        <Button variant="outline" size="sm" onClick={() => go(currentIndex - 1)} disabled={currentIndex === 0}>
+        <Button variant="outline" size="sm" className="min-h-11" onClick={() => go(currentIndex - 1)} disabled={currentIndex === 0}>
           <ChevronLeft className="h-4 w-4 mr-1" /> Previous
         </Button>
-        <Button variant="ghost" size="sm" onClick={() => go(0)}>
+        <Button variant="ghost" size="sm" className="min-h-11" onClick={() => go(0)}>
           <RotateCcw className="h-4 w-4 mr-1" /> Start again
         </Button>
-        <Button variant="outline" size="sm" onClick={() => go(currentIndex + 1)} disabled={currentIndex === cards.length - 1}>
+        <Button variant="outline" size="sm" className="min-h-11" onClick={() => go(currentIndex + 1)} disabled={currentIndex === cards.length - 1}>
           Next <ChevronRight className="h-4 w-4 ml-1" />
         </Button>
       </div>

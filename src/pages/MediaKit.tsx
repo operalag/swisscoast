@@ -85,7 +85,7 @@ const MediaKit = () => {
                 <a
                   href={asset.file}
                   download
-                  className="inline-flex items-center gap-2 label-caps text-primary hover:text-foreground transition-colors"
+                  className="inline-flex min-h-11 items-center gap-2 px-2 label-caps text-primary hover:text-foreground transition-colors"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" /> Download
                 </a>

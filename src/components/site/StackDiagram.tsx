@@ -1,4 +1,4 @@
-import { useId, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { stackStages } from "@/data/technology";
 import { cn } from "@/lib/utils";
@@ -10,23 +10,24 @@ import { cn } from "@/lib/utils";
 const StackDiagram = () => {
   const [active, setActive] = useState(0);
   const baseId = useId();
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const stage = stackStages[active];
   const last = stackStages.length - 1;
 
+  const selectStage = (index: number, moveFocus = false) => {
+    setActive(index);
+    if (moveFocus) tabRefs.current[index]?.focus();
+  };
+
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      event.preventDefault();
-      setActive((i) => Math.min(i + 1, last));
-    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      event.preventDefault();
-      setActive((i) => Math.max(i - 1, 0));
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      setActive(0);
-    } else if (event.key === "End") {
-      event.preventDefault();
-      setActive(last);
-    }
+    let next: number | undefined;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (active + 1) % stackStages.length;
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (active - 1 + stackStages.length) % stackStages.length;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = last;
+    if (next === undefined) return;
+    event.preventDefault();
+    selectStage(next, true);
   };
 
   return (
@@ -42,6 +43,7 @@ const StackDiagram = () => {
           const done = index < active;
           return (
             <button
+              ref={(element) => { tabRefs.current[index] = element; }}
               key={item.id}
               type="button"
               role="tab"
@@ -92,7 +94,7 @@ const StackDiagram = () => {
         tabIndex={0}
         className="p-6 sm:p-10 focus-visible:outline-none"
       >
-        <div key={stage.id} className="animate-fade-in-up">
+        <div key={stage.id} className="animate-fade-in-up motion-reduce:animate-none">
           <p className="label-caps text-primary mb-3">
             Stage {stage.step} of {String(stackStages.length).padStart(2, "0")}
           </p>
@@ -144,7 +146,7 @@ const StackDiagram = () => {
             type="button"
             onClick={() => setActive((i) => Math.max(i - 1, 0))}
             disabled={active === 0}
-            className="inline-flex items-center gap-2 label-caps text-primary disabled:text-muted-foreground/50 disabled:cursor-not-allowed hover:text-foreground transition-colors"
+            className="inline-flex min-h-11 items-center gap-2 px-2 label-caps text-primary disabled:text-muted-foreground/50 disabled:cursor-not-allowed hover:text-foreground transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Previous stage
           </button>
@@ -160,7 +162,7 @@ const StackDiagram = () => {
             type="button"
             onClick={() => setActive((i) => Math.min(i + 1, last))}
             disabled={active === last}
-            className="inline-flex items-center gap-2 label-caps text-primary disabled:text-muted-foreground/50 disabled:cursor-not-allowed hover:text-foreground transition-colors"
+            className="inline-flex min-h-11 items-center gap-2 px-2 label-caps text-primary disabled:text-muted-foreground/50 disabled:cursor-not-allowed hover:text-foreground transition-colors"
           >
             Next stage <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, Landmark, Network, Scale, Ticket, type LucideIcon } from "lucide-react";
 import Seo from "@/components/Seo";
@@ -56,6 +56,11 @@ const format = [
 const Briefings = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [quizResults, setQuizResults] = useState<QuizResults>(loadResults);
+  const moduleHeadingRef = useRef<HTMLHeadingElement>(null);
+  const chapterHeadingRef = useRef<HTMLHeadingElement>(null);
+  const moduleButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const focusIntent = useRef<"module" | "chapter" | null>(null);
+  const returnModuleId = useRef<string | null>(null);
 
   useEffect(() => {
     try {
@@ -72,10 +77,36 @@ const Briefings = () => {
       ? requestedChapter
       : 0;
 
-  const openModule = (moduleId: string, chapter = 0) => {
-    setSearchParams({ module: moduleId, chapter: String(chapter + 1) });
-    window.scrollTo({ top: 0 });
+  const openModule = (moduleId: string) => {
+    focusIntent.current = "module";
+    setSearchParams({ module: moduleId, chapter: "1" });
   };
+
+  const selectChapter = (moduleId: string, chapter: number) => {
+    focusIntent.current = "chapter";
+    setSearchParams({ module: moduleId, chapter: String(chapter + 1) });
+  };
+
+  useEffect(() => {
+    if (!activeModule) {
+      if (!returnModuleId.current) return;
+      const moduleId = returnModuleId.current;
+      returnModuleId.current = null;
+      window.scrollTo({ top: 0 });
+      moduleButtonRefs.current[moduleId]?.focus({ preventScroll: true });
+      return;
+    }
+    if (!focusIntent.current) return;
+    const intent = focusIntent.current;
+    focusIntent.current = null;
+    if (intent === "module") {
+      window.scrollTo({ top: 0 });
+      moduleHeadingRef.current?.focus({ preventScroll: true });
+    } else {
+      chapterHeadingRef.current?.scrollIntoView({ block: "start" });
+      chapterHeadingRef.current?.focus({ preventScroll: true });
+    }
+  }, [activeModule, chapterIndex]);
 
   const handleQuizComplete = (chapterId: string, score: number, total: number) => {
     setQuizResults((previous) => ({ ...previous, [chapterId]: { score, total } }));
@@ -161,7 +192,11 @@ const Briefings = () => {
                       <span>{progress}% completed</span>
                     </div>
                     <Progress value={progress} className="h-1.5" aria-label={`${module.title}: ${progress} percent completed`} />
-                    <Button className="mt-6 w-full sm:w-auto" onClick={() => openModule(module.id)}>
+                    <Button
+                      ref={(element) => { moduleButtonRefs.current[module.id] = element; }}
+                      className="mt-6 min-h-11 w-full sm:w-auto"
+                      onClick={() => openModule(module.id)}
+                    >
                       {progress > 0 && progress < 100 ? "Continue briefing" : progress === 100 ? "Review briefing" : "Open briefing"}
                     </Button>
                   </div>
@@ -218,10 +253,10 @@ const Briefings = () => {
             variant="ghost"
             size="sm"
             onClick={() => {
+              returnModuleId.current = activeModule.id;
               setSearchParams({});
-              window.scrollTo({ top: 0 });
             }}
-            className="text-muted-foreground hover:text-foreground -ml-2 mb-6"
+            className="min-h-11 text-muted-foreground hover:text-foreground -ml-2 mb-6"
           >
             <ArrowLeft className="h-4 w-4 mr-1" /> All briefings
           </Button>
@@ -231,7 +266,7 @@ const Briefings = () => {
               <div className="lg:sticky lg:top-24 space-y-5">
                 <div>
                   <Icon className="h-7 w-7 text-primary" strokeWidth={1.25} aria-hidden="true" />
-                  <h1 className="text-xl font-light heading-tight mt-3">{activeModule.title}</h1>
+                  <h1 ref={moduleHeadingRef} tabIndex={-1} className="text-xl font-light heading-tight mt-3 focus:outline-none">{activeModule.title}</h1>
                   <div className="flex items-center gap-3 mt-3">
                     <Progress value={progress} className="h-1.5 flex-1" aria-label={`${progress} percent completed`} />
                     <span className="text-xs text-muted-foreground tabular-nums">{progress}%</span>
@@ -246,7 +281,7 @@ const Briefings = () => {
                       <button
                         key={item.id}
                         type="button"
-                        onClick={() => openModule(activeModule.id, index)}
+                        onClick={() => selectChapter(activeModule.id, index)}
                         aria-current={isActive ? "step" : undefined}
                         className={cn(
                           "w-full text-left px-3 py-2.5 rounded-md text-sm transition-colors duration-200 flex items-start gap-3",
@@ -269,10 +304,10 @@ const Briefings = () => {
             </aside>
 
             <div className="flex-1 min-w-0">
-              <ChapterView key={chapter.id} chapter={chapter} onQuizComplete={handleQuizComplete} />
+              <ChapterView key={chapter.id} chapter={chapter} onQuizComplete={handleQuizComplete} headingRef={chapterHeadingRef} />
 
               <div className="flex items-center justify-between mt-10 pt-6 border-t border-border">
-                <Button variant="outline" size="sm" onClick={() => openModule(activeModule.id, chapterIndex - 1)} disabled={chapterIndex === 0}>
+                <Button variant="outline" size="sm" className="min-h-11" onClick={() => selectChapter(activeModule.id, chapterIndex - 1)} disabled={chapterIndex === 0}>
                   <ChevronLeft className="h-4 w-4 mr-1" /> Previous
                 </Button>
                 <span className="text-sm text-muted-foreground">
@@ -281,7 +316,8 @@ const Briefings = () => {
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => openModule(activeModule.id, chapterIndex + 1)}
+                  className="min-h-11"
+                  onClick={() => selectChapter(activeModule.id, chapterIndex + 1)}
                   disabled={chapterIndex === activeModule.chapters.length - 1}
                 >
                   Next <ChevronRight className="h-4 w-4 ml-1" />

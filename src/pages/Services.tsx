@@ -4,6 +4,7 @@ import Seo from "@/components/Seo";
 import Sectors from "@/components/home/Sectors";
 import ConversionPaths from "@/components/site/ConversionPaths";
 import { PageHero, Section, SectionHeading, SurfaceCard } from "@/components/site/Section";
+import SourceNote from "@/components/site/SourceNote";
 import TextLink from "@/components/site/TextLink";
 import { infrastructureClaim, municipalPayments, nodeHeadline, nodeInfrastructure } from "@/data/infrastructure";
 import { commercialModels, SOLUTION_PATH, useCases } from "@/data/solutions";
@@ -43,9 +44,25 @@ const Services = () => {
         eyebrow="SOLUTIONS"
         title={infrastructureClaim}
         lead="Three solution areas for institutions that issue, manage or disburse public value: tokenization of public assets, payment solutions for municipalities, and the node infrastructure beneath both."
-      />
+      >
+        <nav aria-label="Solution areas" className="flex flex-wrap gap-2">
+          {[
+            ["Public asset tokenization", "#public-asset-tokenization"],
+            ["Municipal payments", "#municipal-payments"],
+            ["Node infrastructure", "#node-infrastructure"],
+          ].map(([label, href]) => (
+            <a
+              key={href}
+              href={href}
+              className="label-caps inline-flex min-h-11 items-center rounded-full border border-primary/30 px-4 py-2 text-primary transition-colors duration-300 hover:bg-primary hover:text-primary-foreground"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      </PageHero>
 
-      <Section ariaLabel="Infrastructure and public asset tokenization">
+      <Section id="public-asset-tokenization" ariaLabel="Infrastructure and public asset tokenization">
         <div className="rounded-lg bg-ocean text-snow p-6 sm:p-10 lg:p-14">
           <p className="label-caps text-sky mb-4">MAIN CATEGORY</p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-light heading-tight max-w-3xl">
@@ -120,6 +137,7 @@ const Services = () => {
               <li key={fact.title} className="py-6">
                 <h3 className="text-lg font-medium text-foreground mb-2">{fact.title}</h3>
                 <p className="text-muted-foreground leading-relaxed">{fact.description}</p>
+                <SourceNote source={fact.source} className="mt-4" />
               </li>
             ))}
           </ul>

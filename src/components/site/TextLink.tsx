@@ -14,7 +14,7 @@ interface TextLinkProps {
 /** Uppercase arrow link: internal routes use `to`, external sources use `href`. */
 const TextLink = ({ to, href, children, onDark = false, className }: TextLinkProps) => {
   const classes = cn(
-    "group inline-flex items-center gap-2 label-caps py-2 transition-colors duration-300",
+    "group inline-flex min-h-11 items-center gap-2 label-caps py-3 transition-colors duration-300",
     onDark ? "text-snow hover:text-sky" : "text-primary hover:text-foreground",
     className,
   );

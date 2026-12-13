@@ -60,7 +60,7 @@ const ConversionPaths = ({
             ))}
           </div>
           <p className="mt-8 text-sm text-snow/60">
-            Both buttons open a pre-filled e-mail to{" "}
+            {paths.length === 1 ? "This button opens" : "Both buttons open"} a pre-filled e-mail to{" "}
             <a href={`mailto:${company.email}`} className="underline underline-offset-4 hover:text-snow">
               {company.email}
             </a>

@@ -84,7 +84,7 @@ const BlogPost = () => {
                   <ol className="space-y-2.5 text-sm">
                     {headings.map((heading) => (
                       <li key={heading.id}>
-                        <a href={`#${heading.id}`} className="text-muted-foreground hover:text-primary transition-colors leading-snug block">
+                        <a href={`#${heading.id}`} className="flex min-h-11 items-center py-2 text-muted-foreground hover:text-primary transition-colors leading-snug">
                           {heading.text}
                         </a>
                       </li>
@@ -103,7 +103,7 @@ const BlogPost = () => {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-2 label-caps text-primary hover:text-foreground transition-colors"
+                  className="inline-flex min-h-11 items-center gap-2 px-2 label-caps text-primary hover:text-foreground transition-colors"
                 >
                   <Printer className="h-3.5 w-3.5" aria-hidden="true" /> Print or save as PDF
                 </button>

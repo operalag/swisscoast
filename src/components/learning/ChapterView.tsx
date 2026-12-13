@@ -1,4 +1,4 @@
-import { Fragment, useState, type ReactNode } from "react";
+import { Fragment, useState, type ReactNode, type RefObject } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BookOpen, Clock, Layers, ListChecks } from "lucide-react";
 import FlashCards from "./FlashCards";
@@ -8,6 +8,7 @@ import type { Chapter } from "@/data/learningModules";
 interface ChapterViewProps {
   chapter: Chapter;
   onQuizComplete: (chapterId: string, score: number, total: number) => void;
+  headingRef?: RefObject<HTMLHeadingElement>;
 }
 
 /** Renders inline **bold** and *italic* as elements, without injecting HTML. */
@@ -73,13 +74,13 @@ const renderContent = (content: string) =>
     );
   });
 
-const ChapterView = ({ chapter, onQuizComplete }: ChapterViewProps) => {
+const ChapterView = ({ chapter, onQuizComplete, headingRef }: ChapterViewProps) => {
   const [activeTab, setActiveTab] = useState("content");
 
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl sm:text-3xl font-light text-foreground heading-tight">{chapter.title}</h2>
+        <h2 ref={headingRef} tabIndex={-1} className="scroll-mt-24 text-2xl sm:text-3xl font-light text-foreground heading-tight focus:outline-none">{chapter.title}</h2>
         <p className="mt-2 inline-flex items-center gap-2 text-sm text-muted-foreground">
           <Clock className="h-3.5 w-3.5" aria-hidden="true" /> {chapter.duration} reading time
         </p>

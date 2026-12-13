@@ -1,4 +1,4 @@
-import { Children, isValidElement, type ReactNode } from "react";
+import { Children, isValidElement, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -26,6 +26,44 @@ export const extractHeadings = (markdown: string): { id: string; text: string }[
     .filter((line) => line.startsWith("## "))
     .map((line) => line.slice(3).trim())
     .map((text) => ({ id: slugify(text), text }));
+
+const DataTable = ({ children }: { children: ReactNode }) => {
+  const regionRef = useRef<HTMLDivElement>(null);
+  const hintId = useId();
+  const [overflowing, setOverflowing] = useState(false);
+
+  useEffect(() => {
+    const region = regionRef.current;
+    if (!region) return;
+    const update = () => setOverflowing(region.scrollWidth > region.clientWidth + 1);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(region);
+    const table = region.querySelector("table");
+    if (table) observer.observe(table);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="my-8">
+      {overflowing && (
+        <p id={hintId} className="mb-2 text-sm text-muted-foreground">
+          Swipe or scroll horizontally to view all columns.
+        </p>
+      )}
+      <div
+        ref={regionRef}
+        role="region"
+        aria-label="Data table"
+        aria-describedby={overflowing ? hintId : undefined}
+        tabIndex={overflowing ? 0 : undefined}
+        className="overflow-x-auto rounded-lg border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <table className="w-full min-w-[36rem] border-collapse text-sm break-words">{children}</table>
+      </div>
+    </div>
+  );
+};
 
 interface MarkdownProps {
   children: string;
@@ -82,11 +120,7 @@ const Markdown = ({ children }: MarkdownProps) => (
           </a>
         );
       },
-      table: ({ children: content }) => (
-        <div className="my-8 overflow-x-auto rounded-lg border border-border">
-          <table className="w-full sm:min-w-[36rem] border-collapse text-xs sm:text-sm break-words">{content}</table>
-        </div>
-      ),
+      table: ({ children: content }) => <DataTable>{content}</DataTable>,
       thead: ({ children: content }) => <thead className="bg-secondary text-secondary-foreground">{content}</thead>,
       th: ({ children: content }) => (
         <th scope="col" className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide align-bottom">

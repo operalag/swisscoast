@@ -50,6 +50,12 @@ Institutional repositioning (investor feedback, Dec 2026). Site stays in preview
 - [x] Generate and visually inspect all four branded PDFs; verify their downloads on phone and desktop
 - [x] Regenerate crawler content and sitemap, run content tests and check the new pages in the browser
 
+## Quality management review
+- [x] Parallel desktop, mobile and accessibility inspections by three review agents
+- [x] Repair keyboard focus, mobile navigation, briefing flow, touch targets, tablet overflow and article tables
+- [x] Improve solution wayfinding, source visibility, insight filters and single-path request copy
+- [x] Verify ten browser interaction checks, axe scans in both themes, content tests and build checks
+
 ## Ready next
 - [ ] German edition of the core pages (home, solutions, case study, contact) for Swiss public-sector readers
 - [ ] Static HTML snapshots of every page at build time, so crawlers without JavaScript get the full page instead of the summary block
@@ -58,6 +64,5 @@ Institutional repositioning (investor feedback, Dec 2026). Site stays in preview
 
 ## Waiting on the owner
 - [ ] Connect swisscoast.ch — blocked: only swisscoast.org / www are connected; forwarding or connecting is done at the registrar / in project settings
-- [ ] Privacy policy still describes a contact form, a cookie banner and analytics that the site does not have — needs the owner's (legal) decision before the text is changed
-- [ ] Photo of Muri bei Bern to replace the symbolic image on the case study — needs a picture the owner has the rights to
+- [ ] Legal review of the rewritten privacy policy — recommended before relying on the text
 - [ ] Publish — the owner has not yet approved going live with the repositioned site

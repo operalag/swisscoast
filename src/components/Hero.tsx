@@ -6,7 +6,7 @@ import { claim } from "@/data/site";
 const Hero = () => {
   return (
     <section
-      className="relative min-h-screen flex items-center overflow-hidden"
+      className="relative min-h-[100svh] lg:min-h-[46rem] lg:h-[88vh] lg:max-h-[56rem] flex items-center overflow-hidden"
       aria-label="Swisscoast AG — institutional DLT infrastructure, engineered in Switzerland since 2003"
     >
       <img
@@ -14,7 +14,7 @@ const Hero = () => {
         alt="Snow-covered Swiss Alps reflected in a deep blue mountain lake"
         width={1920}
         height={1088}
-        fetchPriority="high"
+        ref={(image) => image?.setAttribute("fetchpriority", "high")}
         className="absolute inset-0 w-full h-full object-cover"
       />
       <div className="absolute inset-0 hero-overlay" />
