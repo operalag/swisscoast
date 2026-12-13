@@ -1,9 +1,10 @@
 import { Link, Navigate, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Printer } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Download, Printer } from "lucide-react";
 import Seo from "@/components/Seo";
 import ConversionPaths from "@/components/site/ConversionPaths";
 import Markdown, { extractHeadings } from "@/components/site/Markdown";
 import { findInsight, formatInsightDate, insights } from "@/data/insights";
+import { insightPdfPath } from "@/data/insightPdfs";
 
 const BlogPost = () => {
   const { id } = useParams<{ id: string }>();
@@ -90,6 +91,15 @@ const BlogPost = () => {
                     ))}
                   </ol>
                 </nav>
+                {insight.pdf && (
+                  <a
+                    href={insightPdfPath(insight)}
+                    download={`swisscoast-${insight.id}.pdf`}
+                    className="flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 label-caps text-primary-foreground transition-colors hover:bg-ocean"
+                  >
+                    <Download className="h-4 w-4" aria-hidden="true" /> Download branded PDF
+                  </a>
+                )}
                 <button
                   type="button"
                   onClick={() => window.print()}

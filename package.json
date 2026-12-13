@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "generate:content": "bun scripts/generate-llms.ts && bun scripts/generate-media-kit.ts"
+    "generate:content": "bun scripts/generate-llms.ts && bun scripts/generate-insight-pdfs.ts && bun scripts/generate-media-kit.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

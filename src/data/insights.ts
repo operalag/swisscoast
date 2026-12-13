@@ -8,7 +8,7 @@ import digitalLocalCurrenciesEarmarkedVouchersPublicSector from "@/content/insig
 import greenBondsCarbonCreditsVerifiableImpact from "@/content/insights/green-bonds-carbon-credits-verifiable-impact.md?raw";
 import ledgerBasedSecuritiesRegisterwertrechteGuide from "@/content/insights/ledger-based-securities-registerwertrechte-guide.md?raw";
 
-export type InsightType = "BLUEPRINT" | "REGULATORY GUIDE" | "BRIEFING NOTE";
+export type InsightType = "REPORT" | "CASE STUDY" | "BLUEPRINT" | "REGULATORY GUIDE" | "BRIEFING NOTE";
 export type InsightCategory =
   | "PUBLIC FINANCE"
   | "REGULATION"
@@ -33,6 +33,8 @@ export interface Insight {
   audience: string;
   keyTakeaways: string[];
   sources: InsightSource[];
+  /** Generate a branded, same-origin PDF from this article's content. */
+  pdf?: boolean;
   /** Markdown (with tables) without the title. */
   body: string;
 }

@@ -43,6 +43,13 @@ Institutional repositioning (investor feedback, Dec 2026). Site stays in preview
 - [x] Content rule tests (banned references, derived figures)
 - [x] Browser check of every page, desktop and mobile
 
+## Source-based publication series
+- [ ] Read the owner-supplied source report — waiting for an accessible upload after Drive access was declined
+- [ ] Write three source-linked reports and one case study with clear Swisscoast analysis, without inventing outcomes or client claims
+- [x] Add report and case-study formats plus branded, same-origin PDF download support to Insights
+- [ ] Generate and visually inspect all four branded PDFs; verify their downloads on phone and desktop
+- [ ] Regenerate crawler content and sitemap, run content tests and check the new pages in the browser
+
 ## Ready next
 - [ ] German edition of the core pages (home, solutions, case study, contact) for Swiss public-sector readers
 - [ ] Static HTML snapshots of every page at build time, so crawlers without JavaScript get the full page instead of the summary block

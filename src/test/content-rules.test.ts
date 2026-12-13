@@ -5,6 +5,8 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import { briefingTotals, learningModules } from "@/data/learningModules";
+import { insights } from "@/data/insights";
+import { insightPdfPath, insightPdfSource } from "@/data/insightPdfs";
 import { PRESS_PDF_PATH, pressPdfSource } from "@/data/mediaKit";
 import { claim, company, conversionPaths, organizationSchema, sectors, yearsInOperation } from "@/data/site";
 
@@ -108,6 +110,15 @@ describe("figures derived from data", () => {
     const fingerprint = createHash("sha256").update(pressPdfSource()).digest("hex");
     const pdf = readFileSync(join(root, "public", PRESS_PDF_PATH), "latin1");
     expect(pdf).toContain(`swisscoast-press-kit:${fingerprint}`);
+  });
+
+  it("ships every branded insight PDF from the current article and source list", () => {
+    for (const insight of insights.filter((item) => item.pdf)) {
+      expect(insight.sources.length).toBeGreaterThan(0);
+      const fingerprint = createHash("sha256").update(insightPdfSource(insight)).digest("hex");
+      const pdf = readFileSync(join(root, "public", insightPdfPath(insight)), "latin1");
+      expect(pdf).toContain(`swisscoast-insight:${insight.id}:${fingerprint}`);
+    }
   });
 
   it("gives crawlers without JavaScript the same company data the pages send", () => {
