@@ -73,15 +73,12 @@ const Blog = () => {
   return (
     <>
       <Seo
-        title="Insights — Whitepapers and Regulatory Guides on Public-Sector Tokenization | Swisscoast AG"
-        description="Blueprints, regulatory guides and briefing notes for municipalities, utilities, issuers and investors: the Swiss DLT Act, ledger-based securities, Swiss-franc settlement, earmarked vouchers and green infrastructure."
+        title="Public-Sector Tokenization Insights | Swisscoast AG"
+        description="Source-linked reports and regulatory guides on Swiss public-sector tokenization, ledger-based securities, municipal vouchers and CHF settlement."
         path="/blog"
         keywords="tokenization whitepaper Switzerland, DLT Act guide, Registerwertrechte, municipal bond tokenization, digitale Lokalwährung Gemeinde, zweckgebundene Gutscheine, CHF on-chain settlement, green bond tokenization"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "CollectionPage",
-          name: "Swisscoast Insights",
-          url: "https://swisscoast.org/blog",
+        pageType="CollectionPage"
+        pageData={{
           hasPart: insights.map((insight) => ({
             "@type": "Article",
             headline: insight.title,
@@ -89,6 +86,7 @@ const Blog = () => {
             url: `https://swisscoast.org/blog/${insight.id}`,
           })),
         }}
+        breadcrumbs={[{ name: "Insights", path: "/blog" }]}
       />
       <PageHero
         backdrop="zurich"

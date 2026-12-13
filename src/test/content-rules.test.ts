@@ -9,7 +9,17 @@ import { insights } from "@/data/insights";
 import { insightPdfPath, insightPdfSource } from "@/data/insightPdfs";
 import { sovereignResearch, sovereignResearchSource } from "@/data/sovereignResearch";
 import { PRESS_PDF_PATH, pressPdfSource } from "@/data/mediaKit";
-import { claim, company, conversionPaths, organizationSchema, sectors, yearsInOperation } from "@/data/site";
+import {
+  claim,
+  company,
+  conversionPaths,
+  organizationId,
+  organizationSchema,
+  sectors,
+  websiteId,
+  websiteSchema,
+  yearsInOperation,
+} from "@/data/site";
 
 const root = process.cwd();
 const TEXT_FILES = new Set([".ts", ".tsx", ".md", ".css", ".html", ".txt", ".xml", ".json", ".svg"]);
@@ -139,10 +149,26 @@ describe("figures derived from data", () => {
     }
   });
 
-  it("gives crawlers without JavaScript the same company data the pages send", () => {
+  it("gives crawlers without JavaScript the same company and website identities the pages send", () => {
     const html = readFileSync(join(root, "index.html"), "utf8");
-    const block = html.match(/<!-- org-schema:start[^>]*-->\s*<script[^>]*>([\s\S]*?)<\/script>/);
-    expect(block).not.toBeNull();
-    expect(JSON.parse(block![1])).toEqual(organizationSchema);
+    const organizationBlock = html.match(/<!-- org-schema:start[^>]*-->\s*<script[^>]*>([\s\S]*?)<\/script>/);
+    const websiteBlock = html.match(/<!-- website-schema:start[^>]*-->\s*<script[^>]*>([\s\S]*?)<\/script>/);
+    expect(organizationBlock).not.toBeNull();
+    expect(websiteBlock).not.toBeNull();
+    expect(JSON.parse(organizationBlock![1])).toEqual(organizationSchema);
+    expect(JSON.parse(websiteBlock![1])).toEqual(websiteSchema);
+    expect(organizationSchema["@id"]).toBe(organizationId);
+    expect(websiteSchema.publisher).toEqual({ "@id": organizationId });
+    expect(websiteSchema["@id"]).toBe(websiteId);
+  });
+
+  it("keeps retired investor navigation out of the non-JavaScript fallback", () => {
+    expect(readFileSync(join(root, "index.html"), "utf8")).not.toContain('href="/investors"');
+  });
+
+  it("omits sitemap modification dates unless a page has a real content-change timestamp", () => {
+    const sitemap = readFileSync(join(root, "public/sitemap.xml"), "utf8");
+    expect(sitemap).not.toContain("<lastmod>");
+    for (const insight of insights) expect(sitemap).toContain(`${company.url}/blog/${insight.id}`);
   });
 });

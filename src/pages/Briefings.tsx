@@ -116,10 +116,11 @@ const Briefings = () => {
     return (
       <>
         <Seo
-          title="Executive Briefings — Tokenization for Authorities, Utilities and Banks | Swisscoast AG"
-          description="An executive briefing and municipal onboarding programme on public-sector tokenization, the Swiss DLT framework, Hedera for institutions and earmarked voucher schemes."
+          title="Executive DLT Briefings for Institutions | Swisscoast AG"
+          description="Executive briefings on public-sector tokenization, the Swiss DLT framework, Hedera for institutions and earmarked municipal voucher schemes."
           path="/briefings"
           keywords="executive briefing tokenization, Swiss DLT Act training, municipal onboarding digital vouchers, Hedera for institutions, Registerwertrechte Schulung, Tokenisierung öffentliche Hand"
+          breadcrumbs={[{ name: "Executive Briefings", path: "/briefings" }]}
           jsonLd={{
             "@context": "https://schema.org",
             "@type": "ItemList",
@@ -131,7 +132,7 @@ const Briefings = () => {
                 "@type": "Course",
                 name: module.title,
                 description: module.description,
-                provider: { "@type": "Organization", name: "Swisscoast AG", url: "https://swisscoast.org" },
+                provider: { "@id": "https://swisscoast.org/#organization" },
               },
             })),
           }}

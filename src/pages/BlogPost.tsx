@@ -23,10 +23,14 @@ const BlogPost = () => {
   return (
     <>
       <Seo
-        title={`${insight.title} | Swisscoast AG`}
+        title={insight.seoTitle}
         description={insight.excerpt}
         path={`/blog/${insight.id}`}
         type="article"
+        breadcrumbs={[
+          { name: "Insights", path: "/blog" },
+          { name: insight.title, path: `/blog/${insight.id}` },
+        ]}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Article",
@@ -36,9 +40,11 @@ const BlogPost = () => {
           dateModified: insight.date,
           articleSection: insight.category,
           audience: { "@type": "Audience", audienceType: insight.audience },
-          mainEntityOfPage: url,
-          author: { "@type": "Organization", name: "Swisscoast AG", url: "https://swisscoast.org" },
-          publisher: { "@type": "Organization", name: "Swisscoast AG", url: "https://swisscoast.org" },
+          inLanguage: "en",
+          isAccessibleForFree: true,
+          mainEntityOfPage: { "@id": `${url}#webpage` },
+          author: { "@id": "https://swisscoast.org/#organization" },
+          publisher: { "@id": "https://swisscoast.org/#organization" },
           citation: insight.sources.map((source) => source.url),
         }}
       />

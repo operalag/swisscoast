@@ -34,10 +34,11 @@ const Services = () => {
   return (
     <>
       <Seo
-        title="Solutions — Public Asset Tokenization, Municipal Payments & Node Infrastructure | Swisscoast AG"
-        description="Swisscoast solutions for the public sector and infrastructure operators: public asset tokenization, payment solutions for municipalities and banking-grade node infrastructure in Switzerland."
+        title="Public Asset Tokenization & Municipal Payments | Swisscoast"
+        description="Public asset tokenization, municipal payment solutions and banking-grade node infrastructure for Swiss public institutions and infrastructure operators."
         path="/services"
         keywords="public asset tokenization, municipal payment solution, Gemeinde Zahlungslösung, digitale Gutscheine Gemeinde, node infrastructure Switzerland, tokenization utilities, Tokenisierung Infrastruktur Schweiz"
+        breadcrumbs={[{ name: "Solutions", path: "/services" }]}
       />
       <PageHero
         backdrop="interlaken"

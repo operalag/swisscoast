@@ -19,17 +19,11 @@ const MediaKit = () => {
   return (
     <>
       <Seo
-        title="Media Kit — Logo, Key Visual, Company Facts and Press PDF | Swisscoast AG"
-        description="Media kit of Swisscoast AG: logo, key visual, company facts, boilerplate and a press PDF. Institutional DLT infrastructure, engineered in Switzerland since 2003."
+        title="Swisscoast AG Media Kit | Logo & Company Facts"
+        description="Download Swisscoast AG's logo, key visual, company facts, boilerplate and press PDF for editorial use."
         path="/media-kit"
         keywords="Swisscoast media kit, Swisscoast logo, press kit, Medienmappe Swisscoast AG"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          name: "Swisscoast AG Media Kit",
-          url: "https://swisscoast.org/media-kit",
-          description: "Logo, key visual, company facts and a press PDF for Swisscoast AG.",
-        }}
+        breadcrumbs={[{ name: "Media Kit", path: "/media-kit" }]}
       />
       <PageHero
         backdrop="matterhorn"

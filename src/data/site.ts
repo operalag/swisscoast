@@ -25,6 +25,9 @@ export const company = {
   x: "https://twitter.com/swisscoast",
 } as const;
 
+export const organizationId = `${company.url}/#organization`;
+export const websiteId = `${company.url}/#website`;
+
 /** Years in continuous operation, derived from the founding year so it never goes stale. */
 export const yearsInOperation = (today: Date = new Date()): number =>
   today.getFullYear() - company.foundedYear;
@@ -140,7 +143,9 @@ export const conversionPath = (id: ConversionPath["id"]): ConversionPath =>
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Corporation",
+  "@id": organizationId,
   name: company.name,
+  legalName: company.name,
   alternateName: company.formerName,
   url: company.url,
   logo: `${company.url}/media-kit/swisscoast-logo.jpeg`,
@@ -164,7 +169,7 @@ export const organizationSchema = {
     email: company.email,
     contactType: path.audience,
   })),
-  sameAs: [company.linkedin, company.x],
+  sameAs: [company.registerUrl, company.linkedin, company.x],
   knowsAbout: [
     "Tokenization of public assets",
     "Ledger-based securities under the Swiss DLT Act",
@@ -174,4 +179,16 @@ export const organizationSchema = {
     "Node infrastructure",
     "Real-world asset tokenization",
   ],
+};
+
+/** Canonical website identity referenced by every page's structured data. */
+export const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": websiteId,
+  name: company.name,
+  url: company.url,
+  description: claim.short,
+  inLanguage: "en",
+  publisher: { "@id": organizationId },
 };

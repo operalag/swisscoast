@@ -56,10 +56,11 @@ const CaseStudyMuri = () => {
   return (
     <>
       <Seo
-        title="Case Study: Muri bei Bern (BIDI) — Municipal Vouchers on a Public Ledger | Swisscoast AG"
-        description="How the municipality of Muri bei Bern rewards nature-conservation work with BIDI vouchers on Hedera: live since May 2026, 1 BIDI = 1 CHF, accepted by local businesses. Platform operated by Swisscoast AG."
+        title="Muri bei Bern BIDI Case Study | Swisscoast AG"
+        description="How Muri bei Bern uses BIDI vouchers on Hedera to reward nature-conservation work, with local merchant acceptance and Swisscoast operating the platform."
         path={muri.path}
         keywords="Muri bei Bern BIDI, Biodiversitäts-Gutscheine, GovTech case study Switzerland, municipal voucher blockchain, Gemeinde Gutschein Hedera, digitale Lokalwährung Gemeinde, public sector blockchain Switzerland"
+        breadcrumbs={[{ name: "Muri bei Bern Case Study", path: muri.path }]}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Article",
@@ -68,9 +69,10 @@ const CaseStudyMuri = () => {
             { "@type": "GovernmentOrganization", name: "Gemeinde Muri bei Bern" },
             { "@type": "Thing", name: "BIDI Biodiversitäts-Gutscheine" },
           ],
-          author: { "@type": "Organization", name: "Swisscoast AG", url: "https://swisscoast.org" },
-          publisher: { "@type": "Organization", name: "Swisscoast AG", url: "https://swisscoast.org" },
-          mainEntityOfPage: `https://swisscoast.org${muri.path}`,
+          inLanguage: "en",
+          author: { "@id": "https://swisscoast.org/#organization" },
+          publisher: { "@id": "https://swisscoast.org/#organization" },
+          mainEntityOfPage: { "@id": `https://swisscoast.org${muri.path}#webpage` },
           isBasedOn: muriSources.programme.url,
         }}
       />

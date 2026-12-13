@@ -25,10 +25,11 @@ const Technology = () => {
   return (
     <>
       <Seo
-        title="Technology & Trust — Tokenization Stack, Hedera, Node Infrastructure | Swisscoast AG"
-        description="The end-to-end tokenization stack for institutional issuers, why Swisscoast builds on Hedera Hashgraph, banking-grade node infrastructure in Switzerland, and security and data protection."
+        title="Hedera & Banking-Grade Node Infrastructure | Swisscoast AG"
+        description="Explore Swisscoast's institutional tokenization stack, Hedera Hashgraph rationale, banking-grade Swiss node infrastructure, security and data protection."
         path="/technology"
         keywords="tokenization stack, Hedera Hashgraph enterprise, deterministic finality, fixed fees, aBFT, node infrastructure Switzerland, SwissDLT, nDSG, data protection, Swiss e-ID, quantum-resistant encryption, sovereign infrastructure"
+        breadcrumbs={[{ name: "Technology & Trust", path: "/technology" }]}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "HowTo",

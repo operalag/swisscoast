@@ -1,5 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { company, organizationSchema } from "@/data/site";
+import { buildBreadcrumbSchema, buildPageSchema } from "@/lib/seo";
+import type { Breadcrumb, PageType } from "@/lib/seo";
 
 interface SeoProps {
   title: string;
@@ -8,22 +10,48 @@ interface SeoProps {
   keywords?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   type?: "website" | "article";
+  pageType?: PageType;
+  pageData?: Record<string, unknown>;
+  breadcrumbs?: Breadcrumb[];
   noindex?: boolean;
 }
 
 const SITE = company.url;
 
-const Seo = ({ title, description, path, keywords, jsonLd, type = "website", noindex = false }: SeoProps) => {
+const Seo = ({
+  title,
+  description,
+  path,
+  keywords,
+  jsonLd,
+  type = "website",
+  pageType = "WebPage",
+  pageData,
+  breadcrumbs = [],
+  noindex = false,
+}: SeoProps) => {
   const url = `${SITE}${path}`;
-  // The company block goes out with every page; the page adds what is specific to it.
-  const blocks = [organizationSchema, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+  const pageSchema = buildPageSchema(title, description, path, pageType, pageData);
+  const specificBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+  const blocks = noindex
+    ? [organizationSchema]
+    : [
+        organizationSchema,
+        pageSchema,
+        ...(breadcrumbs.length ? [buildBreadcrumbSchema(path, breadcrumbs)] : []),
+        ...specificBlocks,
+      ];
 
   return (
     <Helmet prioritizeSeoTags>
       <title>{title}</title>
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}
-      {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+      <meta
+        name="robots"
+        content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
+      />
+      {!noindex && <link rel="canonical" href={url} />}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />

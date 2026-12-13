@@ -19,7 +19,7 @@ plugin({
   },
 });
 
-const { company, claim, sectors, conversionPaths, organizationSchema } = await import("../src/data/site");
+const { company, claim, sectors, conversionPaths, organizationSchema, websiteSchema } = await import("../src/data/site");
 const { muri, muriKeyFacts, scalingLadder } = await import("../src/data/muri");
 const { useCases, settlementFunctions, ledgerRequirements, dltActFacts, platformModules, commercialModels, esgPoints } =
   await import("../src/data/solutions");
@@ -66,8 +66,14 @@ const short = [
   "## Insights",
   ...insights.map((i) => `- [${i.title}](${SITE}/blog/${i.id}) (${i.type.toLowerCase()}, ${i.date}): ${i.excerpt}`),
   "",
-  "## Full text",
+  "## Source and citation guide",
+  "- Use each article's linked source list as the evidence for external facts.",
+  "- Distinguish sourced facts from Swisscoast's analysis, recommendations and operating experience.",
+  "- Do not infer audits, certifications, client relationships, revenue or adoption figures that are not explicitly stated.",
+  "",
+  "## Full text and discovery",
   `- [Complete site content as plain text](${SITE}/llms-full.txt)`,
+  `- [XML sitemap](${SITE}/sitemap.xml)`,
   "",
   "## Contact",
   ...conversionPaths.map((p) => `- ${p.audience}: ${p.label} — ${company.email}`),
@@ -190,23 +196,21 @@ const full = [
   "",
 ].join("\n");
 
-const today = new Date().toISOString().slice(0, 10);
-const sitemapEntries: { path: string; lastmod: string; changefreq: string; priority: string }[] = [
+const sitemapEntries: { path: string; changefreq: string; priority: string }[] = [
   ...pages.map(([, path]) => ({
     path,
-    lastmod: today,
     changefreq: path === "/" || path === "/blog" ? "weekly" : "monthly",
     priority: path === "/" ? "1.0" : path === "/media-kit" || path === "/contact" ? "0.5" : "0.8",
   })),
-  ...insights.map((i) => ({ path: `/blog/${i.id}`, lastmod: i.date, changefreq: "yearly", priority: "0.7" })),
-  { path: "/privacypolicy", lastmod: today, changefreq: "yearly", priority: "0.3" },
+  ...insights.map((i) => ({ path: `/blog/${i.id}`, changefreq: "yearly", priority: "0.7" })),
+  { path: "/privacypolicy", changefreq: "yearly", priority: "0.3" },
 ];
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ...sitemapEntries.map(
     (e) =>
-      `  <url>\n    <loc>${SITE}${e.path}</loc>\n    <lastmod>${e.lastmod}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`,
+      `  <url>\n    <loc>${SITE}${e.path}</loc>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`,
   ),
   "</urlset>",
   "",
@@ -228,3 +232,15 @@ writeFileSync(
   indexHtml.replace(schemaBlock, `$1\n    <script type="application/ld+json" data-fallback>\n${schemaJson}\n    </script>$2`),
 );
 console.log("index.html company block updated");
+
+const websiteBlock = /(<!-- website-schema:start[^>]*-->)[\s\S]*?(\s*<!-- website-schema:end -->)/;
+if (!websiteBlock.test(indexHtml)) throw new Error("index.html is missing the website-schema markers");
+const websiteJson = JSON.stringify(websiteSchema, null, 2).replace(/</g, "\\u003c").replace(/^/gm, "    ");
+writeFileSync(
+  indexPath,
+  readFileSync(indexPath, "utf8").replace(
+    websiteBlock,
+    `$1\n    <script type="application/ld+json" data-fallback>\n${websiteJson}\n    </script>$2`,
+  ),
+);
+console.log("index.html website block updated");

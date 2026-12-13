@@ -9,6 +9,7 @@
 - Run `bun run test` before finishing content work; `src/test/content-rules.test.ts` guards the owner's content rules and detects a stale press PDF.
 - Name custom utility classes without a `text-` prefix (`label-caps`, `heading-tight`); tailwind-merge otherwise treats them as a colour or size and drops real ones.
 - Mark page-level tags in `index.html` with `data-fallback` and set the real ones through `Seo`; `main.tsx` removes the fallbacks so no page sends two descriptions, canonicals or company blocks.
+- Keep reusable structured-data builders in `src/lib/seo.ts` and head rendering in `src/components/Seo.tsx`; separating them preserves Fast Refresh and makes schema relationships testable.
 - Keep insight topic filters in the URL so filtered views survive reloads and can be shared.
 - After dynamic module, chapter, quiz or tab changes, move keyboard focus to the newly displayed content; stale focus disorients keyboard and screen-reader users.
 - Keep gradient backgrounds under `bg-gradient-*` utilities, separate from solid color utilities; shared names also generate hover variants and can destroy text contrast.

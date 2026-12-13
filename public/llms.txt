@@ -38,8 +38,14 @@
 - [Swiss-Franc On-Chain Settlement, the Missing Layer for Tokenized Public Assets](https://swisscoast.org/blog/chf-on-chain-settlement-layer) (briefing note, 2026-10-21): A decision framework for Swiss-franc settlement: wholesale central bank money, bank-led payment instructions, private stablecoins and purpose-bound vouchers.
 - [Choosing a Ledger for Public Infrastructure: Finality, Fee Predictability and Governance](https://swisscoast.org/blog/choosing-a-ledger-for-public-infrastructure) (briefing note, 2026-10-08): A procurement framework for comparing ledger finality, fees, governance, security and portability, with a reusable weighted evaluation template.
 
-## Full text
+## Source and citation guide
+- Use each article's linked source list as the evidence for external facts.
+- Distinguish sourced facts from Swisscoast's analysis, recommendations and operating experience.
+- Do not infer audits, certifications, client relationships, revenue or adoption figures that are not explicitly stated.
+
+## Full text and discovery
 - [Complete site content as plain text](https://swisscoast.org/llms-full.txt)
+- [XML sitemap](https://swisscoast.org/sitemap.xml)
 
 ## Contact
 - Partners & institutions: Get in Touch as a Partner — office@swisscoast.ch

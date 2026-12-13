@@ -8,16 +8,12 @@ const Contact = () => {
   return (
     <>
       <Seo
-        title="Contact Swisscoast AG — Partnerships and Public-Sector Consultations"
-        description="Get in touch as a partner, or schedule a public sector and infrastructure consultation. Swisscoast AG, Schindellegistrasse 73, 8808 Pfäffikon SZ, Switzerland."
+        title="Contact Swisscoast AG | Public-Sector DLT Consultation"
+        description="Contact Swisscoast AG in Pfäffikon SZ about public-sector tokenization, municipal payments, node infrastructure and institutional partnerships."
         path="/contact"
         keywords="Swisscoast Kontakt, public sector tokenization consultation, Tokenisierung Gemeinde Beratung, Swisscoast AG Pfäffikon SZ"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "ContactPage",
-          name: "Contact Swisscoast AG",
-          url: "https://swisscoast.org/contact",
-        }}
+        pageType="ContactPage"
+        breadcrumbs={[{ name: "Contact", path: "/contact" }]}
       />
       <PageHero
         backdrop="lavaux"

@@ -30,16 +30,20 @@ const PublicAssetTokenization = () => {
   return (
     <>
       <Seo
-        title="Infrastructure & Public Asset Tokenization — Bonds, Utilities, Concessions | Swisscoast AG"
-        description="Tokenization for the state and infrastructure operators: municipal bonds, financing of energy and water works, digital concessions and earmarked subsidy and voucher systems, under the Swiss DLT Act."
+        title="Public Asset Tokenization in Switzerland | Swisscoast AG"
+        description="Tokenize municipal bonds, energy and water infrastructure, concessions and earmarked programmes under the Swiss DLT Act with Swisscoast AG."
         path={SOLUTION_PATH}
         keywords="municipal bond tokenization, tokenized infrastructure financing, digital concessions, earmarked subsidies, Swiss DLT Act compliance, ledger-based securities, Registerwertrechte, Kommunalanleihe Tokenisierung, Tokenisierung Energie Wasser, green bond tokenization"
+        breadcrumbs={[
+          { name: "Solutions", path: "/services" },
+          { name: "Public Asset Tokenization", path: SOLUTION_PATH },
+        ]}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Service",
           name: "Infrastructure & Public Asset Tokenization",
           serviceType: "Tokenization of public-sector and infrastructure assets",
-          provider: { "@type": "Corporation", name: "Swisscoast AG", url: "https://swisscoast.org" },
+          provider: { "@id": "https://swisscoast.org/#organization" },
           areaServed: "CH",
           audience: {
             "@type": "Audience",

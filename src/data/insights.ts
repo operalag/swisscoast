@@ -25,6 +25,8 @@ export interface InsightSource {
 export interface Insight {
   id: string;
   title: string;
+  /** Concise search-result title; the full title remains the article headline. */
+  seoTitle: string;
   excerpt: string;
   type: InsightType;
   category: InsightCategory;
@@ -46,6 +48,7 @@ const unsorted: Insight[] = [
     id: "blueprint-municipal-infrastructure-tokenization-dlt-act",
     title:
       "How Swiss Municipalities Can Tokenize Infrastructure Projects under the DLT Act",
+    seoTitle: "Municipal Tokenization Under the Swiss DLT Act | Swisscoast",
     excerpt:
       "A practical framework for connecting municipal borrowing authority, ledger-based securities and Swiss-franc settlement, from political mandate to redemption.",
     type: "BLUEPRINT",
@@ -104,6 +107,7 @@ const unsorted: Insight[] = [
     id: "chf-on-chain-settlement-layer",
     title:
       "Swiss-Franc On-Chain Settlement, the Missing Layer for Tokenized Public Assets",
+    seoTitle: "Swiss-Franc On-Chain Settlement | Swisscoast AG",
     excerpt:
       "A decision framework for Swiss-franc settlement: wholesale central bank money, bank-led payment instructions, private stablecoins and purpose-bound vouchers.",
     type: "BRIEFING NOTE",
@@ -145,6 +149,7 @@ const unsorted: Insight[] = [
     id: "choosing-a-ledger-for-public-infrastructure",
     title:
       "Choosing a Ledger for Public Infrastructure: Finality, Fee Predictability and Governance",
+    seoTitle: "Choosing a Ledger for Public Infrastructure | Swisscoast AG",
     excerpt:
       "A procurement framework for comparing ledger finality, fees, governance, security and portability, with a reusable weighted evaluation template.",
     type: "BRIEFING NOTE",
@@ -201,6 +206,7 @@ const unsorted: Insight[] = [
     id: "digital-local-currencies-earmarked-vouchers-public-sector",
     title:
       "Digital Local Currencies and Earmarked Vouchers in the Public Sector",
+    seoTitle: "Digital Local Currencies & Public Vouchers | Swisscoast AG",
     excerpt:
       "A municipal blueprint for purpose-bound digital vouchers: policy design, Swiss legal questions, financial controls and the BIDI example in Muri bei Bern.",
     type: "BLUEPRINT",
@@ -259,6 +265,7 @@ const unsorted: Insight[] = [
     id: "green-bonds-carbon-credits-verifiable-impact",
     title:
       "From Biodiversity Vouchers to Green Bonds: Verifiable Impact for Sustainable Public Infrastructure",
+    seoTitle: "Biodiversity Vouchers & Green Bonds | Swisscoast AG",
     excerpt:
       "How public issuers can connect sustainable expenditure, digital evidence and independent review—without confusing a ledger record with verified environmental impact.",
     type: "BRIEFING NOTE",
@@ -340,6 +347,7 @@ const unsorted: Insight[] = [
     id: "ledger-based-securities-registerwertrechte-guide",
     title:
       "Ledger-Based Securities (Registerwertrechte) for Public Issuers and Infrastructure Operators",
+    seoTitle: "Ledger-Based Securities Guide | Swisscoast AG",
     excerpt:
       "A requirement-by-requirement guide to ledger-based securities, with practical controls for issuance, transfer, custody and investor protection.",
     type: "REGULATORY GUIDE",

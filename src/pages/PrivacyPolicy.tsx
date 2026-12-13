@@ -54,6 +54,7 @@ const PrivacyPolicy = () => (
       title="Privacy Policy — Swisscoast AG"
       description="How Swisscoast AG processes personal data on swisscoast.org under the Swiss Federal Act on Data Protection (FADP) and the GDPR."
       path="/privacypolicy"
+      breadcrumbs={[{ name: "Privacy Policy", path: "/privacypolicy" }]}
     />
     <section className="pt-32 pb-32">
       <div className="container mx-auto px-6">

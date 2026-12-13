@@ -28,6 +28,7 @@ export const sovereignResearch: Insight[] = [
   {
     id: "sovereign-tokenization-legal-settlement",
     title: "Sovereign Asset Tokenization: Rights, Settlement and Institutional Readiness",
+    seoTitle: "Sovereign Assets: Rights & Settlement | Swisscoast AG",
     excerpt: "A legal-first decision framework for public issuers: define the right, design the cash leg and test institutional access before committing to a ledger.",
     type: "REPORT",
     category: "REGULATION",
@@ -47,6 +48,7 @@ export const sovereignResearch: Insight[] = [
   {
     id: "sovereign-tokenization-regional-value",
     title: "Where Public-Sector Tokenization Creates Value: A Jurisdiction-Aware Framework",
+    seoTitle: "Public-Sector Tokenization Value Framework | Swisscoast AG",
     excerpt: "How to distinguish settlement coordination, programme participation and record integrity without relying on global market forecasts or one-size-fits-all architectures.",
     type: "REPORT",
     category: "PUBLIC FINANCE",
@@ -66,6 +68,7 @@ export const sovereignResearch: Insight[] = [
   {
     id: "public-asset-tokenization-operating-model",
     title: "Operating Public-Asset Tokenization: Controls, Evidence and Service Continuity",
+    seoTitle: "Public-Asset Tokenization Operating Model | Swisscoast AG",
     excerpt: "A lifecycle operating model for accountable issuance, recovery, reconciliation and provider exit, with a clear boundary between digital records and external evidence.",
     type: "REPORT",
     category: "TECHNOLOGY",
@@ -85,6 +88,7 @@ export const sovereignResearch: Insight[] = [
   {
     id: "muri-bidi-public-value-case-study",
     title: "Muri bei Bern: What a Biodiversity Voucher Programme Teaches About Public-Value Infrastructure",
+    seoTitle: "Muri BIDI Public-Value Case Study | Swisscoast AG",
     excerpt: "An evidence-bounded BIDI case study applying sovereign-tokenization questions to local recognition, merchant acceptance and franc redemption—without conflating vouchers with securities.",
     type: "CASE STUDY",
     category: "SUSTAINABILITY",

@@ -29,24 +29,13 @@ const About = () => {
   return (
     <>
       <Seo
-        title="About Swisscoast AG — Swiss Stock Corporation, Software since 2003"
-        description="Swisscoast AG is a privately held, for-profit Swiss stock corporation in Pfäffikon SZ, founded in 2003 as Scenic Swisscoast GmbH. Company milestones, the 2017 UNICEF smart contract and governance."
+        title="About Swisscoast AG | Swiss DLT Company Since 2003"
+        description="Swisscoast AG is a Swiss stock corporation in Pfäffikon SZ, building software since 2003 and institutional DLT infrastructure for public value."
         path="/about"
         keywords="Swisscoast AG, Scenic Swisscoast GmbH, Pfäffikon SZ, Freienbach, Swiss DLT company, UNICEF smart contract 2017, Swiss technology company since 2003"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "AboutPage",
-          name: "About Swisscoast AG",
-          url: "https://swisscoast.org/about",
-          mainEntity: {
-            "@type": "Corporation",
-            name: company.name,
-            alternateName: company.formerName,
-            foundingDate: company.registeredOnIso,
-            taxID: company.uid,
-            url: company.url,
-          },
-        }}
+        pageType="AboutPage"
+        pageData={{ mainEntity: { "@id": `${company.url}/#organization` } }}
+        breadcrumbs={[{ name: "About", path: "/about" }]}
       />
       <PageHero
         backdrop="lavaux"

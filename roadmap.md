@@ -56,6 +56,12 @@ Institutional repositioning (investor feedback, Dec 2026). Site stays in preview
 - [x] Improve solution wayfinding, source visibility, insight filters and single-path request copy
 - [x] Verify ten browser interaction checks, axe scans in both themes, content tests and build checks
 
+## SEO & AI readability
+- [x] Shorten search titles and descriptions while preserving Swiss institutional keywords
+- [x] Connect organization, website, webpage, article and breadcrumb structured data
+- [x] Remove generated sitemap dates and retired links from crawler fallbacks
+- [x] Verify search metadata, machine-readable content, crawler resources and content tests
+
 ## Ready next
 - [ ] German edition of the core pages (home, solutions, case study, contact) for Swiss public-sector readers
 - [ ] Static HTML snapshots of every page at build time, so crawlers without JavaScript get the full page instead of the summary block
